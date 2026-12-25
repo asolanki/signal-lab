@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d10">
+  <meta name="description" content="A night rally car that senses 20 metres of road, helped by a map that can only send it a few bits.">
+  <title>How many bits does it take to drive blind?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080d10'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23ffd68a'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23ffd68a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main class="app" id="app" data-phase="loading" data-driver="script">
+    <section class="stage" aria-label="Stage">
+      <canvas id="road" role="img" aria-label="Top-down view of a rally car, its headlights and the road around it"></canvas>
+
+      <p class="tag">
+        <span class="when-script">Scripted driver, not a trained model</span>
+        <span class="when-manual">You are driving<span class="key-help">: arrow keys or WASD</span></span>
+      </p>
+
+      <div class="card intro">
+        <h1>How many bits does it take to drive blind?</h1>
+        <p>The car senses 20 m of road. A map sees 140 m, but can only radio over a few bits at a time.</p>
+        <div class="actions">
+          <button class="primary" id="start" type="button">Start stage</button>
+          <button id="takeover" type="button">Drive it yourself</button>
+        </div>
+        <p class="note" id="note" role="status">Both follow scripted rules. Nothing here is trained.</p>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <h2 id="outcome"></h2>
+        <p id="stage-name"></p>
+        <ol class="runs" id="runs"></ol>
+        <div class="actions">
+          <button class="primary" id="again" type="button">Run again</button>
+          <button id="next" type="button">New stage</button>
+        </div>
+        <p class="note">Change the bits or the delay to compare on the same road.</p>
+      </div>
+
+      <div class="hud">
+        <div class="driving">
+          <p class="speed"><span id="speed">0</span><small>MPH</small></p>
+          <div class="meters">
+            <div class="meter"><span>Steering</span><i><b id="steer"></b></i></div>
+            <div class="meter"><span>Brake / gas</span><i><b id="pedal"></b></i></div>
+          </div>
+        </div>
+        <p class="clock"><span id="time">0.0 s</span><small id="distance"></small></p>
+      </div>
+
+      <div class="pads">
+        <div>
+          <button type="button" data-hold="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-hold="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div>
+          <button type="button" data-hold="brake">Brake</button>
+          <button type="button" data-hold="gas">Gas</button>
+        </div>
+      </div>
+
+      <div class="progress"><b id="progress"></b></div>
+    </section>
+
+    <div class="bar">
+      <div class="transport">
+        <button class="primary" id="play" type="button" title="Space">Start</button>
+        <button id="restart" type="button" title="R">Restart</button>
+      </div>
+      <div class="setup">
+        <label class="seed">Stage <input id="seed" type="text" inputmode="numeric" maxlength="10" autocomplete="off" spellcheck="false" value="42"></label>
+        <button id="fresh" type="button" title="N">New stage</button>
+        <button id="mirror" type="button" title="M" aria-pressed="false">Mirror</button>
+        <div class="driver" role="radiogroup" aria-labelledby="driver-label">
+          <span id="driver-label">Driver</span>
+          <div class="segments warm">
+            <label><input type="radio" name="driver" value="script" checked>Script</label>
+            <label><input type="radio" name="driver" value="manual">You</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="rail" aria-label="Map and radio">
+      <section class="chart">
+        <p class="legend"><span class="moon">Map sees 140 m</span><span class="lamp">Driver senses 20 m</span></p>
+        <div class="plot"><canvas id="map" role="img" aria-label="Frozen map snapshot: 29 road points covering the next 140 metres"></canvas></div>
+        <p class="caption" id="snapshot"></p>
+      </section>
+
+      <section class="radio">
+        <div class="ends">
+          <div><h2>Map sent</h2><div class="bits" id="sent"></div></div>
+          <div><h2>Driver has</h2><div class="bits big" id="got"></div></div>
+        </div>
+        <div class="wire" id="wire"><div class="reach"><div class="packet" id="packet"></div></div></div>
+        <p class="caption" id="age"></p>
+      </section>
+
+      <section class="knobs">
+        <fieldset>
+          <legend>Bits per message</legend>
+          <div class="segments">
+            <label><input type="radio" name="bits" value="0">Off</label>
+            <label><input type="radio" name="bits" value="1">1</label>
+            <label><input type="radio" name="bits" value="2" checked>2</label>
+            <label><input type="radio" name="bits" value="4">4</label>
+          </div>
+          <p class="caption" id="bits-note"></p>
+        </fieldset>
+        <fieldset id="delay-set">
+          <legend>Radio delay, ms</legend>
+          <div class="segments">
+            <label><input type="radio" name="delay" value="0">0</label>
+            <label><input type="radio" name="delay" value="100">100</label>
+            <label><input type="radio" name="delay" value="200">200</label>
+            <label><input type="radio" name="delay" value="400" checked>400</label>
+          </div>
+        </fieldset>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
