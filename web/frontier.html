@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Signal Rally — Speed vs. reliability</title>
+  <meta name="description" content="Completion against mean finish time for 8, 8+8 and 16 hidden-unit rally drivers.">
+  <meta name="theme-color" content="#111617">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23ff512e' d='M9 5h7L7 31H0zM19 5h7l-9 26h-7zM29 5h7l-9 26h-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="frontier.css">
+</head>
+<body>
+  <svg class="shapes" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="solo" d="M-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0Z"/>
+      <path id="pair" d="M0-7.2 7.2 0 0 7.2-7.2 0Z"/>
+      <path id="wide" d="M-5-5H5V5H-5Z"/>
+    </defs>
+  </svg>
+  <main>
+    <a class="brand" href="rally.html" aria-label="Signal Rally replay"><svg viewBox="0 0 45 30" aria-hidden="true"><path d="M12 0h9L9 30H0zm12 0h9L21 30h-9zm12 0h9L33 30h-9z"/></svg>SIGNAL <i>RALLY</i></a>
+    <nav aria-label="Experiment">
+      <a id="scratch" href="frontier.html">From scratch</a>
+      <a id="handoff" href="frontier.html?study=handoff">Same starting driver</a>
+    </nav>
+    <h1>Speed vs. reliability</h1>
+    <p class="lede">Each point is one saved driver with one pedal setting, driven over the same unseen roads. Higher is more reliable. Further left is faster.</p>
+    <p class="parent" id="parent" hidden></p>
+
+    <section class="bench" aria-label="Interactive chart">
+      <fieldset id="networks" disabled>
+        <legend><span>Hidden units</span> <span>Fastest at 99.9%+</span></legend>
+        <button class="solo" data-arch="8" aria-pressed="true">
+          <svg viewBox="-15 -9 30 18" aria-hidden="true"><path d="M-15 0H15"/><use href="#solo"/></svg>
+          <b>8</b> <span>Solo driver</span> <strong></strong>
+        </button>
+        <button class="pair" data-arch="8+8" aria-pressed="true">
+          <svg viewBox="-15 -9 30 18" aria-hidden="true"><path d="M-15 0H15"/><use href="#pair"/></svg>
+          <b>8+8</b> <span>Driver + sender</span> <strong></strong>
+        </button>
+        <button class="wide" data-arch="16" aria-pressed="true">
+          <svg viewBox="-15 -9 30 18" aria-hidden="true"><path d="M-15 0H15"/><use href="#wide"/></svg>
+          <b>16</b> <span>Solo driver</span> <strong></strong>
+        </button>
+      </fieldset>
+
+      <figure>
+        <div class="bar">
+          <span class="axis">Completion <b>↑ more reliable</b></span>
+          <fieldset id="zoom" disabled>
+            <legend class="sr">Completion range</legend>
+            <button data-floor="0" aria-pressed="false">All</button>
+            <button data-floor="90" aria-pressed="false">90%+</button>
+            <button data-floor="99" aria-pressed="false">99%+</button>
+          </fieldset>
+        </div>
+        <div class="canvas">
+          <svg id="plot" tabindex="0" role="application" aria-roledescription="scatter chart" aria-label="Completion against mean finish time" aria-describedby="keys"><g id="chart"></g><g id="focus"></g></svg>
+          <p id="empty" role="status">Loading measurements…</p>
+        </div>
+        <p class="axis pace"><b>← faster</b> Mean time on finished roads</p>
+        <p id="keys">← → along a frontier · ↑ ↓ switch network · Shift + ← → every point · Esc clear</p>
+        <figcaption id="count"></figcaption>
+      </figure>
+
+      <section id="detail" aria-label="Selected point">
+        <p id="hint">Select a point to see its training run and pedal setting.</p>
+        <div id="pick" hidden>
+          <div class="who">
+            <svg viewBox="-9 -9 18 18" aria-hidden="true"><use id="pick-mark"/></svg>
+            <b id="pick-arch"></b> <span id="pick-role"></span> <span id="pick-tag"></span>
+          </div>
+          <div class="figures">
+            <p><strong id="pick-rate"></strong> <span id="pick-roads"></span></p>
+            <p><strong id="pick-pace"></strong> <span>mean finish</span></p>
+          </div>
+          <dl>
+            <dt>Reward, finish / miss</dt><dd id="pick-reward"></dd>
+            <dt>Training seed</dt><dd id="pick-seed"></dd>
+            <dt>Training update</dt><dd id="pick-update"></dd>
+            <dt>Pedal gain</dt><dd id="pick-gain"></dd>
+            <dt>Pedal trim</dt><dd id="pick-trim"></dd>
+            <dt hidden>Packets carrying a 1</dt><dd hidden id="pick-ones"></dd>
+            <dt hidden>Finish rate if shuffled</dt><dd hidden id="pick-shuffle"></dd>
+            <dt hidden>99.9% validation pick</dt><dd hidden id="pick-choice"></dd>
+          </dl>
+          <div id="pager" hidden>
+            <button id="previous" aria-label="Previous point at this spot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <span id="place"></span>
+            <button id="next" aria-label="Next point at this spot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <p id="live" class="sr" aria-live="polite"></p>
+    </section>
+
+    <details id="data" hidden>
+      <summary>Frontier data</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Frontier data">
+        <table>
+          <thead><tr><th scope="col">Units</th><th scope="col">Completion</th><th scope="col">Finished</th><th scope="col">Mean finish</th><th scope="col">Reward</th><th scope="col">Seed</th><th scope="col">Update</th><th scope="col">Gain</th><th scope="col">Trim</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="notes">
+      <section>
+        <h2>Reading the frontier</h2>
+        <p>No other point from the same network beats a frontier point on both counts. Anything faster finishes fewer roads, and anything that finishes more roads is slower. Follow the steps right to trade seconds for completion. Faded points sit behind the line.</p>
+        <p>Pace averages finished roads only. A driver that fails the slow roads can look quicker than it is, so read both axes together.</p>
+        <p>The settings were chosen on separate roads. Picking a winner from this chart would need another fresh test.</p>
+        <p>For each training run we picked settings for 90%, 98% and 99.9% completion on validation roads. If none qualified, we kept the most reliable instead. One setting can serve several targets.</p>
+        <p class="warm-only" hidden>Each branch starts with the same trained driver. The new radio weights start at zero. After 500 more PPO updates we compare all three branches with the unchanged parent. The chart shows the fine-tunes even when validation favored keeping the parent. We also show each run’s strictest pick without further pedal calibration.</p>
+      </section>
+      <section>
+        <h2>What the drivers see</h2>
+        <p>Every driver sees 20 m of road. In 8+8, a sender sees 140 m ahead and radios one bit a second, 400 ms late.</p>
+        <p id="wide-note">8+8 and 16 match on hidden units only. The 16-unit driver has no radio.</p>
+        <p class="warm-only" hidden>8+R gets a random bit with the exact same delay, cadence and inputs as 8+8. If both beat solo, a benefit might come from the extra input rather than road information.</p>
+        <table class="cost">
+          <thead><tr><td></td><th scope="col" class="solo">8</th><th scope="col" class="pair">8+8</th><th scope="col" class="wide">16</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hidden units</th><td>8</td><td>16</td><td>16</td></tr>
+            <tr><th scope="row">Parameters</th><td>114</td><td>628</td><td>226</td></tr>
+            <tr><th scope="row">Weight multiplies per second</th><td>2,080</td><td>2,888</td><td>4,160</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Drivers run 20 times a second and the sender once. Critics are used only in training and are not counted.</p>
+        <p>Does the driver use the radio? For each 8+8 run’s strictest setting, we shuffled simultaneous packets between active cars. Select those points to see what happened when a message could be about another road.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="frontier.js"></script>
+</body>
+</html>

@@ -7,3 +7,15 @@ __pycache__/
 /checkpoints/*
 *.pt
 !/checkpoints/driver.pt
+!/checkpoints/solo.pt
+!/checkpoints/time-penalty/
+/checkpoints/time-penalty/*
+!/checkpoints/time-penalty/p0.02-s1.pt
+!/checkpoints/widths/
+/checkpoints/widths/*
+!/checkpoints/widths/0-base-s9-u1275-g2.5-t-0.05.pt
+!/checkpoints/power/
+/checkpoints/power/*
+!/checkpoints/power/solo-180kw.pt
+!/checkpoints/power/solo-*kw-base-s*.pt
+!/checkpoints/power/warning-*kw-base-s*.pt

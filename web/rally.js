@@ -11,15 +11,51 @@ const view = { camera: cameras[0], sensors: false, orbit: 0, tilt: 0, distance: 
 const canvas = $('view');
 const timeline = $('seek');
 const hud = document.body;
-const indicators = Array.from({ length: 8 }, () => {
-  const bar = document.createElement('i');
-  const level = document.createElement('b');
-  bar.append(level);
-  $('neurons').append(bar);
-  return level;
-});
+const sensors = ['L 75°', 'L 35°', 'L 15°', 'Ahead', 'R 15°', 'R 35°', 'R 75°', 'Speed', 'Slip', 'Yaw', 'Wheel'];
+const signed = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(3);
+let showControls;
 let scene, model, sim, frames, stage, position = 0, speed = 1, playing = false;
 let lastTime = 0, dirty = true, drag, moved;
+
+function telemetry(layers) {
+  const head = layers.at(-1);
+  const direct = layers.length === 1;
+  const names = direct ? sensors : head.w[0].map((_, i) => `Unit ${i + 1}`);
+  const widths = [sensors.length, ...layers.map(l => l.b.length)];
+  $('architecture').textContent = widths.join(' → ');
+  const count = layers.reduce((n, l, i) => n + (widths[i] + 1) * l.b.length, 0);
+  $('parameters').textContent = `${count} parameters`;
+  $('source').textContent = direct ? 'Sensor' : 'Hidden';
+
+  const bars = [...names, 'Bias'].map(name => {
+    const label = document.createElement('span');
+    label.textContent = name;
+    $('contributions').append(label);
+    return head.b.map(() => {
+      const track = document.createElement('i');
+      const bar = document.createElement('b');
+      track.append(bar);
+      $('contributions').append(track);
+      return bar;
+    });
+  });
+  const scale = Math.max(...head.w.flat().map(Math.abs), ...head.b.map(Math.abs)) || 1;
+  let previous;
+  return frame => {
+    if (frame === previous) return;
+    previous = frame;
+    bars.forEach((pair, i) => pair.forEach((bar, j) => {
+      const bias = i === frame.features.length;
+      const value = bias ? head.b[j] : frame.features[i] * head.w[j][i];
+      bar.style.transform = `scaleX(${clamp(value / scale, -1, 1)})`;
+      bar.style.background = value >= 0 ? '#92efcb' : '#ff6740';
+      bar.parentElement.title = bias ? signed(value) :
+        `${signed(frame.features[i])} × ${signed(head.w[j][i])} = ${signed(value)}`;
+    }));
+    $('steering').textContent = signed(frame.steer);
+    $('pedal').textContent = signed(frame.pedal);
+  };
+}
 
 function route(road) {
   const ctx = $('map').getContext('2d');
@@ -63,12 +99,7 @@ function render() {
   $('velocity').textContent = mph(Math.hypot(s.speed, s.lateral));
   $('gas').style.transform = `scaleX(${Math.max(0,s.pedal)})`;
   $('brake').style.transform = `scaleX(${Math.max(0,-s.pedal)})`;
-  if (!$('instruments').hidden) indicators.forEach((bar,i) => {
-    const a = s.activations[i];
-    bar.style.transform = `scaleY(${-a})`;
-    bar.style.background = a > 0 ? '#92efcb' : '#ff6740';
-    bar.parentElement.title = `Neuron ${i+1}: ${a.toFixed(3)}`;
-  });
+  if (!$('instruments').hidden) showControls(s);
   dirty = false;
 }
 function animate(now) {
@@ -171,6 +202,9 @@ function bind() {
   };
   const filters = document.querySelectorAll('[data-filter]');
   filters.forEach(filter => {
+    if (filter.dataset.filter !== 'all' && !model.stages.some(s => s.status === filter.dataset.filter)) {
+      filter.disabled = true;
+    }
     filter.onclick = () => {
       const value = filter.dataset.filter;
       filters.forEach(b => b.setAttribute('aria-pressed', b === filter));
@@ -225,7 +259,7 @@ async function boot() {
   [scene, sim, model] = await Promise.all([
     createStage(canvas, () => { dirty = true; }), createSim(), fetch('./alpine/driver.json').then(r => r.json()),
   ]);
-  $('update').textContent = `Update ${model.update}`;
+  showControls = telemetry(model.layers);
   $('badge').textContent = `PPO ${model.update}`;
   const initial = Number(new URL(location.href).searchParams.get('stage')) - 1;
   loadStage(model.stages[initial] ? initial : 0);

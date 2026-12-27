@@ -9,7 +9,7 @@ WASM_CC ?= uv run --no-project --with ziglang==0.14.1 python -m ziglang cc -targ
 EXPORTS := reset step frame_ptr map_ptr rays_ptr road_ptr obs_ptr road_points stage_length
 THREE := web/vendor/three
 THREE_TAR := build/alpine/three.tgz
-CHECKPOINT ?= checkpoints/driver.pt
+CHECKPOINT ?= checkpoints/power/solo-180kw.pt
 PORT ?= 8090
 PUFFER_REV := 64e45702080a4fd60873ba0fbd0de6f08a16520b
 PUFFER_URL := https://raw.githubusercontent.com/PufferAI/PufferLib/$(PUFFER_REV)
@@ -21,7 +21,7 @@ help:
 	@echo 'make export-driver  Replace web/alpine/driver.json from CHECKPOINT=$(CHECKPOINT)'
 	@echo 'make demo         Build the browser demo and serve it on localhost:$(PORT) (uv)'
 	@echo 'make native       Build the C batch library; then uv run train.py --help'
-	@echo 'make trace        Walk through one untrained local driving decision'
+	@echo 'make trace        Walk through the replay driver’s first decision'
 	@echo 'make check        Test physics, sensors, packet timing and episode boundaries'
 	@echo 'make check-ocean  Exercise the Ocean adapter against pinned PufferLib headers'
 	@echo 'make check-policy Test driver visibility and delayed PPO credit (uv)'
@@ -41,7 +41,7 @@ web/rally.wasm: src/web.c $(SIM) Makefile
 		$(foreach name,$(EXPORTS),-Wl,--export=$(name)) $< -o $@
 
 export-driver: native
-	uv run export_driver.py $(CHECKPOINT) web/alpine/driver.json
+	uv run export_driver.py $(CHECKPOINT) web/alpine/driver.json $(if $(CAR),--car $(CAR))
 
 $(THREE_TAR): | build
 	mkdir -p $(@D)

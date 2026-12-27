@@ -1,0 +1,42 @@
+[
+  {
+    "gain": 1,
+    "trim": 0,
+    "ordinary": 503,
+    "stress": 433,
+    "per_set": 512,
+    "capped_s": 36.51123046875,
+    "shared_count": 494,
+    "shared_s": 36.04585020242915
+  },
+  {
+    "gain": 1,
+    "trim": -0.025,
+    "ordinary": 512,
+    "stress": 512,
+    "per_set": 512,
+    "capped_s": 37.62236328125,
+    "shared_count": 494,
+    "shared_s": 37.552834008097165
+  },
+  {
+    "gain": 2.5,
+    "trim": 0,
+    "ordinary": 494,
+    "stress": 362,
+    "per_set": 512,
+    "capped_s": 34.428808593750006,
+    "shared_count": 494,
+    "shared_s": 33.497064777327935
+  },
+  {
+    "gain": 2.5,
+    "trim": -0.025,
+    "ordinary": 512,
+    "stress": 512,
+    "per_set": 512,
+    "capped_s": 35.061914062499994,
+    "shared_count": 494,
+    "shared_s": 34.99230769230769
+  }
+]

@@ -1,0 +1,3 @@
+checkpoint,penalty,seed,update,finishes,roads,capped_s,shared_finishes,shared_s,shared_straight_mph,offroad,offroad_radius_under_30m,median_exit_m
+checkpoints/time-penalty/p0.02-s1.pt,0.02,1,275,254,256,36.4701,254,36.2848,36.9909,2,2,498.9
+checkpoints/solo.pt,0.02,1,275,256,256,35.1875,254,35.1752,38.6406,0,0,

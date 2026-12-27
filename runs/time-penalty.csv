@@ -1,0 +1,11 @@
+checkpoint,penalty,seed,update,finishes,roads,capped_s,shared_finishes,shared_s,shared_straight_mph,offroad,offroad_radius_under_30m,median_exit_m
+checkpoints/driver.pt,0.01,0,975,185,256,41.3299,182,34.1253,39.4415,70,58,439.0
+checkpoints/time-penalty/p0.01-s0.pt,0.01,0,150,237,256,37.3209,182,34.9728,38.2511,19,19,451.5
+checkpoints/time-penalty/p0.01-s1.pt,0.01,1,300,234,256,37.3713,182,34.7657,38.5678,22,22,432.9
+checkpoints/time-penalty/p0.01-s2.pt,0.01,2,175,231,256,37.725,182,34.8146,38.4293,25,25,449.8
+checkpoints/time-penalty/p0.02-s0.pt,0.02,0,225,245,256,37.0188,182,35.364,37.8153,11,11,459.9
+checkpoints/time-penalty/p0.02-s1.pt,0.02,1,275,254,256,36.4701,182,35.6478,37.4205,2,2,498.9
+checkpoints/time-penalty/p0.02-s2.pt,0.02,2,250,222,256,37.9771,182,34.2332,39.2489,34,33,419.8
+checkpoints/time-penalty/p0.03-s0.pt,0.03,0,175,230,256,37.8125,182,34.8692,38.455,26,26,426.1
+checkpoints/time-penalty/p0.03-s1.pt,0.03,1,75,182,256,41.4453,182,33.9011,39.7344,72,60,427.6
+checkpoints/time-penalty/p0.03-s2.pt,0.03,2,200,216,256,38.5252,182,34.2195,39.3306,40,40,423.9

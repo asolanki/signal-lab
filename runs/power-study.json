@@ -1,0 +1,551 @@
+{
+  "roads": 4096,
+  "firstSeed": 2181169152,
+  "validationRoads": 2048,
+  "validationFirstSeed": 2181103616,
+  "parentCheckpoint": "checkpoints/widths/0-base-s9-u1275-g2.5-t-0.05.pt",
+  "updates": 500,
+  "replaySeed": 18,
+  "points": [
+    {
+      "arch": "solo-60kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 425,
+      "gain": 1.75,
+      "trim": -0.2,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 34.149658203125,
+      "finished": 4096,
+      "seconds": 34.18216552734375,
+      "powerKW": 60,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-60kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 300,
+      "gain": 2.5,
+      "trim": -0.2,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 33.9233642578125,
+      "finished": 4096,
+      "seconds": 33.97373046875,
+      "powerKW": 60,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-60kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 425,
+      "gain": 2.5,
+      "trim": -0.2,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 33.8197265625,
+      "finished": 4096,
+      "seconds": 33.84622802734375,
+      "powerKW": 60,
+      "branch": "solo"
+    },
+    {
+      "arch": "warning-60kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 475,
+      "gain": 2.5,
+      "trim": -0.175,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 32.9295166015625,
+      "finished": 4096,
+      "seconds": 32.941796875,
+      "symbols": [
+        69030,
+        67863
+      ],
+      "shuffled": {
+        "finished": 3691,
+        "seconds": 32.997900298022216,
+        "shared": 3691,
+        "paired_loss_s": 0.18509888918992143,
+        "capped_loss_s": 2.7259887695312495
+      },
+      "powerKW": 60,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-60kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 300,
+      "gain": 2.5,
+      "trim": -0.15,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 33.064697265625,
+      "finished": 4096,
+      "seconds": 33.06641845703125,
+      "symbols": [
+        67709,
+        69679
+      ],
+      "shuffled": {
+        "finished": 3476,
+        "seconds": 33.0935414269275,
+        "shared": 3476,
+        "paired_loss_s": 0.22655350978135788,
+        "capped_loss_s": 4.0998779296875005
+      },
+      "powerKW": 60,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-60kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 500,
+      "gain": 2.5,
+      "trim": -0.15,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2047,
+      "validationSeconds": 32.75828041035662,
+      "finished": 4093,
+      "seconds": 32.75174688492548,
+      "symbols": [
+        65995,
+        70109
+      ],
+      "shuffled": {
+        "finished": 3262,
+        "seconds": 32.70675965665236,
+        "shared": 3260,
+        "paired_loss_s": 0.19245398773006134,
+        "capped_loss_s": 5.49232177734375
+      },
+      "powerKW": 60,
+      "branch": "warning"
+    },
+    {
+      "arch": "solo-120kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 250,
+      "gain": 2.5,
+      "trim": -0.1,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 32.1826171875,
+      "finished": 4096,
+      "seconds": 32.21434326171875,
+      "powerKW": 120,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-120kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 450,
+      "gain": 2.5,
+      "trim": -0.1,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 32.4438720703125,
+      "finished": 4096,
+      "seconds": 32.4556640625,
+      "powerKW": 120,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-120kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 500,
+      "gain": 1.75,
+      "trim": -0.1,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 32.356591796875,
+      "finished": 4096,
+      "seconds": 32.37930908203125,
+      "powerKW": 120,
+      "branch": "solo"
+    },
+    {
+      "arch": "warning-120kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 300,
+      "gain": 2.5,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.0615966796875,
+      "finished": 4096,
+      "seconds": 31.06317138671875,
+      "symbols": [
+        59503,
+        69724
+      ],
+      "shuffled": {
+        "finished": 3266,
+        "seconds": 31.14879056950398,
+        "shared": 3266,
+        "paired_loss_s": 0.31948867115737906,
+        "capped_loss_s": 5.93193359375
+      },
+      "powerKW": 120,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-120kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 300,
+      "gain": 2.5,
+      "trim": -0.075,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.34990234375,
+      "finished": 4095,
+      "seconds": 31.34953601953602,
+      "symbols": [
+        60891,
+        69419
+      ],
+      "shuffled": {
+        "finished": 3381,
+        "seconds": 31.414758947057084,
+        "shared": 3381,
+        "paired_loss_s": 0.3180715764566696,
+        "capped_loss_s": 5.04808349609375
+      },
+      "powerKW": 120,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-120kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 250,
+      "gain": 2.5,
+      "trim": -0.075,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2047,
+      "validationSeconds": 31.688910600879336,
+      "finished": 4094,
+      "seconds": 31.701538837322914,
+      "symbols": [
+        62491,
+        69314
+      ],
+      "shuffled": {
+        "finished": 3438,
+        "seconds": 31.671669575334498,
+        "shared": 3437,
+        "paired_loss_s": 0.22848414314809426,
+        "capped_loss_s": 4.5071044921875
+      },
+      "powerKW": 120,
+      "branch": "warning"
+    },
+    {
+      "arch": "solo-180kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 300,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.3666748046875,
+      "finished": 4096,
+      "seconds": 31.3802734375,
+      "powerKW": 180,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-180kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 425,
+      "gain": 1.75,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.55322265625,
+      "finished": 4096,
+      "seconds": 31.5722900390625,
+      "powerKW": 180,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-180kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 375,
+      "gain": 2.5,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.4429931640625,
+      "finished": 4096,
+      "seconds": 31.452685546875,
+      "powerKW": 180,
+      "branch": "solo"
+    },
+    {
+      "arch": "warning-180kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 250,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2047,
+      "validationSeconds": 30.604543234000978,
+      "finished": 4095,
+      "seconds": 30.616788766788765,
+      "symbols": [
+        56939,
+        70370
+      ],
+      "shuffled": {
+        "finished": 3221,
+        "seconds": 30.619714374417885,
+        "shared": 3220,
+        "paired_loss_s": 0.2758229813664596,
+        "capped_loss_s": 6.27205810546875
+      },
+      "powerKW": 180,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-180kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 450,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.3322265625,
+      "finished": 4096,
+      "seconds": 31.33270263671875,
+      "symbols": [
+        61859,
+        68452
+      ],
+      "shuffled": {
+        "finished": 3774,
+        "seconds": 31.477053524112346,
+        "shared": 3774,
+        "paired_loss_s": 0.250344462109168,
+        "capped_loss_s": 2.3866333007812504
+      },
+      "powerKW": 180,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-180kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 275,
+      "gain": 2.5,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 30.8744873046875,
+      "finished": 4085,
+      "seconds": 30.873623011015912,
+      "symbols": [
+        59793,
+        68603
+      ],
+      "shuffled": {
+        "finished": 3543,
+        "seconds": 30.937764606265876,
+        "shared": 3537,
+        "paired_loss_s": 0.29165959852982754,
+        "capped_loss_s": 3.90960693359375
+      },
+      "powerKW": 180,
+      "branch": "warning"
+    },
+    {
+      "arch": "solo-240kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 225,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.26767578125,
+      "finished": 4096,
+      "seconds": 31.28963623046875,
+      "powerKW": 240,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-240kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 375,
+      "gain": 1.75,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.0361328125,
+      "finished": 4096,
+      "seconds": 31.05068359375,
+      "powerKW": 240,
+      "branch": "solo"
+    },
+    {
+      "arch": "solo-240kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 425,
+      "gain": 1.75,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.347314453125,
+      "finished": 4096,
+      "seconds": 31.36590576171875,
+      "powerKW": 240,
+      "branch": "solo"
+    },
+    {
+      "arch": "warning-240kw",
+      "seed": 18,
+      "reward": "base",
+      "update": 375,
+      "gain": 2.5,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 30.2863525390625,
+      "finished": 4096,
+      "seconds": 30.2896728515625,
+      "symbols": [
+        56806,
+        69137
+      ],
+      "shuffled": {
+        "finished": 3457,
+        "seconds": 30.461136823835695,
+        "shared": 3457,
+        "paired_loss_s": 0.3609777263523286,
+        "capped_loss_s": 4.77969970703125
+      },
+      "powerKW": 240,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-240kw",
+      "seed": 19,
+      "reward": "base",
+      "update": 500,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 30.9427001953125,
+      "finished": 4096,
+      "seconds": 30.9421875,
+      "symbols": [
+        60446,
+        68195
+      ],
+      "shuffled": {
+        "finished": 3656,
+        "seconds": 31.09455689277899,
+        "shared": 3656,
+        "paired_loss_s": 0.28209792122538296,
+        "capped_loss_s": 3.2574462890625
+      },
+      "powerKW": 240,
+      "branch": "warning"
+    },
+    {
+      "arch": "warning-240kw",
+      "seed": 20,
+      "reward": "base",
+      "update": 425,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 30.6453857421875,
+      "finished": 4096,
+      "seconds": 30.6560302734375,
+      "symbols": [
+        58697,
+        68894
+      ],
+      "shuffled": {
+        "finished": 3589,
+        "seconds": 30.928057954862076,
+        "shared": 3589,
+        "paired_loss_s": 0.41439119531903035,
+        "capped_loss_s": 3.8705322265625
+      },
+      "powerKW": 240,
+      "branch": "warning"
+    }
+  ]
+}

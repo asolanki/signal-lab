@@ -3,7 +3,72 @@ import unittest
 import numpy as np
 import torch
 
-from train import Batch, Channel, GAMMA, LAMBDA, Rollout, Team, Validation, gae
+from train import Batch, Channel, Exploration, GAMMA, LAMBDA, Rollout, Team, Validation, gae, hairpin_seeds
+
+
+class ActionDistribution(unittest.TestCase):
+    def test_squashing_sends_bounded_actions_but_scores_the_original_draw(self):
+        channel = Channel("local", 0, 0)
+        with torch.random.fork_rng(devices=[]), torch.no_grad(), Batch(4, channel) as env:
+            torch.manual_seed(6)
+            team = Team(channel)
+            team.driver.mean.bias[:] = torch.tensor([12., -0.7])
+            roll = Rollout(env, team, 1, seed=7)
+            roll.exploration = Exploration(squash=True)
+            roll.collect()
+            latent = roll.action[0]
+            self.assertTrue((latent[:, 0] > 1).all())
+            torch.testing.assert_close(torch.from_numpy(env.actions), latent.tanh())
+            dist = team.driver.distribution(roll.obs[0], roll.exploration)
+            self.assertTrue((dist.mean[:, 0] > 10).all())
+            torch.testing.assert_close(roll.logp[0], dist.log_prob(latent).sum(-1))
+            self.assertTrue(torch.isfinite(roll.logp).all())
+
+    def test_annealing_changes_noise_not_the_greedy_driver(self):
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(7)
+            channel = Channel("local", 0, 0)
+            team = Team(channel)
+            obs = torch.randn(8, 11)
+            default, _ = team.driver(obs)
+            reduced, _ = team.driver(obs, Exploration(scale=0.1))
+            torch.testing.assert_close(reduced.mean, default.mean)
+            torch.testing.assert_close(reduced.stddev, default.stddev * 0.1)
+            target = Team(channel)
+            target.start_from_driver({"channel": channel._asdict(), "team": team.state_dict(),
+                                      "exploration": {"scale": 0.1}})
+            transferred, _ = target.driver(obs)
+            torch.testing.assert_close(transferred.stddev, reduced.stddev)
+
+
+class HairpinPractice(unittest.TestCase):
+    def test_tight_turns_and_minimum_approach(self):
+        # Measured 21 m and 20 m corners from the earlier development run.
+        roads = np.array([2147483800, 2147483896], dtype=np.uint32)
+        np.testing.assert_array_equal(hairpin_seeds(roads, radius=21, approach=0), roads)
+        self.assertIn(roads[1], hairpin_seeds(roads, radius=20, approach=0))
+        self.assertEqual(len(hairpin_seeds(roads, radius=21, approach=200)), 0)
+
+
+class TimePenalty(unittest.TestCase):
+    def test_cost_includes_crash_tick_and_survives_autoreset(self):
+        seeds = np.array([42], dtype=np.uint32)
+        action = np.array([[1, 1]], dtype=np.float32)
+        local = Channel("local", 0, 0)
+        with Batch(1, local, 0.01) as low, Batch(1, local, 0.03) as high:
+            low.reset(seeds)
+            high.reset(seeds)
+            crashes = 0
+            for _ in range(100):
+                low.step(action, seeds)
+                high.step(action, seeds)
+                self.assertEqual(low.status[0], high.status[0])
+                self.assertAlmostEqual(low.rewards[0] - high.rewards[0], 0.02, places=5)
+                if low.status[0]:
+                    crashes += 1
+                    if crashes == 2:
+                        break
+            self.assertEqual(crashes, 2)
 
 
 class TemporalCredit(unittest.TestCase):
@@ -53,37 +118,197 @@ class DriverVisibility(unittest.TestCase):
 
 
 class DriverHandoff(unittest.TestCase):
+    def test_direct_actor_preserves_bounded_controls_through_reload_and_radio_handoff(self):
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            local = Channel("local", 0, 0)
+            source = Team(local, 0)
+            obs = torch.randn(8, 11)
+            weight = torch.randn(2, 11)
+            bias = torch.tensor([0.3, -0.2])
+            source.driver.mean.weight.copy_(weight)
+            source.driver.mean.bias.copy_(bias)
+            saved = {"channel": local._asdict(), "team": source.state_dict()}
+            restored = Team.from_checkpoint(saved)
+            driving, value = restored.driver(obs)
+            expected = (obs @ weight.T + bias).tanh()
+            torch.testing.assert_close(driving.mean, expected)
+            team = Team(Channel("learned", 1, 400), 0)
+            team.start_from_driver(saved)
+            for bit in ([1., 0.], [0., 1.]):
+                augmented = torch.cat((obs, torch.tensor(bit).expand(8, -1)), -1)
+                policy, estimate = team.driver(augmented)
+                torch.testing.assert_close(policy.mean, expected)
+                torch.testing.assert_close(estimate, value)
+
+    def test_wide_and_team_checkpoints_reproduce_greedy_actions(self):
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            torch.manual_seed(19)
+            for width, channel in [(16, Channel('local', 0, 0)), (8, Channel('learned', 1, 400))]:
+                source = Team(channel, width)
+                loaded = Team.from_checkpoint({'channel': channel._asdict(), 'team': source.state_dict()})
+                obs = torch.randn(5, 11 if width == 16 else 13)
+                before = source.driver.controls(source.driver.features(obs))
+                after = loaded.driver.controls(loaded.driver.features(obs))
+                torch.testing.assert_close(before, after)
+                if source.sender is not None:
+                    road = torch.randn(5, 59)
+                    torch.testing.assert_close(source.sender.messages(road), loaded.sender.messages(road))
+
     def test_unseen_context_initially_preserves_policy_and_value(self):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(4)
             local = Channel("local", 0, 0)
+            obs = torch.randn(4, 11)
+            for width in (0, 8):
+                source = Team(local, width)
+                checkpoint = {"channel": local._asdict(), "team": source.state_dict()}
+                policy, value = source.driver(obs)
+                for channel in (local, Channel("full", 0, 0), Channel("learned", 1, 400), Channel("random", 1, 400)):
+                    target = Team(channel, width)
+                    target.start_from_driver(checkpoint)
+                    with Batch(len(obs), channel) as env:
+                        extended = torch.randn(*env.driver.shape)
+                    extended[:, :11] = obs
+                    new_policy, new_value = target.driver(extended)
+                    torch.testing.assert_close(new_policy.mean, policy.mean)
+                    torch.testing.assert_close(new_policy.stddev, policy.stddev)
+                    torch.testing.assert_close(new_value, value)
+
+    def test_waypoint_is_one_xy_pair_and_the_receiver_sees_only_a_delayed_sign(self):
+        seeds = np.arange(12, dtype=np.uint32)
+        for distance in (5, 20, 60, 140):
+            channel = Channel.resolve("waypoint", 1, 400, distance)
+            with Batch(len(seeds), channel) as env, Batch(len(seeds), Channel("full", 0, 0)) as full:
+                env.reset(seeds)
+                full.reset(seeds)
+                full.listen()
+                start = 11 + 2 * (distance // 5)
+                np.testing.assert_allclose(env.planner, full.driver[:, start:start+2])
+                for tick in range(29):
+                    env.symbols[:] = int(tick >= 20)
+                    env.listen()
+                    self.assertEqual(env.driver.shape, (len(seeds), 12))
+                    np.testing.assert_array_equal(env.driver[:, -1], 0 if tick < 8 else -1 if tick < 28 else 1)
+                    env.step(env.actions, seeds)
+
+    def test_waypoint_bernoulli_tracks_geometry_after_reload(self):
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            for distance in (20, 60, 140):
+                channel = Channel.resolve("waypoint", 1, 400, distance)
+                team = Team(channel)
+                team.sender.logits.weight.copy_(torch.tensor([[1., -2.]]))
+                team.sender.logits.bias.fill_(1.)
+                saved = {"team": team.state_dict(), "channel": channel._asdict()}
+                sender = Team.from_checkpoint(saved).sender
+                xy = torch.tensor([[0., 1.], [.5, .5]]) * (distance / 140)
+                policy, _ = sender(xy)
+                torch.testing.assert_close(policy.probs, torch.tensor([-1., .5]).sigmoid())
+                torch.testing.assert_close(sender.greedy(xy), torch.tensor([False, True]))
+
+    def test_waypoint_cannot_be_an_off_grid_or_nonexistent_sample(self):
+        for distance in (-5, 0, 21, 145):
+            with self.assertRaises(ValueError):
+                Channel.resolve("waypoint", 1, 400, distance)
+
+    def test_matched_handoff_replays_first_rollout_with_identical_exploration(self):
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(2)
+            local = Channel("local", 0, 0)
             source = Team(local)
             checkpoint = {"channel": local._asdict(), "team": source.state_dict()}
-            obs = torch.randn(4, 11)
-            policy, value = source.driver(obs)
-            for channel in (local, Channel("full", 0, 0), Channel("learned", 1, 400)):
-                target = Team(channel)
-                target.start_from_driver(checkpoint)
-                with Batch(len(obs), channel) as env:
-                    extended = torch.randn(*env.driver.shape)
-                extended[:, :11] = obs
-                new_policy, new_value = target.driver(extended)
-                torch.testing.assert_close(new_policy.mean, policy.mean)
-                torch.testing.assert_close(new_policy.stddev, policy.stddev)
-                torch.testing.assert_close(new_value, value)
+            reference = None
+            for channel in (local, Channel("random", 1, 400), Channel("learned", 1, 400),
+                            Channel("random-signed", 1, 400), Channel("brake-signed", 1, 400),
+                            Channel("waypoint", 1, 400, 60)):
+                team = Team(channel)
+                team.start_from_driver(checkpoint)
+                torch.manual_seed(8)
+                with Batch(8, channel) as env:
+                    roll = Rollout(env, team, 128, seed=8, sender_rng=torch.Generator().manual_seed(9))
+                    roll.collect()
+                    if reference is None:
+                        reference = roll
+                    else:
+                        torch.testing.assert_close(roll.action, reference.action, atol=0, rtol=0)
+                        torch.testing.assert_close(roll.reward, reference.reward, atol=0, rtol=0)
+                        torch.testing.assert_close(roll.value, reference.value, atol=0, rtol=0)
+
+    def test_scripted_bit_is_permuted_before_latency_and_held_for_one_second(self):
+        # Identical approaches, but one driver accelerates while the other coasts.
+        # Full throttle alone can yield unanimous warnings at each clock edge.
+        seeds = np.arange(64, dtype=np.uint32).repeat(2)
+        active = np.ones(len(seeds), dtype=bool)
+        active[0] = False
+        rng = np.random.default_rng(37)
+        action = np.zeros((len(seeds), 2), np.float32)
+        action[::2, 1] = 1
+        with Batch(len(seeds), Channel("brake-signed", 1, 0)) as live, \
+             Batch(len(seeds), Channel("brake-signed", 1, 400)) as delayed:
+            live.reset(seeds)
+            delayed.reset(seeds)
+            packets = []
+            mixed = False
+            for tick in range(49):
+                live.listen()
+                delayed.listen(shuffle=rng, running=active)
+                np.testing.assert_array_equal(live.driver[:, :11], delayed.driver[:, :11])
+                if tick % 20 == 0:
+                    original = live.driver[:, -1]
+                    sent = 2 * delayed.symbols - 1
+                    np.testing.assert_array_equal(np.sort(sent[active]), np.sort(original[active]))
+                    self.assertEqual(sent[0], original[0])
+                    if tick == 40:
+                        self.assertTrue(np.any(original[::2] > original[1::2]))
+                    mixed |= bool(np.any(sent != original))
+                    packets.append(sent)
+                expected = 0 if tick < 8 else packets[(tick - 8) // 20]
+                np.testing.assert_array_equal(delayed.driver[:, -1], expected)
+                live.step(action, seeds)
+                delayed.step(action, seeds)
+            self.assertTrue(mixed)
+
+    def test_coin_matches_delivery_and_replays_across_batch_orders(self):
+        def packets(seeds):
+            with Batch(len(seeds), Channel("random", 1, 400)) as env:
+                env.reset(seeds)
+                trace = []
+                for t in range(48):
+                    env.listen()
+                    trace.append(env.driver[:, 11:].copy())
+                    env.step(env.actions, seeds)
+                return np.array(trace)
+
+        seeds = np.arange(32, dtype=np.uint32)
+        history = packets(seeds)
+        np.testing.assert_array_equal(history[:8], 0)
+        np.testing.assert_array_equal(history[8:].sum(-1), 1)
+        for start in (8, 28):
+            np.testing.assert_array_equal(history[start:start+20], np.broadcast_to(history[start], (20, 32, 2)))
+        self.assertTrue((history[8] != history[28]).any())
+        np.testing.assert_array_equal(history, packets(seeds[::-1].copy())[:, ::-1])
 
     def test_bootstrap_does_not_skip_a_message_at_the_rollout_boundary(self):
         with torch.random.fork_rng(devices=[]):
             channel = Channel("learned", 1, 400)
             torch.manual_seed(7)
             with Batch(2, channel) as env:
-                roll = Rollout(env, Team(channel), 8, seed=0)
+                team = Team(channel)
+                # Keep both cars on the starting straight through both packets:
+                # crashing resets the radio clock independently for that car.
+                torch.nn.init.zeros_(team.driver.mean.weight)
+                roll = Rollout(env, team, 20, seed=0)
+                roll.exploration = Exploration(scale=0.01)
                 roll.collect()
+                self.assertFalse(roll.obs[:8, :, 11:].any())
+                self.assertTrue((roll.obs[8:, :, 11:].sum(-1) == 1).all())
                 first = roll.symbol[0].clone()
                 roll.collect()
                 self.assertTrue(roll.due[0].all())
-                torch.testing.assert_close(roll.obs[0, :, 11:13].argmax(-1), first)
-                torch.testing.assert_close(roll.obs[0, :, -1], torch.full((2,), 0.4))
+                self.assertFalse(roll.due[1:20].any())
+                self.assertEqual(roll.obs.shape[-1], 13)
+                received = roll.obs[:, :, 11:].argmax(-1)
+                torch.testing.assert_close(received[:8], first.expand(8, -1))
+                torch.testing.assert_close(received[8:], roll.symbol[0].expand(12, -1))
 
 
 class Plateau(unittest.TestCase):

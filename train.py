@@ -1,8 +1,8 @@
-"""PPO reference for the rally experiment: an eight-unit driver and an optional symbol sender.
+"""PPO for a direct 11-to-2 driver with optional preview or a discrete radio.
 
-    python train.py --checkpoint checkpoints/driver.pt
-    python train.py --from-driver checkpoints/driver.pt --mode full
-    python train.py --checkpoint checkpoints/driver.pt --eval 200
+    python train.py --checkpoint checkpoints/direct.pt
+    python train.py --from-driver checkpoints/direct.pt --mode waypoint --distance 60
+    python train.py --checkpoint checkpoints/direct.pt --eval 200
 """
 
 import argparse
@@ -15,20 +15,28 @@ from typing import NamedTuple
 import numpy as np
 import torch
 from torch import nn
-from torch.distributions import Categorical, Normal
+from torch.distributions import Bernoulli, Categorical, Normal
 from torch.nn.functional import mse_loss
 
 ROOT = Path(__file__).resolve().parent
 
 # Bit budgets each mode accepts, in the native ABI's mode order.
-BITS = {"local": (0,), "learned": (1, 2, 4), "brake": (1,), "pace": (2, 4), "full": (0,), "delayed": (0,)}
-MODES = tuple(BITS)
+BITS = {"local": (0,), "learned": (1, 2, 4), "brake": (1,), "pace": (2, 4), "full": (0,), "delayed": (0,),
+        "random": (1,)}
+# The compact radio shares the native packet clock, delay and reset behavior.
+SIGNED_MODES = {"waypoint": "learned", "random-signed": "random", "brake-signed": "learned"}
+MODES = (*BITS, *SIGNED_MODES)
+MAP_SPACING, MAP_RANGE = 5, 140
+POWERS = (60, 120, 180, 240)
+CARS = {"stock": 0, "high-limit": 1, "boost": 2, **{f"{kw}kw": kw for kw in POWERS}}
+DEFAULT_CAR = "180kw"
 DELAYS = (0, 100, 200, 400)
 OUTCOMES = ("running", "finished", "offroad", "timeout", "stalled")
 RUNNING, FINISHED = 0, 1
 
-LOCAL_DIM, PLANNER_DIM, HIDDEN_DIM = 11, 59, 8
-TICKS_PER_SECOND, TICKS_PER_DECISION, FAILURE_SECONDS = 20, 8, 60.0
+LOCAL_DIM, PLANNER_DIM = 11, 59
+DRIVER_WIDTH, SENDER_WIDTH = 0, 8
+TICKS_PER_SECOND, TICKS_PER_DECISION, FAILURE_SECONDS = 20, 20, 60.0
 TRAIN_SEEDS = (0, 2**30)
 EVAL_SEED_START = 2**30
 VALIDATION_SEED_START = 2**31  # checkpoint selection must not see the final test stages
@@ -39,15 +47,26 @@ LEARNING_RATE, EPOCHS, MINIBATCHES = 3e-4, 4, 4
 CLIP, VALUE_COEF, SENDER_ENTROPY_COEF, MAX_GRAD_NORM = 0.2, 0.5, 0.01, 0.5
 GAMMA, LAMBDA = 0.995, 0.95
 REWARD_SCALE = 0.1  # keep critic targets near unit scale
+DEFAULT_TIME_PENALTY = 0.01
 
 
 class Channel(NamedTuple):
     mode: str
     bits: int
     delay: int
+    distance: int = 0
 
     @classmethod
-    def resolve(cls, mode, bits, delay):
+    def resolve(cls, mode, bits, delay, distance=0):
+        if mode == "waypoint":
+            if distance not in range(MAP_SPACING, MAP_RANGE + 1, MAP_SPACING):
+                raise ValueError("waypoint mode needs --distance in 5 m steps from 5 to 140")
+        elif distance:
+            raise ValueError("--distance applies only to waypoint mode")
+        if mode in SIGNED_MODES:
+            if bits != 1:
+                raise ValueError(f"{mode} mode needs one bit")
+            return cls(mode, bits, delay, distance)
         allowed = BITS[mode]
         if len(allowed) == 1:
             bits = allowed[0]
@@ -68,9 +87,12 @@ def load_native():
     handle, matrix = ctypes.c_void_p, array(np.float32, 2)
     seeds, flags = array(np.uint32, 1), array(np.uint8, 1)
     signatures = {
-        "create": (handle, [ctypes.c_int] * 4),
+        "create": (handle, [ctypes.c_int] * 4 + [ctypes.c_float, ctypes.c_int, ctypes.c_int]),
+        "track": (None, [handle, matrix]),
+        "approach": (None, [ctypes.c_int, seeds, ctypes.c_int, array(np.float32, 1)]),
         "free": (None, [handle]),
         "reset": (None, [handle, seeds, matrix, flags]),
+        "warnings": (None, [handle, array(np.int32, 1)]),
         "listen": (None, [handle, array(np.int32, 1), matrix]),
         "step": (None, [handle, matrix, seeds, array(np.float32, 1), flags, matrix, flags]),
     }
@@ -80,6 +102,13 @@ def load_native():
     return lib
 
 
+def hairpin_seeds(candidates, *, radius, approach):
+    """Keep roads with an integer-radius bend at least this tight after a straight."""
+    peak = np.empty(len(candidates), np.float32)
+    load_native().rally_batch_approach(len(candidates), candidates, approach, peak)
+    return candidates[peak > np.sin(1 / (radius + 0.5))]
+
+
 class Batch:
     """The native simulator. Its arrays are overwritten in place by every call.
 
@@ -87,12 +116,21 @@ class Batch:
     A planner row is only refreshed when that env's decision is due.
     """
 
-    def __init__(self, n, channel):
+    def __init__(self, n, channel, time_penalty=DEFAULT_TIME_PENALTY, strong_finish=False, *, car=DEFAULT_CAR):
         self.lib = load_native()
-        self.handle = self.lib.rally_batch_create(n, MODES.index(channel.mode), channel.bits, channel.delay)
+        self.signed = channel.mode in SIGNED_MODES
+        self.scripted = channel.mode == "brake-signed"
+        native = SIGNED_MODES.get(channel.mode, channel.mode)
+        self.handle = self.lib.rally_batch_create(
+            n, MODES.index(native), channel.bits, channel.delay, time_penalty, strong_finish, CARS[car]
+        )
         if not self.handle:
             raise ValueError(f"the native simulator rejected {n} envs with {channel}")
-        self.planner = np.zeros((n, PLANNER_DIM), np.float32)
+        self._planner_buffer = np.zeros((n, PLANNER_DIM), np.float32)
+        self.planner = self._planner_buffer
+        if channel.mode == "waypoint":
+            offset = 2 * (channel.distance // MAP_SPACING)
+            self.planner = self._planner_buffer[:, offset:offset + 2]
         # C always writes a full row. Expose only the relevant columns, without a copy.
         stride = LOCAL_DIM + (PLANNER_DIM if channel.mode in ("full", "delayed") else 16) + 1
         self._driver_buffer = np.empty((n, stride), np.float32)
@@ -111,21 +149,36 @@ class Batch:
         self.handle = None
 
     def reset(self, seeds):
-        self.lib.rally_batch_reset(self.handle, seeds, self.planner, self.due)
+        self.lib.rally_batch_reset(self.handle, seeds, self._planner_buffer, self.due)
 
-    def listen(self):
+    def listen(self, *, shuffle=None, running=None):
+        if self.scripted:
+            self.lib.rally_batch_warnings(self.handle, self.symbols)
+        if shuffle is not None and self.due.any():
+            due = running & (self.due != 0)
+            self.symbols[due] = shuffle.permutation(self.symbols[due])
         self.lib.rally_batch_listen(self.handle, self.symbols, self._driver_buffer)
+        if self.signed:
+            # (0,0) in flight, (1,0) for bit 0, (0,1) for bit 1.
+            symbols = self._driver_buffer[:, LOCAL_DIM:LOCAL_DIM + 2]
+            np.subtract(symbols[:, 1], symbols[:, 0], out=symbols[:, 0])
 
     def step(self, actions, next_seeds):
         self.actions[:] = actions
         self.lib.rally_batch_step(
-            self.handle, self.actions, next_seeds, self.rewards, self.status, self.planner, self.due
+            self.handle, self.actions, next_seeds, self.rewards, self.status, self._planner_buffer, self.due
         )
 
 
 def driver_dim(channel):
     if channel.mode == "local":
         return LOCAL_DIM
+    if channel.mode in SIGNED_MODES:
+        return LOCAL_DIM + 1
+    if channel.mode in ("learned", "random"):
+        # Only the emitted one-hot symbol, not the age clock or unused categories.
+        # Before first delivery all symbol inputs are zero.
+        return LOCAL_DIM + (1 << channel.bits)
     if channel.mode == "full":
         # Current speed is already local, and the live map's age is always zero.
         return LOCAL_DIM + PLANNER_DIM - 1
@@ -134,15 +187,33 @@ def driver_dim(channel):
     return LOCAL_DIM + 16 + 1  # one-hot symbol and age
 
 
-class Driver(nn.Module):
-    """System 1: one hidden layer, no persistent state between ticks."""
+class Exploration(NamedTuple):
+    """Where to inject noise and how much of the learned standard deviation to use."""
 
-    def __init__(self, obs_dim):
+    squash: bool = False
+    scale: float = 1.0
+
+    def action(self, sample):
+        # In the original mode the simulator clips the Gaussian draw.
+        return sample.tanh() if self.squash else sample
+
+
+def checkpoint_width(saved):
+    # Early checkpoints have no width metadata. A direct actor has no local layer.
+    local = saved["team"].get("driver.local.weight")
+    return 0 if local is None else local.shape[0]
+
+
+class Driver(nn.Module):
+    """Memoryless System 1. Width zero feeds sensors straight into the control head."""
+
+    def __init__(self, obs_dim, width):
         super().__init__()
-        self.local = nn.Linear(LOCAL_DIM, HIDDEN_DIM)
-        self.mean = nn.Linear(HIDDEN_DIM, 2)
+        self.width = width
+        self.local = nn.Linear(LOCAL_DIM, width) if width else None
+        self.mean = nn.Linear(width or LOCAL_DIM, 2)
         self.log_std = nn.Parameter(torch.full((2,), -0.5))
-        # Training only: value prediction does not compete for the eight actor units.
+        # Training only: value prediction does not compete for actor units.
         self.critic_local = nn.Linear(LOCAL_DIM, 64)
         self.critic = nn.Sequential(nn.Tanh(), nn.Linear(64, 64), nn.Tanh(), nn.Linear(64, 1))
         nn.init.orthogonal_(self.mean.weight, 0.01)
@@ -150,10 +221,16 @@ class Driver(nn.Module):
         # Split the input weights so masking the preview preserves the same
         # initialization for every shared parameter at a given seed.
         extra = obs_dim - LOCAL_DIM
-        self.context = nn.Linear(extra, HIDDEN_DIM, bias=False) if extra else None
+        if not width and extra:
+            # Extend the direct head only after initializing the shared weights.
+            self.mean.in_features = obs_dim
+            self.mean.weight = nn.Parameter(nn.functional.pad(self.mean.weight.detach(), (0, extra)))
+        self.context = nn.Linear(extra, width, bias=False) if extra and width else None
         self.critic_context = nn.Linear(extra, 64, bias=False) if extra else None
 
     def features(self, obs):
+        if self.local is None:
+            return obs
         z = self.local(obs[..., :LOCAL_DIM])
         if self.context is not None:
             z = z + self.context(obs[..., LOCAL_DIM:])
@@ -168,43 +245,88 @@ class Driver(nn.Module):
             z = z + self.critic_context(obs[..., LOCAL_DIM:])
         return self.critic(z).squeeze(-1)
 
-    def forward(self, obs):
-        policy = Normal(self.controls(self.features(obs)), self.log_std.exp())
-        return policy, self.value(obs)
+    def distribution(self, obs, exploration):
+        hidden = self.features(obs)
+        center = self.mean(hidden) if exploration.squash else self.controls(hidden)
+        std = self.log_std.exp()
+        if exploration.scale != 1.0:
+            std = std * exploration.scale
+        return Normal(center, std)
+
+    def forward(self, obs, exploration=Exploration()):
+        return self.distribution(obs, exploration), self.value(obs)
 
 
 class Sender(nn.Module):
-    """System 2: maps the road ahead and the speed to one of 2^bits symbols."""
-
-    def __init__(self, bits):
-        super().__init__()
-        self.trunk = nn.Sequential(nn.Linear(PLANNER_DIM, 128), nn.Tanh(), nn.Linear(128, 128), nn.Tanh())
-        self.logits = nn.Linear(128, 2**bits)
-        self.value = nn.Linear(128, 1)
-        nn.init.orthogonal_(self.logits.weight, 0.01)
-        nn.init.zeros_(self.logits.bias)
-
-    def forward(self, planner):
-        features = self.trunk(planner)
-        return self.logits(features), self.value(features).squeeze(-1)
-
-
-class Team(nn.Module):
-    """The networks share a reward, never features or gradients. Only learned mode has a sender."""
+    """A single XY-to-logit decision or the original full-map categorical policy."""
 
     def __init__(self, channel):
         super().__init__()
-        self.driver = Driver(driver_dim(channel))
-        self.sender = Sender(channel.bits) if channel.mode == "learned" else None
+        self.binary = channel.mode == "waypoint"
+        inputs = 2 if self.binary else PLANNER_DIM
+        # Native coordinates are divided by 140 m. Normalize by the actual
+        # lookahead so the straight-ahead point is (0, 1) at every distance.
+        self.scale = MAP_RANGE / channel.distance if self.binary else 1.
+        if self.binary:
+            self.trunk = nn.Identity()
+            self.logits = nn.Linear(inputs, 1)
+        else:
+            self.trunk = nn.Sequential(nn.Linear(inputs, SENDER_WIDTH), nn.Tanh())
+            self.logits = nn.Linear(SENDER_WIDTH, 2**channel.bits)
+        self.critic = nn.Sequential(nn.Linear(inputs, 64), nn.Tanh(), nn.Linear(64, 64), nn.Tanh(), nn.Linear(64, 1))
+        nn.init.orthogonal_(self.logits.weight, 0.01)
+        nn.init.zeros_(self.logits.bias)
+
+    def normalize(self, planner):
+        return planner if self.scale == 1 else planner * self.scale
+
+    def messages(self, planner):
+        return self.logits(self.trunk(self.normalize(planner)))
+
+    def greedy(self, planner):
+        logits = self.messages(planner)
+        return logits.squeeze(-1) >= 0 if self.binary else logits.argmax(-1)
+
+    def forward(self, planner):
+        inputs = self.normalize(planner)
+        logits = self.logits(self.trunk(inputs))
+        policy = Bernoulli(logits=logits.squeeze(-1)) if self.binary else Categorical(logits=logits)
+        return policy, self.critic(inputs).squeeze(-1)
+
+
+class Team(nn.Module):
+    """The networks share a reward, never features or gradients."""
+
+    def __init__(self, channel, width=DRIVER_WIDTH, *, car=DEFAULT_CAR):
+        super().__init__()
+        self.car = car
+        self.driver = Driver(driver_dim(channel), width)
+        self.sender = Sender(channel) if channel.mode in ("learned", "waypoint") else None
+
+    @classmethod
+    def from_checkpoint(cls, saved):
+        channel = Channel(**saved["channel"])
+        team = cls(channel, checkpoint_width(saved), car=saved.get("car", "stock"))
+        team.load_state_dict(saved["team"])
+        return team.eval()
 
     def start_from_driver(self, checkpoint):
         """Transfer the local policy, critic and exploration scale, not optimizer history."""
         if checkpoint["channel"]["mode"] != "local":
             raise ValueError("--from-driver requires a local-only checkpoint")
         weights = {key.removeprefix("driver."): value for key, value in checkpoint["team"].items()}
-        if self.driver.context is not None:
+        if checkpoint_width(checkpoint) != self.driver.width:
+            raise ValueError("--from-driver requires the same driver width")
+        scale = checkpoint.get("exploration", {}).get("scale", 1.0)
+        if scale != 1.0:
+            weights["log_std"] = weights["log_std"] + float(np.log(scale))
+        if self.driver.critic_context is not None:
             # At handoff, no new observation can change a decision. Both paths can learn.
-            weights["context.weight"] = torch.zeros_like(self.driver.context.weight)
+            if self.driver.context is not None:
+                weights["context.weight"] = torch.zeros_like(self.driver.context.weight)
+            else:
+                extra = self.driver.mean.in_features - LOCAL_DIM
+                weights["mean.weight"] = nn.functional.pad(weights["mean.weight"], (0, extra))
             weights["critic_context.weight"] = torch.zeros_like(self.driver.critic_context.weight)
         self.driver.load_state_dict(weights)
 
@@ -216,10 +338,18 @@ def score_seconds(status, ticks):
 class Rollout:
     """Advance exactly horizon ticks. The final value bootstraps the next decision."""
 
-    def __init__(self, env, team, horizon, seed):
+    def __init__(self, env, team, horizon, seed, hairpin_fraction=0.0, *, sender_rng=None):
+        self.sender_rng = sender_rng
         n = len(env.status)
         self.env, self.team = env, team
+        self.exploration = Exploration()
         self.rng = np.random.default_rng(seed)
+        self.hairpin_fraction = hairpin_fraction
+        if hairpin_fraction:
+            # Independent RNG so practice does not advance the ordinary seed stream.
+            self.practice = self.rng.spawn(1)[0]
+            pool = self.practice.integers(*TRAIN_SEEDS, 16384, dtype=np.uint32)
+            self.hairpins = hairpin_seeds(pool, radius=21, approach=0)
         self.ticks = np.zeros(n, np.int64)
         shape = (horizon, n)
         self.obs = torch.zeros(*shape, env.driver.shape[1])
@@ -227,15 +357,19 @@ class Rollout:
         self.logp, self.reward, self.done = (torch.zeros(shape) for _ in range(3))
         self.value = torch.zeros(horizon + 1, n)
         if team.sender is not None:
-            self.planner = torch.zeros(*shape, PLANNER_DIM)
+            self.planner = torch.zeros(*shape, env.planner.shape[1])
             self.due = torch.zeros_like(self.value, dtype=torch.bool)
-            self.symbol = torch.zeros(shape, dtype=torch.int64)
+            self.symbol = torch.zeros(shape, dtype=torch.float32 if team.sender.binary else torch.int64)
             self.symbol_logp, self.sender_value = torch.zeros(shape), torch.zeros_like(self.value)
         env.reset(self.draw_seeds(n))
         self.next_seeds = self.draw_seeds(n)
 
     def draw_seeds(self, count):
-        return self.rng.integers(*TRAIN_SEEDS, count, dtype=np.uint32)
+        seeds = self.rng.integers(*TRAIN_SEEDS, count, dtype=np.uint32)
+        if self.hairpin_fraction and count:
+            replace = self.practice.random(count) < self.hairpin_fraction
+            seeds[replace] = self.practice.choice(self.hairpins, size=replace.sum())
+        return seeds
 
     def send(self, t, bootstrap=False):
         """At the rollout boundary only estimate value; no sender action is committed."""
@@ -243,9 +377,11 @@ class Rollout:
         due = self.due[t]
         if due.any():
             planner = torch.from_numpy(self.env.planner)[due]
-            logits, value = self.team.sender(planner)
-            policy = Categorical(logits=logits)
-            symbol = policy.sample()
+            policy, value = self.team.sender(planner)
+            if self.team.sender.binary:
+                symbol = torch.bernoulli(policy.probs, generator=self.sender_rng)
+            else:
+                symbol = torch.multinomial(policy.probs, 1, generator=self.sender_rng).squeeze(-1)
             self.sender_value[t, due] = value
             self.env.symbols[due.numpy()] = symbol.numpy()
             if not bootstrap:
@@ -263,10 +399,12 @@ class Rollout:
                 self.send(t)
             env.listen()
             self.obs[t] = torch.from_numpy(env.driver)
-            policy, self.value[t] = driver(self.obs[t])
+            policy, self.value[t] = driver(self.obs[t], self.exploration)
+            # Keep the latent draw. The fixed tanh Jacobian cancels in the PPO
+            # ratio, and inverting an action rounded to ±1 would be singular.
             self.action[t] = policy.sample()
             self.logp[t] = policy.log_prob(self.action[t]).sum(-1)
-            env.step(self.action[t].numpy(), self.next_seeds)
+            env.step(self.exploration.action(self.action[t]).numpy(), self.next_seeds)
 
             done = env.status != RUNNING
             self.reward[t] = torch.from_numpy(env.rewards)
@@ -329,14 +467,13 @@ def update(team, optimizer, roll):
     for _ in range(EPOCHS):
         # Keep whole horizons together so every sender minibatch contains decisions.
         for envs in torch.randperm(reward.shape[1]).chunk(MINIBATCHES):
-            policy, value = team.driver(roll.obs[:, envs])
+            policy, value = team.driver(roll.obs[:, envs], roll.exploration)
             logp = policy.log_prob(roll.action[:, envs]).sum(-1)
             loss = policy_loss(logp, roll.logp[:, envs], advantage[:, envs])
             loss = loss + VALUE_COEF * mse_loss(value, target[:, envs])
             if team.sender is not None:
                 chose = due[:, envs]
-                logits, value = team.sender(roll.planner[:, envs][chose])
-                policy = Categorical(logits=logits)
+                policy, value = team.sender(roll.planner[:, envs][chose])
                 logp = policy.log_prob(roll.symbol[:, envs][chose])
                 old_logp = roll.symbol_logp[:, envs][chose]
                 loss = loss + policy_loss(logp, old_logp, sender_advantage[:, envs][chose])
@@ -373,24 +510,36 @@ class Validation:
         return self.stale >= PLATEAU_CHECKS
 
 
-def train(args, channel, path):
+def train(args, channel, path, parent):
     torch.manual_seed(args.seed)
-    team = Team(channel)
-    if args.from_driver:
-        team.start_from_driver(torch.load(args.from_driver, weights_only=True))
-        # Use the same new training seed stream across fine-tuning branches.
+    team = Team(channel, args.width, car=args.car)
+    sender_rng = None
+    if parent is not None:
+        team.start_from_driver(parent)
+        # Match road draws, driver noise and minibatch permutations across branches.
+        # Neither creating the sender nor sampling its packets may advance these streams.
         seed = np.random.SeedSequence([args.seed, 1])
+        torch.manual_seed(args.seed)
+        if team.sender is not None:
+            sender_rng = torch.Generator().manual_seed(args.seed + 2**32 + 1)
     else:
         seed = args.seed
     validation = Validation()
-    stop_on_plateau = channel.mode == "local" and not args.from_driver
-    optimizer = torch.optim.Adam(team.parameters(), lr=LEARNING_RATE, eps=1e-5)
+    stop_on_plateau = channel.mode == "local" and not args.from_driver and not args.fixed_budget
+    optimizer = torch.optim.Adam(team.parameters(), lr=args.lr, eps=1e-5)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if args.snapshots:
+        args.snapshots.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(path.name + ".partial")
-    with Batch(args.envs, channel) as env:
-        roll = Rollout(env, team, args.horizon, seed)
+    with Batch(args.envs, channel, args.time_penalty, args.strong_finish, car=team.car) as env:
+        roll = Rollout(env, team, args.horizon, seed, args.hairpin_fraction, sender_rng=sender_rng)
         for number in range(1, args.updates + 1):
             started = time.perf_counter()
+            fraction = (number - 1) / max(1, args.updates - 1)
+            if args.final_lr is not None:
+                optimizer.param_groups[0]["lr"] = args.lr + fraction * (args.final_lr - args.lr)
+            # Hold the scale fixed across both sampling and all PPO epochs.
+            roll.exploration = Exploration(args.squash, (1 - fraction) + fraction * args.final_noise_scale)
             ended = roll.collect()
             update(team, optimizer, roll)
             line = f"update {number}/{args.updates}  reward/tick {roll.reward.mean():.4f}  episodes {len(ended)}"
@@ -403,14 +552,21 @@ def train(args, channel, path):
             result = evaluate(team, channel, VALIDATION_EPISODES, seed_start=VALIDATION_SEED_START)
             score, rate = result["mean_score_seconds"], result["finish_rate"]
             improved = validation.record(score, rate)
-            if improved:
+            if improved or args.snapshots:
                 checkpoint = {
                     "channel": channel._asdict(), "seed": args.seed, "updates": number,
                     "team": team.state_dict(), "validation": result,
+                    "time_penalty": args.time_penalty, "hairpin_fraction": args.hairpin_fraction,
+                    "strong_finish": args.strong_finish, "width": args.width, "car": team.car,
+                    "lr": args.lr, "final_lr": args.final_lr, "budget": args.updates,
+                    "exploration": roll.exploration._asdict(), "final_noise_scale": args.final_noise_scale,
                     "from_driver": str(args.from_driver) if args.from_driver else None,
                 }
-                torch.save(checkpoint, partial)
-                partial.replace(path)
+                if args.snapshots:
+                    torch.save(checkpoint, args.snapshots / f"{path.stem}-u{number}.pt")
+                if improved:
+                    torch.save(checkpoint, partial)
+                    partial.replace(path)
             print(f"validation {number}  finished {rate:.1%}  score {score:.3f}s"
                   f"  best {validation.best:.3f}s", flush=True)
             if stop_on_plateau and validation.plateau:
@@ -422,29 +578,38 @@ def train(args, channel, path):
 
 
 @torch.no_grad()
-def evaluate(team, channel, episodes, *, seed_start=EVAL_SEED_START):
-    """Play `episodes` held-out stages greedily, once each.
-
-    Every stage gets its own env and is played to its end, so quick crashes are not over-counted.
-    """
-    seeds = np.arange(seed_start, seed_start + episodes, dtype=np.uint32)
+def drive_stages(team, channel, seeds, observe=None, *, sample=None, shuffle=None):
+    """Optional shuffle permutes simultaneous packets among still-active cars, before delay."""
+    episodes = len(seeds)
     outcome = np.zeros(episodes, np.uint8)
     ticks = np.zeros(episodes, np.int64)
     driver = team.driver
-    with Batch(episodes, channel) as env:
+    with Batch(episodes, channel, car=team.car) as env:
         env.reset(seeds)
         running = outcome == RUNNING
         while running.any():
-            due = env.due.astype(bool)
-            if due.any():
-                logits, _ = team.sender(torch.from_numpy(env.planner[due]))
-                env.symbols[due] = logits.argmax(-1).numpy()
-            env.listen()
-            hidden = driver.features(torch.from_numpy(env.driver))
-            env.step(driver.controls(hidden).numpy(), seeds)
+            if team.sender is not None and env.due.any():
+                due = running & (env.due != 0)
+                if due.any():
+                    env.symbols[due] = team.sender.greedy(torch.from_numpy(env.planner[due])).numpy()
+            env.listen(shuffle=shuffle, running=running)
+            if observe is not None:
+                observe(env, running)
+            obs = torch.from_numpy(env.driver)
+            if sample is None:
+                actions = driver.controls(driver.features(obs))
+            else:
+                actions = sample.action(driver.distribution(obs, sample).sample())
+            env.step(actions.numpy(), seeds)
             ticks[running] += 1
             outcome[running] = env.status[running]
             running = outcome == RUNNING
+    return outcome, ticks
+
+
+def evaluate(team, channel, episodes, *, seed_start=EVAL_SEED_START):
+    seeds = np.arange(seed_start, seed_start + episodes, dtype=np.uint32)
+    outcome, ticks = drive_stages(team, channel, seeds)
     return {
         "episodes": episodes,
         "mean_score_seconds": float(score_seconds(outcome, ticks).mean()),
@@ -462,10 +627,28 @@ def positive(text):
 
 def main():
     parser = argparse.ArgumentParser(description="Train or evaluate one rally channel mode.")
-    parser.add_argument("--mode", choices=MODES, help="default: local (driver only)")
-    parser.add_argument("--bits", type=int, choices=(0, 1, 2, 4), help="default: 2; fixed by local/brake/full/delayed")
+    parser.add_argument("--mode", choices=MODES, help="default: local. brake-signed: one scripted bit/s "
+                        "on the same signed channel as waypoint (brake is the original 2.5 Hz demo).")
+    parser.add_argument("--car", choices=CARS, help="Rally2 wheel power (default 180kw), 124 MPH; "
+                        "stock: 89.5 MPH; high-limit/boost: 224 MPH. Evaluation uses the checkpoint car by default.")
+    parser.add_argument("--bits", type=int, choices=(0, 1, 2, 4), help="default: 2; fixed except in learned/pace")
+    parser.add_argument("--distance", type=int, help="waypoint lookahead, in metres along the road (5:5:140)")
     parser.add_argument("--delay", type=int, choices=DELAYS, help="milliseconds, default: 400; unused by local/full")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--width", type=int, choices=(0, 2, 3, 4, 6, 8, 16),
+                        help="driver hidden units (default: 0 for direct control, or inferred from checkpoint)")
+    parser.add_argument("--strong-finish", action="store_true", help="train with +25/-15 instead of +10/-5")
+    parser.add_argument("--time-penalty", type=float, default=DEFAULT_TIME_PENALTY,
+                        help="training reward subtracted every 50 ms, including the terminal tick (default: 0.01)")
+    parser.add_argument("--lr", type=float, default=LEARNING_RATE, help="initial Adam learning rate")
+    parser.add_argument("--final-lr", type=float, help="decay linearly to this rate over the update budget")
+    parser.add_argument("--squash", action="store_true", help="sample driver noise before tanh instead of after")
+    parser.add_argument("--final-noise-scale", type=float, default=1.0,
+                        help="linearly scale learned driver standard deviations from 1 to this fraction")
+    parser.add_argument("--fixed-budget", action="store_true", help="disable plateau stopping for matched runs")
+    parser.add_argument("--hairpin-fraction", type=float, default=0.0,
+                        help="fraction of training resets drawn from roads with 20–21 m radius turns")
+    parser.add_argument("--snapshots", type=Path, help="also save every validation checkpoint in this directory")
     parser.add_argument("--envs", type=positive, default=64)
     parser.add_argument("--horizon", type=positive, default=128, help="trained ticks per env per update")
     parser.add_argument("--updates", type=positive, default=1000, help="update cap; solo pretraining stops on plateau")
@@ -475,31 +658,65 @@ def main():
     operation.add_argument("--eval", type=positive, metavar="N", help="score a checkpoint on N held-out test stages")
     operation.add_argument("--from-driver", type=Path, help="fine-tune a local checkpoint for a fixed update budget")
     args = parser.parse_args()
-    # An explicit checkpoint supplies its own channel; flags may repeat it but not contradict it.
-    saved = torch.load(args.checkpoint, weights_only=True) if args.eval and args.checkpoint else None
-    base = Channel(**saved["channel"]) if saved else Channel("local", 2, 400)
-    flags = (args.mode, args.bits, args.delay)
+    # Inherit the width for both evaluation and transfer. Only evaluation inherits the channel.
+    source = args.checkpoint if args.eval else args.from_driver
+    saved = torch.load(source, weights_only=True) if source else None
+    default_bits = 1 if args.mode in SIGNED_MODES else 2
+    base = Channel(**saved["channel"]) if args.eval and saved else Channel("local", default_bits, 400)
+    flags = (args.mode, args.bits, args.delay, args.distance)
     try:
         channel = Channel.resolve(*(default if flag is None else flag for flag, default in zip(flags, base)))
     except ValueError as error:
         parser.error(str(error))
     suffix = "-tune" if args.from_driver else ""
+    if args.car is None:
+        args.car = saved.get("car", "stock") if args.eval and saved else DEFAULT_CAR
+    if args.car != "stock":
+        suffix += f"-{args.car}"
+    if channel.distance:
+        suffix += f"-{channel.distance}m"
+    inferred = checkpoint_width(saved) if saved else DRIVER_WIDTH
+    if saved and args.width is not None and args.width != inferred:
+        parser.error(f"checkpoint has a {inferred}-unit driver")
+    if args.width is None:
+        args.width = inferred
+    if args.width != 8:  # Original eight-unit files have no width suffix.
+        suffix += f"-w{args.width}"
+    if args.strong_finish:
+        suffix += "-strong"
+    if not 0 < args.final_noise_scale <= 1:
+        parser.error("--final-noise-scale must be in (0, 1]")
+    if args.squash:
+        suffix += "-squash"
+    if args.final_noise_scale != 1.0:
+        suffix += f"-noise{args.final_noise_scale}"
+    if not 0 <= args.hairpin_fraction <= 1:
+        parser.error("--hairpin-fraction must be between 0 and 1")
+    if not np.isfinite(args.lr) or args.lr <= 0:
+        parser.error("--lr must be positive and finite")
+    if args.final_lr is not None and not 0 <= args.final_lr <= args.lr:
+        parser.error("--final-lr must be between zero and --lr")
+    if not np.isfinite(args.time_penalty) or args.time_penalty < 0:
+        parser.error("--time-penalty must be finite and nonnegative")
+    if args.time_penalty != DEFAULT_TIME_PENALTY:
+        suffix += f"-p{args.time_penalty}"
     name = f"{channel.mode}-{channel.bits}b-{channel.delay}ms-s{args.seed}{suffix}.pt"
     path = args.checkpoint or ROOT / "checkpoints" / name
 
     if not args.eval:
-        if channel.mode == "learned" and args.horizon < TICKS_PER_DECISION:
+        if channel.mode in ("learned", "waypoint") and args.horizon < TICKS_PER_DECISION:
             parser.error(f"--horizon must be at least {TICKS_PER_DECISION}, so every env makes a sender decision")
         if args.from_driver and path.resolve() == args.from_driver.resolve():
             parser.error("use a separate output checkpoint to preserve the pretrained driver")
-        train(args, channel, path)
+        train(args, channel, path, saved)
         return
     saved = saved or torch.load(path, weights_only=True)
     if channel != Channel(**saved["channel"]):
         parser.error(f"{path} was trained with {saved['channel']}, not {channel._asdict()}")
-    team = Team(channel)
-    team.load_state_dict(saved["team"])
-    result = {"checkpoint": str(path), **saved["channel"], "seed": saved["seed"], "updates": saved["updates"]}
+    team = Team.from_checkpoint(saved)
+    team.car = args.car
+    result = {"checkpoint": str(path), "car": team.car, **saved["channel"], "seed": saved["seed"], "updates": saved["updates"],
+              "width": team.driver.width, "strong_finish": saved.get("strong_finish", False)}
     print(json.dumps(result | evaluate(team, channel, args.eval), indent=2))
 
 

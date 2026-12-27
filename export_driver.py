@@ -7,33 +7,27 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from train import Batch, Channel, Team, OUTCOMES, VALIDATION_EPISODES, VALIDATION_SEED_START
+from train import CARS, Channel, Team, OUTCOMES, VALIDATION_EPISODES, VALIDATION_SEED_START, drive_stages
 
 
 @torch.no_grad()
-def export(checkpoint):
+def export(checkpoint, *, car=None):
     saved = torch.load(checkpoint, weights_only=True, map_location="cpu")
     channel = Channel(**saved["channel"])
+    team = Team.from_checkpoint(saved)
+    if car is not None:
+        team.car = car
     if channel.mode != "local":
-        raise ValueError("The browser driver takes exactly eleven local observations")
-    team = Team(channel)
-    team.load_state_dict(saved["team"])
-    driver = team.eval().driver
+        raise ValueError("The 3D viewer expects a local driver")
+    driver = team.driver
+    layers = (driver.mean,) if driver.local is None else (driver.local, driver.mean)
     count = VALIDATION_EPISODES
     seeds = np.arange(VALIDATION_SEED_START, VALIDATION_SEED_START + count, dtype=np.uint32)
-    status = np.zeros(count, np.uint8)
-    ticks = np.zeros(count, np.int32)
-    with Batch(count, channel) as env:
-        env.reset(seeds)
-        while (active := status == 0).any():
-            env.listen()
-            features = driver.features(torch.from_numpy(env.driver))
-            env.step(driver.controls(features).numpy(), seeds)
-            ticks[active] += 1
-            status[active] = env.status[active]
+    status, ticks = drive_stages(team, channel, seeds)
     return {
         "update": saved["updates"],
-        "layers": [{"w": layer.weight.tolist(), "b": layer.bias.tolist()} for layer in (driver.local, driver.mean)],
+        "car": team.car,
+        "layers": [{"w": layer.weight.tolist(), "b": layer.bias.tolist()} for layer in layers],
         "stages": [{"seed": int(seed), "status": OUTCOMES[s], "ticks": int(t)}
                    for seed, s, t in zip(seeds, status, ticks)],
     }
@@ -43,5 +37,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--car", choices=CARS, help="replay the frozen policy in a different car")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(export(args.checkpoint), separators=(",", ":"), allow_nan=False) + "\n")
+    args.output.write_text(json.dumps(export(args.checkpoint, car=args.car), separators=(",", ":"), allow_nan=False) + "\n")

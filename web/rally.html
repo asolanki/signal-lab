@@ -34,12 +34,16 @@
       <button id="choose" aria-label="Choose validation stage" aria-haspopup="dialog">
         <span id="stage-name">STAGE 01</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <div class="caption"><span id="badge">PPO</span> <span>8 neurons</span> <span id="range">20 m vision</span><span id="cut" hidden>Brakes off</span></div>
+      <div class="caption"><span id="badge">PPO</span> <span id="architecture"></span> <span id="range">20 m vision</span><span id="cut" hidden>Brakes off</span></div>
     </section>
     <aside id="instruments" hidden>
-      <div class="instrument-title">Policy <span id="update"></span></div>
-      <div class="row"><span>8 activations</span><span>−1 / +1</span></div>
-      <div id="neurons"></div>
+      <div class="instrument-title">Policy <span id="parameters"></span></div>
+      <div class="terms">
+        <div class="row"><span id="source"></span><span>Steer</span><span>Pedal</span></div>
+        <div id="contributions"></div>
+        <div class="row totals"><span>Applied</span><span id="steering"></span><span id="pedal"></span></div>
+      </div>
+      <p class="key">Each bar adds to the control before tanh. <b>Left / brake</b> or <b>right / gas</b>.</p>
       <label><input id="rays" type="checkbox" checked> Show range sensors</label>
       <label><input id="brakes" type="checkbox" checked> Enable brakes</label>
       <p>Switching brakes runs the same policy again on this road.</p>

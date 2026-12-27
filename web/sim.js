@@ -1,4 +1,6 @@
 const statusNames = ['running', 'finished', 'offroad', 'timeout', 'stalled'];
+const cars = new Map([['stock', 0], ['high-limit', 1], ['boost', 2],
+  ['60kw', 60], ['120kw', 120], ['180kw', 180], ['240kw', 240]]);
 
 export function mph(metersPerSecond) {
   return Math.round(metersPerSecond / 0.44704);
@@ -24,8 +26,8 @@ export async function createSim() {
     return { tick, status: statusNames[status], x, y, heading, speed, lateral, yaw, wheel,
       steer, pedal, progress, length, road, rays, map, mapTick, mapSpeed, symbol, sent, age };
   }
-  function reset({ seed = 42, bits = 2, delay = 400, mirror = false } = {}) {
-    if (!api.reset(seed, bits, delay, mirror)) throw new RangeError('Invalid channel settings');
+  function reset({ seed = 42, bits = 2, delay = 400, mirror = false, car = '180kw' } = {}) {
+    if (!api.reset(seed, bits, delay, mirror, cars.get(car) ?? -1)) throw new RangeError('Invalid car or channel settings');
     return state();
   }
   function step(steer, pedal = 0) {

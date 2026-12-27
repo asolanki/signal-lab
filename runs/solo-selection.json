@@ -1,0 +1,48 @@
+{
+  "screened": 11,
+  "finalists": [
+    {
+      "path": "build/reliability/snapshots/s3-h0.25-u575.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 56,
+      "stress_misses": 333,
+      "ordinary_score_s": 36.83701171875
+    },
+    {
+      "path": "build/reliability/snapshots/s4-h0-u300.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 69,
+      "stress_misses": 357,
+      "ordinary_score_s": 37.49794921875
+    },
+    {
+      "path": "build/reliability/snapshots/s4-h0.25-u225.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 75,
+      "stress_misses": 361,
+      "ordinary_score_s": 37.70078125
+    },
+    {
+      "path": "build/reliability/snapshots/s5-h0-u825.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 75,
+      "stress_misses": 368,
+      "ordinary_score_s": 37.37646484375
+    },
+    {
+      "path": "build/reliability/snapshots/s5-h0.25-u900.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 83,
+      "stress_misses": 374,
+      "ordinary_score_s": 37.52001953125
+    },
+    {
+      "path": "build/reliability/snapshots/s3-h0-u675.pt",
+      "roads_per_set": 512,
+      "ordinary_misses": 115,
+      "stress_misses": 404,
+      "ordinary_score_s": 38.98701171875
+    }
+  ],
+  "selected": "build/reliability/snapshots/s3-h0.25-u575.pt"
+}

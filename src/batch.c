@@ -9,9 +9,13 @@ typedef struct {
     Rally *envs;
 } Batch;
 
-Batch *rally_batch_create(int n, int mode, int bits, int delay_ms) {
+Batch *rally_batch_create(int n, int mode, int bits, int delay_ms, float time_penalty,
+                          int strong_finish, int car) {
     RallyConfig cfg;
-    if (n < 1 || !rally_config(&cfg, mode, bits, delay_ms)) return NULL;
+    if (n < 1 || !rally_config(&cfg, mode, bits, delay_ms, car)) return NULL;
+    if (!isfinite(time_penalty) || time_penalty < 0) return NULL;
+    cfg.time_penalty = time_penalty;
+    cfg.strong_finish = strong_finish;
     Batch *b = malloc(sizeof(*b));
     if (!b) return NULL;
     b->count = n;
@@ -39,6 +43,49 @@ void rally_batch_reset(Batch *b, const uint32_t *seeds, float *planner, uint8_t 
         Rally *r = &b->envs[i];
         rally_reset(r, b->cfg, seeds[i], 0);
         publish(r, i, planner, due);
+    }
+}
+
+static float bend(const Point *p) {
+    return fabsf(cross(sub(p[0], p[-1]), sub(p[1], p[0])));
+}
+
+// Filter unmodified procedural roads, not car observations. At turn-in the
+// first change of heading is a half step; the next sample has the full angle.
+void rally_batch_approach(int count, const uint32_t *seeds, int approach, float *peak) {
+    Road road;
+    for (int i = 0; i < count; ++i) {
+        road_generate(&road, seeds[i], 0);
+        const Point *p = road.center + LEAD_IN;
+        int straight = 0;
+        peak[i] = 0;
+        for (int j = 1; j < STAGE_M - 1; ++j) {
+            if (bend(p + j) < 0.001f) {
+                ++straight;
+                continue;
+            }
+            if (straight >= approach) peak[i] = fmaxf(peak[i], bend(p + j + 1));
+            straight = 0;
+        }
+    }
+}
+
+// Diagnostics only, never part of the agent's input. Centerline samples are 1 m apart.
+void rally_batch_track(const Batch *b, float *track) {
+    for (int i = 0; i < b->count; ++i) {
+        const Rally *r = &b->envs[i];
+        const Point *p = r->road.center + LEAD_IN + (int)roundf(r->progress);
+        track[2*i] = r->progress;
+        track[2*i+1] = bend(p);
+    }
+}
+
+// Supply the same map-based brake rule as the demo, but at the learned
+// sender's decision times, before any experimental shuffling or delay.
+void rally_batch_warnings(Batch *b, int32_t *symbols) {
+    for (int i = 0; i < b->count; ++i) {
+        Rally *r = &b->envs[i];
+        if (rally_due(r)) symbols[i] = rally_hint(rally_latest(r)->map, &r->cfg);
     }
 }
 

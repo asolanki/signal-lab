@@ -30,7 +30,7 @@ static void drive(void) {
         if (race.cfg.bits == 4) target = 9 + 4 * (symbol / 2);
     }
     if (obs[3] < 0.95f || fabsf(mid_error) > 1.1f) target = fminf(target, 11);
-    pedal = clip((target - 40 * obs[7]) * 0.65f, -1, 1);
+    pedal = clip((target - SPEED_UNIT * obs[7]) * 0.65f, -1, 1);
 }
 
 static void publish(void) {
@@ -45,15 +45,15 @@ static void publish(void) {
         (float)r->tick, (float)r->status, r->car.pos.x, r->car.pos.y,
         r->car.angle - 1.570796327f, r->car.speed, r->car.lateral, r->car.yaw,
         r->car.wheel, steer, pedal, r->progress, (float)sent->tick,
-        sent->map[MAP_SIZE-1] * 40, got ? (float)got->symbol : -1, (float)sent->symbol,
+        sent->map[MAP_SIZE-1] * SPEED_UNIT, got ? (float)got->symbol : -1, (float)sent->symbol,
         obs[DRIVER_SIZE-1]
     };
     memcpy(telemetry, frame, sizeof(frame));
 }
 
-int reset(uint32_t seed, int bits, int delay, int mirror) {
+int reset(uint32_t seed, int bits, int delay, int mirror, int car) {
     RallyConfig cfg;
-    if (!rally_config(&cfg, bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE, bits, delay)) return 0;
+    if (!rally_config(&cfg, bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE, bits, delay, car)) return 0;
     rally_reset(&race, cfg, seed, mirror);
     steer = pedal = 0;
     publish();

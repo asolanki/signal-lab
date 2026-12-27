@@ -33,6 +33,7 @@ main { text-shadow: 0 2px 9px #0009; }
 button, input, aside { pointer-events: auto; }
 button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0; border: 0; height: 42px; min-width: 42px; background: transparent; color: inherit; font: inherit; text-shadow: inherit; cursor: pointer; transition: background .16s, color .16s; }
 button:hover, button[aria-pressed=true] { color: #ff855d; }
+nav button:disabled { opacity: .45; cursor: default; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 header, .brand, .tools, footer, .caption, .meter, .velocity, nav, .row, .instrument-title { display: flex; align-items: center; }
@@ -84,13 +85,19 @@ body:not([data-phase=playing]) .pause, [data-phase=playing] .start { display: no
 #outcome h1 { font-size: clamp(52px,6vw,94px); }
 #next { padding: 0 18px; background: var(--accent); font-weight: bold; border-radius: 4px; text-shadow: none; }
 #instruments, dialog { background: #10171bf2; backdrop-filter: blur(16px); padding: 22px; border: 1px solid #fff2; border-radius: 9px; }
-#instruments { position: absolute; top: calc(var(--top) + 56px); right: var(--pad); width: 255px; z-index: 2; }
-.instrument-title, .row { justify-content: space-between; }
-.instrument-title { font-size: 13px; }
-.row { color: #bbcad1; font-size: 10px; margin: 23px 0 10px; }
-#neurons { display: flex; height: 66px; gap: 6px; margin-bottom: 12px; }
-#neurons i { flex: 1; height: 100%; background: linear-gradient(transparent 49%, #fff9 49%, #fff9 51%, transparent 51%), #fff1; position: relative; }
-#neurons b { position: absolute; top: 50%; height: 50%; width: 100%; transform-origin: top; background: var(--accent); }
+#instruments { position: absolute; top: calc(var(--top) + 56px); right: var(--pad); width: min(280px, 92vw); z-index: 2; max-height: calc(100dvh - var(--top) - var(--foot) - 128px); overflow: auto; }
+.instrument-title { justify-content: space-between; font-size: 13px; }
+#parameters { color: #bbcad1; font-size: 11px; }
+.terms { display: grid; grid-template-columns: 56px 1fr 1fr; gap: 6px 12px; margin-top: 18px; align-items: center; font: 11px var(--mono); }
+.terms .row, #contributions { display: contents; }
+.terms .row span { text-align: center; padding-bottom: 4px; color: #bbcad1; font-size: 10px; }
+.terms .row span:first-child { text-align: left; }
+.terms .totals span { border-top: 1px solid #fff3; padding: 9px 0 0; color: white; font-size: 11px; }
+#contributions i { position: relative; height: 10px; background: linear-gradient(90deg, transparent 49%, #fff8 49%, #fff8 51%, transparent 51%), #fff1; }
+#contributions b { position: absolute; left: 50%; height: 100%; width: 50%; transform-origin: left; }
+#instruments p.key { margin: 10px 0 6px; }
+.key b:first-child { color: #ff805f; }
+.key b:last-child { color: #92efcb; }
 #instruments label { display: block; padding-top: 10px; cursor: pointer; }
 #instruments input { vertical-align: middle; accent-color: var(--accent); margin: 0 6px 0 0; }
 #instruments p, dialog p { color: #b2bec5; font-size: 12px; margin: 16px 0 0; }
@@ -125,6 +132,15 @@ nav button { padding: 0 12px; font-size: 13px; background: #ffffff0c; border-rad
   #instruments { max-height: 65dvh; overflow: auto; }
   #choices button { padding: 0 8px; font-size: 12px; }
   #choices button:has(.out) span { display: none; }
+}
+@media(max-width:690px) and (orientation:portrait) {
+  #stage-info:has(+ #instruments:not([hidden])) { visibility: hidden; }
+  #instruments { left: var(--pad); width: auto; padding: 14px; max-height: 44dvh; }
+  .terms { row-gap: 2px; margin-top: 10px; }
+  .terms .totals span { padding-top: 5px; }
+  #instruments p.key { margin: 7px 0 0; font-size: 11px; }
+  #instruments label { display: inline-block; font-size: 12px; margin-right: 6px; }
+  #instruments p:last-child { display: none; }
 }
 @media(max-width:350px) {
   .brand i { display: none; }

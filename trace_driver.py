@@ -1,38 +1,37 @@
-"""Inspect one untrained decision from the starting line. No sampling or updates."""
+"""Inspect one decision from the replay's exported policy. No sampling or updates."""
+
+import json
+from pathlib import Path
 
 import numpy as np
-import torch
 
-from train import Batch, Channel, Team
+from train import Batch, Channel
 
 
 def vector(values):
     return " ".join(f"{v:+.5f}" for v in values.tolist())
 
 
-@torch.no_grad()
 def main():
-    torch.manual_seed(0)
-    channel = Channel("local", 0, 0)
-    driver = Team(channel).driver
-    with Batch(1, channel) as env:
-        env.reset(np.array([42], dtype=np.uint32))
+    model = json.loads(Path("web/alpine/driver.json").read_text())
+    seed = model["stages"][0]["seed"]
+    with Batch(1, Channel("local", 0, 0), car=model["car"]) as env:
+        env.reset(np.array([seed], dtype=np.uint32))
         env.listen()
-        x = torch.from_numpy(env.driver[0])
-        hidden = driver.features(x)
-        controls = driver.controls(hidden)
+        x = env.driver[0]
 
-    print("Stage 42 | untrained local driver | seed 0")
+    print(f"Stage 01 | PPO update {model['update']} | road seed {seed}")
     print("Road rays, left to right:     ", vector(x[:7]))
     print("Speed, lateral, yaw, steering:", vector(x[7:]))
-    w, b = driver.local.weight[0], driver.local.bias[0]
-    print("\nFirst hidden neuron weights:", vector(w))
-    print(f"tanh(dot(weights, sensors) + bias) = tanh({w @ x:.6f} {b:+.6f}) = {hidden[0]:.6f}")
-    print("All eight activations:", vector(hidden))
-    for i, name in enumerate(("Steering", "Pedal")):
-        w, b = driver.mean.weight[i], driver.mean.bias[i]
-        print(f"\n{name} weights: {vector(w)}")
-        print(f"tanh(dot(weights, activations) + bias) = tanh({w @ hidden:.6f} {b:+.6f}) = {controls[i]:.6f}")
+    for layer in model["layers"][:-1]:
+        x = np.tanh(np.asarray(layer["w"]) @ x + layer["b"])
+        print("Hidden activations:", vector(x))
+    head = model["layers"][-1]
+    for name, row, bias in zip(("Steering", "Pedal"), head["w"], head["b"], strict=True):
+        weights = np.asarray(row)
+        dot = weights @ x
+        print(f"\n{name} weights: {vector(weights)}")
+        print(f"tanh(dot + bias) = tanh({dot:.6f} {bias:+.6f}) = {np.tanh(dot + bias):.6f}")
 
 
 if __name__ == "__main__":

@@ -26,8 +26,9 @@ struct Env {
 void puf_init(Env *env, Dict *kwargs) {
     int bits = (int)dict_get(kwargs, "bits");
     int mode = bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE;
-    if (!rally_config(&env->race.cfg, mode, bits, (int)dict_get(kwargs, "delay_ms"))) {
-        fprintf(stderr, "rally: expected bits 0/1/2/4, delay_ms 0/100/200/400\n");
+    if (!rally_config(&env->race.cfg, mode, bits, (int)dict_get(kwargs, "delay_ms"),
+                      (int)dict_get(kwargs, "car"))) {
+        fprintf(stderr, "rally: expected bits 0/1/2/4, delay_ms 0/100/200/400, car 0/1/2/60/120/180/240\n");
         exit(EXIT_FAILURE);
     }
     env->num_agents = 1;

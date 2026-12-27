@@ -8,9 +8,14 @@
 - **Values:** V vs. Q vs. advantage · Bellman equation · bootstrapping
 - **Value-based:** on-policy vs. off-policy · SARSA · Q-learning · DQN
 - **Policy gradients:** REINFORCE · actor–critic · A3C vs. A2C · PPO · SAC
-- **PPO:** likelihood ratio · clipped surrogate objective · entropy · approximate KL
+- **PPO:** likelihood ratio · clipped surrogate objective · entropy · approximate KL · learning-rate annealing
+- **Continuous actions:** clipped vs. squashed Gaussian · change of variables · Jacobian cancellation · exploration annealing · deterministic evaluation
+- **Experiments:** curriculum sampling · post-training calibration · factorial ablation · rule of three (zero failures)
 - **Credit assignment:** advantage · TD error · generalized advantage estimation (GAE)
-- **Evaluation:** action ablation · paired comparison · validation vs. test · early stopping (patience, min delta) · checkpoint selection bias
-- **Transfer:** pretraining · fine-tuning · function-preserving initialization
+- **Evaluation:** action ablation · paired comparison · matched seeds · validation vs. test · early stopping (patience, min delta) · checkpoint selection bias · survivorship bias
+- **Transfer:** pretraining · fine-tuning · function-preserving initialization · common random numbers · negative control
 - **Multi-agent:** independent PPO (IPPO) · centralized critic (MAPPO) · decentralized execution
-- **Communication:** positive signaling vs. positive listening
+- **Communication:** positive signaling vs. positive listening · message permutation · counterfactual actions · protocol collapse
+- **Binary policies:** Bernoulli logit · decision boundary · stochastic training vs. greedy evaluation
+- **Tradeoffs:** Pareto dominance · constrained optimization · reliability threshold · parameter count vs. MACs per second
+- **Control:** linear feedback · actuator saturation · representational capacity vs. optimization · friction circle · braking distance · traction-limited vs. power-limited acceleration
