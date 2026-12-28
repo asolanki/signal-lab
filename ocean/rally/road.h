@@ -42,6 +42,15 @@ static inline int road_separated(const Point *p) {
     return 1;
 }
 
+static inline void road_edges(Road *road) {
+    for (int i = 0; i < ROAD_SAMPLES; ++i) {
+        Point t = sub(road->center[i + (i + 1 < ROAD_SAMPLES)], road->center[i - (i > 0)]);
+        Point offset = mul(right_of(t), HALF_WIDTH / sqrtf(dot(t, t)));
+        road->edge[0][i] = sub(road->center[i], offset);
+        road->edge[1][i] = add(road->center[i], offset);
+    }
+}
+
 static inline void road_generate(Road *road, uint32_t seed, int mirror) {
     Point *p = road->center + LEAD_IN;
     for (int i = -LEAD_IN; i <= 0; ++i) p[i] = xy(0, (float)-i);
@@ -79,13 +88,7 @@ static inline void road_generate(Road *road, uint32_t seed, int mirror) {
             straight = 55 + (int)(road_rand(&seed) % 120);
         }
     } while (!road_separated(p));
-
-    for (int i = 0; i < ROAD_SAMPLES; ++i) {
-        Point t = sub(road->center[i + (i + 1 < ROAD_SAMPLES)], road->center[i - (i > 0)]);
-        Point offset = mul(right_of(t), HALF_WIDTH / sqrtf(dot(t, t)));
-        road->edge[0][i] = sub(road->center[i], offset);
-        road->edge[1][i] = add(road->center[i], offset);
-    }
+    road_edges(road);
 }
 
 static inline Point road_at(const Road *road, float distance) {

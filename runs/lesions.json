@@ -1,0 +1,359 @@
+{
+  "checkpoint": "checkpoints/power/solo-180kw.pt",
+  "car": "180kw",
+  "firstSeed": 2281701376,
+  "roads": 4096,
+  "points": [
+    {
+      "name": "intact",
+      "removed": {},
+      "independent": 24,
+      "cappedSeconds": 31.40994873046875,
+      "finished": 4096,
+      "seconds": 31.40994873046875
+    },
+    {
+      "name": "steer:-75",
+      "removed": {
+        "steer:-75": 0.17614682018756866
+      },
+      "independent": 23,
+      "cappedSeconds": 32.66533203125,
+      "finished": 3882,
+      "seconds": 31.15847501287996
+    },
+    {
+      "name": "steer:-35",
+      "removed": {
+        "steer:-35": -0.7535760402679443
+      },
+      "independent": 23,
+      "cappedSeconds": 55.08480224609375,
+      "finished": 1575,
+      "seconds": 47.21736507936508
+    },
+    {
+      "name": "steer:-15",
+      "removed": {
+        "steer:-15": -0.7200760245323181
+      },
+      "independent": 23,
+      "cappedSeconds": 59.565161132812506,
+      "finished": 286,
+      "seconds": 53.77237762237762
+    },
+    {
+      "name": "steer:0",
+      "removed": {
+        "steer:0": 0.10833653062582016
+      },
+      "independent": 23,
+      "cappedSeconds": 37.38399658203125,
+      "finished": 3162,
+      "seconds": 30.703621125869706
+    },
+    {
+      "name": "steer:+15",
+      "removed": {
+        "steer:+15": 0.9995894432067871
+      },
+      "independent": 23,
+      "cappedSeconds": 59.58162841796875,
+      "finished": 228,
+      "seconds": 52.48399122807018
+    },
+    {
+      "name": "steer:+35",
+      "removed": {
+        "steer:+35": 0.43927061557769775
+      },
+      "independent": 23,
+      "cappedSeconds": 42.7859375,
+      "finished": 2363,
+      "seconds": 30.16132035548032
+    },
+    {
+      "name": "steer:+75",
+      "removed": {
+        "steer:+75": -0.1802423894405365
+      },
+      "independent": 23,
+      "cappedSeconds": 31.760351562500002,
+      "finished": 4096,
+      "seconds": 31.7603515625
+    },
+    {
+      "name": "steer:speed",
+      "removed": {
+        "steer:speed": -0.07423066347837448
+      },
+      "independent": 23,
+      "cappedSeconds": 31.6760498046875,
+      "finished": 4096,
+      "seconds": 31.6760498046875
+    },
+    {
+      "name": "steer:slide",
+      "removed": {
+        "steer:slide": 0.07783548533916473
+      },
+      "independent": 23,
+      "cappedSeconds": 31.38748779296875,
+      "finished": 4096,
+      "seconds": 31.38748779296875
+    },
+    {
+      "name": "steer:yaw",
+      "removed": {
+        "steer:yaw": -0.1490665078163147
+      },
+      "independent": 23,
+      "cappedSeconds": 34.41270751953125,
+      "finished": 3903,
+      "seconds": 33.147437868306426
+    },
+    {
+      "name": "steer:wheel",
+      "removed": {
+        "steer:wheel": 0.2655735909938812
+      },
+      "independent": 23,
+      "cappedSeconds": 31.7217041015625,
+      "finished": 4096,
+      "seconds": 31.7217041015625
+    },
+    {
+      "name": "steer:bias",
+      "removed": {
+        "steer:bias": 0.035085294395685196
+      },
+      "independent": 23,
+      "cappedSeconds": 32.0465087890625,
+      "finished": 3972,
+      "seconds": 31.173841893252767
+    },
+    {
+      "name": "pedal:-75",
+      "removed": {
+        "pedal:-75": -0.4224157929420471
+      },
+      "independent": 23,
+      "cappedSeconds": 38.93067626953125,
+      "finished": 2833,
+      "seconds": 29.53761030709495
+    },
+    {
+      "name": "pedal:-35",
+      "removed": {
+        "pedal:-35": -2.3566603660583496
+      },
+      "independent": 23,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "pedal:-15",
+      "removed": {
+        "pedal:-15": 1.6345839500427246
+      },
+      "independent": 23,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "pedal:0",
+      "removed": {
+        "pedal:0": 1.9013255834579468
+      },
+      "independent": 23,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "pedal:+15",
+      "removed": {
+        "pedal:+15": 0.8590227365493774
+      },
+      "independent": 23,
+      "cappedSeconds": 52.21015625,
+      "finished": 4094,
+      "seconds": 52.20635075720567
+    },
+    {
+      "name": "pedal:+35",
+      "removed": {
+        "pedal:+35": -1.9004250764846802
+      },
+      "independent": 23,
+      "cappedSeconds": 59.8609130859375,
+      "finished": 16,
+      "seconds": 24.39375
+    },
+    {
+      "name": "pedal:+75",
+      "removed": {
+        "pedal:+75": -0.16587519645690918
+      },
+      "independent": 23,
+      "cappedSeconds": 31.80946044921875,
+      "finished": 3977,
+      "seconds": 30.965941664571282
+    },
+    {
+      "name": "pedal:speed",
+      "removed": {
+        "pedal:speed": -3.144124746322632
+      },
+      "independent": 23,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "pedal:slide",
+      "removed": {
+        "pedal:slide": -0.07585124671459198
+      },
+      "independent": 23,
+      "cappedSeconds": 31.40657958984375,
+      "finished": 4096,
+      "seconds": 31.40657958984375
+    },
+    {
+      "name": "pedal:yaw",
+      "removed": {
+        "pedal:yaw": -0.5679888725280762
+      },
+      "independent": 23,
+      "cappedSeconds": 34.61845703125,
+      "finished": 3641,
+      "seconds": 31.446635539686902
+    },
+    {
+      "name": "pedal:wheel",
+      "removed": {
+        "pedal:wheel": -0.20340175926685333
+      },
+      "independent": 23,
+      "cappedSeconds": 31.55450439453125,
+      "finished": 4074,
+      "seconds": 31.40089592538046
+    },
+    {
+      "name": "pedal:bias",
+      "removed": {
+        "pedal:bias": -0.5497297644615173
+      },
+      "independent": 23,
+      "cappedSeconds": 59.2248779296875,
+      "finished": 91,
+      "seconds": 25.11098901098901
+    },
+    {
+      "name": "pedal:flanks",
+      "removed": {
+        "pedal:-35": -2.3566603660583496,
+        "pedal:+35": -1.9004250764846802
+      },
+      "independent": 22,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "pedal:center-three",
+      "removed": {
+        "pedal:-15": 1.6345839500427246,
+        "pedal:0": 1.9013255834579468,
+        "pedal:+15": 0.8590227365493774
+      },
+      "independent": 21,
+      "cappedSeconds": 60.0,
+      "finished": 0,
+      "seconds": null
+    },
+    {
+      "name": "cut-brakes",
+      "removed": {},
+      "independent": 24,
+      "cappedSeconds": 42.9779296875,
+      "finished": 2343,
+      "seconds": 30.24225352112676
+    },
+    {
+      "name": "sparse22",
+      "removed": {},
+      "independent": 22,
+      "cappedSeconds": 31.42034912109375,
+      "finished": 4096,
+      "seconds": 31.42034912109375
+    },
+    {
+      "name": "sparse20",
+      "removed": {},
+      "independent": 20,
+      "cappedSeconds": 31.3940185546875,
+      "finished": 4096,
+      "seconds": 31.3940185546875
+    },
+    {
+      "name": "sparse18",
+      "removed": {},
+      "independent": 18,
+      "cappedSeconds": 40.2400146484375,
+      "finished": 2768,
+      "seconds": 30.75979046242775
+    },
+    {
+      "name": "sparse16",
+      "removed": {},
+      "independent": 16,
+      "cappedSeconds": 44.087060546875,
+      "finished": 2201,
+      "seconds": 30.386460699681965
+    },
+    {
+      "name": "sparse14",
+      "removed": {},
+      "independent": 14,
+      "cappedSeconds": 42.781982421875,
+      "finished": 2413,
+      "seconds": 30.772896808951515
+    },
+    {
+      "name": "sparse12",
+      "removed": {},
+      "independent": 12,
+      "cappedSeconds": 49.444750976562496,
+      "finished": 1372,
+      "seconds": 28.488119533527698
+    },
+    {
+      "name": "mirror12",
+      "removed": {},
+      "independent": 12,
+      "cappedSeconds": 38.77435302734375,
+      "finished": 2899,
+      "seconds": 30.0102621593653
+    },
+    {
+      "name": "mirror10",
+      "removed": {},
+      "independent": 10,
+      "cappedSeconds": 37.85096435546875,
+      "finished": 3015,
+      "seconds": 29.9096351575456
+    },
+    {
+      "name": "mirror8",
+      "removed": {},
+      "independent": 8,
+      "cappedSeconds": 38.96856689453125,
+      "finished": 2859,
+      "seconds": 29.868922700244845
+    }
+  ]
+}

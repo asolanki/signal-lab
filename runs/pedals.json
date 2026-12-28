@@ -1,0 +1,428 @@
+{
+  "firstSeed": 2281832448,
+  "roads": 512,
+  "edges": [
+    -0.9,
+    -0.05,
+    0.05,
+    0.9
+  ],
+  "points": [
+    {
+      "arch": "demo",
+      "seed": 18,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.4203125,
+        "cappedSeconds": 31.4203125
+      },
+      "ticksByPedal": [
+        1292,
+        31945,
+        127381,
+        161126,
+        0
+      ],
+      "fullGas": {
+        "finished": 337,
+        "seconds": 29.601483679525224,
+        "cappedSeconds": 39.991601562499994
+      },
+      "fullGasAndBrake": {
+        "finished": 73,
+        "seconds": 34.04178082191781,
+        "cappedSeconds": 56.298925781250006
+      }
+    },
+    {
+      "arch": "dense",
+      "seed": 21,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.6724609375,
+        "cappedSeconds": 31.6724609375
+      },
+      "ticksByPedal": [
+        879,
+        34822,
+        131255,
+        157370,
+        0
+      ],
+      "fullGas": {
+        "finished": 349,
+        "seconds": 29.85773638968481,
+        "cappedSeconds": 39.45380859375
+      },
+      "fullGasAndBrake": {
+        "finished": 44,
+        "seconds": 32.79772727272727,
+        "cappedSeconds": 57.6623046875
+      }
+    },
+    {
+      "arch": "dense",
+      "seed": 22,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.94267578125,
+        "cappedSeconds": 31.94267578125
+      },
+      "ticksByPedal": [
+        754,
+        40469,
+        125857,
+        160013,
+        0
+      ],
+      "fullGas": {
+        "finished": 363,
+        "seconds": 30.048622589531682,
+        "cappedSeconds": 38.76494140625
+      },
+      "fullGasAndBrake": {
+        "finished": 48,
+        "seconds": 32.96666666666667,
+        "cappedSeconds": 57.465625
+      }
+    },
+    {
+      "arch": "dense",
+      "seed": 23,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.39111328125,
+        "cappedSeconds": 31.39111328125
+      },
+      "ticksByPedal": [
+        1025,
+        29799,
+        137779,
+        152842,
+        0
+      ],
+      "fullGas": {
+        "finished": 324,
+        "seconds": 29.695216049382715,
+        "cappedSeconds": 40.82275390625
+      },
+      "fullGasAndBrake": {
+        "finished": 31,
+        "seconds": 33.26774193548387,
+        "cappedSeconds": 58.381445312500006
+      }
+    },
+    {
+      "arch": "sparse12",
+      "seed": 21,
+      "normal": {
+        "finished": 512,
+        "seconds": 32.399609375,
+        "cappedSeconds": 32.399609375
+      },
+      "ticksByPedal": [
+        2467,
+        34386,
+        176566,
+        117225,
+        1128
+      ],
+      "fullGas": {
+        "finished": 369,
+        "seconds": 31.271815718157182,
+        "cappedSeconds": 39.2955078125
+      },
+      "fullGasAndBrake": {
+        "finished": 165,
+        "seconds": 36.31424242424242,
+        "cappedSeconds": 52.366894531250004
+      }
+    },
+    {
+      "arch": "sparse12",
+      "seed": 22,
+      "normal": {
+        "finished": 512,
+        "seconds": 32.71591796875,
+        "cappedSeconds": 32.71591796875
+      },
+      "ticksByPedal": [
+        792,
+        39291,
+        143619,
+        151309,
+        0
+      ],
+      "fullGas": {
+        "finished": 380,
+        "seconds": 31.02684210526316,
+        "cappedSeconds": 38.496484375
+      },
+      "fullGasAndBrake": {
+        "finished": 89,
+        "seconds": 36.43033707865168,
+        "cappedSeconds": 55.902929687500006
+      }
+    },
+    {
+      "arch": "sparse12",
+      "seed": 23,
+      "normal": {
+        "finished": 512,
+        "seconds": 32.31611328125,
+        "cappedSeconds": 32.31611328125
+      },
+      "ticksByPedal": [
+        2666,
+        31859,
+        175084,
+        120082,
+        1226
+      ],
+      "fullGas": {
+        "finished": 367,
+        "seconds": 31.21948228882834,
+        "cappedSeconds": 39.370214843750006
+      },
+      "fullGasAndBrake": {
+        "finished": 158,
+        "seconds": 36.02151898734177,
+        "cappedSeconds": 52.600390625
+      }
+    },
+    {
+      "arch": "mirror12",
+      "seed": 21,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.3458984375,
+        "cappedSeconds": 31.345898437499997
+      },
+      "ticksByPedal": [
+        2767,
+        30201,
+        189754,
+        94220,
+        4040
+      ],
+      "fullGas": {
+        "finished": 462,
+        "seconds": 30.942316017316017,
+        "cappedSeconds": 33.779980468750004
+      },
+      "fullGasAndBrake": {
+        "finished": 196,
+        "seconds": 34.77474489795918,
+        "cappedSeconds": 50.34345703125
+      }
+    },
+    {
+      "arch": "mirror12",
+      "seed": 22,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.1486328125,
+        "cappedSeconds": 31.1486328125
+      },
+      "ticksByPedal": [
+        2996,
+        32045,
+        182024,
+        97668,
+        4229
+      ],
+      "fullGas": {
+        "finished": 455,
+        "seconds": 30.677032967032964,
+        "cappedSeconds": 33.941503906250006
+      },
+      "fullGasAndBrake": {
+        "finished": 192,
+        "seconds": 34.55026041666667,
+        "cappedSeconds": 50.45634765625
+      }
+    },
+    {
+      "arch": "mirror12",
+      "seed": 23,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.1810546875,
+        "cappedSeconds": 31.1810546875
+      },
+      "ticksByPedal": [
+        2953,
+        35501,
+        175952,
+        100677,
+        4211
+      ],
+      "fullGas": {
+        "finished": 465,
+        "seconds": 30.75741935483871,
+        "cappedSeconds": 33.441796875
+      },
+      "fullGasAndBrake": {
+        "finished": 198,
+        "seconds": 34.472727272727276,
+        "cappedSeconds": 50.128125
+      }
+    },
+    {
+      "arch": "mirror10",
+      "seed": 21,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.162109375,
+        "cappedSeconds": 31.162109375
+      },
+      "ticksByPedal": [
+        2964,
+        30680,
+        184439,
+        96904,
+        4113
+      ],
+      "fullGas": {
+        "finished": 454,
+        "seconds": 30.733700440528633,
+        "cappedSeconds": 34.0490234375
+      },
+      "fullGasAndBrake": {
+        "finished": 134,
+        "seconds": 35.55186567164179,
+        "cappedSeconds": 53.60146484375
+      }
+    },
+    {
+      "arch": "mirror10",
+      "seed": 22,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.66923828125,
+        "cappedSeconds": 31.66923828125
+      },
+      "ticksByPedal": [
+        2220,
+        35452,
+        185643,
+        98120,
+        2858
+      ],
+      "fullGas": {
+        "finished": 476,
+        "seconds": 31.25829831932773,
+        "cappedSeconds": 33.279199218749994
+      },
+      "fullGasAndBrake": {
+        "finished": 184,
+        "seconds": 35.05679347826087,
+        "cappedSeconds": 51.03603515625
+      }
+    },
+    {
+      "arch": "mirror10",
+      "seed": 23,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.16572265625,
+        "cappedSeconds": 31.165722656250004
+      },
+      "ticksByPedal": [
+        3002,
+        30184,
+        185126,
+        96715,
+        4110
+      ],
+      "fullGas": {
+        "finished": 449,
+        "seconds": 30.695991091314035,
+        "cappedSeconds": 34.3017578125
+      },
+      "fullGasAndBrake": {
+        "finished": 135,
+        "seconds": 35.61666666666667,
+        "cappedSeconds": 53.57080078125
+      }
+    },
+    {
+      "arch": "mirror8",
+      "seed": 21,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.53193359375,
+        "cappedSeconds": 31.531933593749997
+      },
+      "ticksByPedal": [
+        2873,
+        42916,
+        167291,
+        105670,
+        4137
+      ],
+      "fullGas": {
+        "finished": 471,
+        "seconds": 31.11050955414013,
+        "cappedSeconds": 33.42392578124999
+      },
+      "fullGasAndBrake": {
+        "finished": 184,
+        "seconds": 34.39375,
+        "cappedSeconds": 50.797753906249994
+      }
+    },
+    {
+      "arch": "mirror8",
+      "seed": 22,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.3052734375,
+        "cappedSeconds": 31.305273437500002
+      },
+      "ticksByPedal": [
+        3427,
+        44888,
+        157340,
+        109852,
+        5059
+      ],
+      "fullGas": {
+        "finished": 457,
+        "seconds": 30.827133479212257,
+        "cappedSeconds": 33.9609375
+      },
+      "fullGasAndBrake": {
+        "finished": 158,
+        "seconds": 34.269936708860754,
+        "cappedSeconds": 52.059863281249996
+      }
+    },
+    {
+      "arch": "mirror8",
+      "seed": 23,
+      "normal": {
+        "finished": 512,
+        "seconds": 31.389453125,
+        "cappedSeconds": 31.389453125
+      },
+      "ticksByPedal": [
+        3165,
+        39409,
+        172541,
+        101968,
+        4345
+      ],
+      "fullGas": {
+        "finished": 445,
+        "seconds": 30.92898876404494,
+        "cappedSeconds": 34.733203125
+      },
+      "fullGasAndBrake": {
+        "finished": 197,
+        "seconds": 34.61192893401015,
+        "cappedSeconds": 50.23154296875
+      }
+    }
+  ]
+}

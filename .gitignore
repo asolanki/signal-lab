@@ -14,8 +14,16 @@ __pycache__/
 !/checkpoints/widths/
 /checkpoints/widths/*
 !/checkpoints/widths/0-base-s9-u1275-g2.5-t-0.05.pt
+!/checkpoints/widths/0-base-s10-u1275-g2.5-t-0.05.pt
+!/checkpoints/widths/0-base-s11-u1100-g2.5-t-0.05.pt
 !/checkpoints/power/
 /checkpoints/power/*
 !/checkpoints/power/solo-180kw.pt
 !/checkpoints/power/solo-*kw-base-s*.pt
 !/checkpoints/power/warning-*kw-base-s*.pt
+!/checkpoints/compact/
+/checkpoints/compact/*
+!/checkpoints/compact/*-base-s*.pt
+!/checkpoints/driver-study/
+/checkpoints/driver-study/*
+!/checkpoints/driver-study/*-base-s*.pt

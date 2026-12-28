@@ -80,7 +80,7 @@
 
 **Protocol:** `width_study.py fit N` (9–11), then `width_study.py publish`. 15 new fits × 1,300 PPO updates. Same base reward, calibration and 4,096 report roads as the 8/16 sweep. Per seed: ≥99.9% completion and ≤36.744 s (105% of the eight-unit mean). `runs/width-study.csv`.
 
-**Result:** All 21 policies cleared the completion floor. No hidden layer (24 parameters, two direct weighted sums with tanh outputs) averaged 36.29 s and met both targets in 2/3 seeds. Two through four units: 0/3 each; six: 1/3. Eight was the smallest tested width to pass 3/3. This measures learnability under a fixed budget, not a minimum required capacity.
+**Result (stock car):** All 21 policies cleared the completion floor. Width 0 averaged 36.29 s, faster than widths 2/3/4/6 but slower than 8/16. It met both targets in 2/3 seeds; two through four units: 0/3 each; six: 1/3. Eight was the smallest tested width to pass 3/3. This measures learnability under a fixed budget, not a minimum required capacity. The direct actor deploys 24 coefficients, not the training-only 64 × 64 critic or exploration scales. Two post-hoc calibration values (gain and trim) fold into the pedal row.
 
 **Decision:** Use 11 → 2 for simplicity. Fastest qualifying direct driver on validation: seed 9, update 1,275, pedal gain 2.5 and trim −0.05. Report: 4,094/4,096, 35.05 s. The replay and `make trace` use this policy. With no hidden layer, a received symbol can shift the steering and pedal biases before tanh, but cannot change the sensor weights.
 
@@ -105,3 +105,37 @@
 **Protocol:** `power_study.py fit N` (18–20 in parallel), then `power_study.py publish`. Solo vs. `brake-signed` (script reads 140 m and speed, sends 1 bit/s with 400 ms delay). Same direct parent, 500 PPO updates, matched pedal tuning. Fastest at ≥99.9% on 2,048 validation roads, then 4,096 fresh roads per policy. Replay: 180 kW solo, seed 18. `runs/power-study.json`.
 
 **Result:** The warning saved 1.08 / 0.98 / 0.53 / 0.61 s on finishes at 60 / 120 / 180 / 240 kW. Faster in 12/12 pairs, but no increasing benefit with power. Solo missed 0/49,152, warning 18 (180 kW seed 20 missed the floor), shuffled warning 7,398. Evidence for using a scripted signal, not inventing one.
+
+## Can a single learned threshold call the corner?
+
+**Setup:** `compact_study.py fit`, `sharpen`, `publish` → `runs/compact-study.json`. Same 180 kW solos, seeds 18–20, parent, 500 updates and selection rule. One bit/s, 400 ms delay, no hidden units. A: 140 m XY. B: A + speed. C: B + 60 m XY. 29/30/32 deployed parameters. First nine senders averaged only 0.3–2.0 percentage points from 50:50 sampling on 512 probe roads. Repeated at temperature 0.01 instead of 1 before opening the fresh-road scores.
+
+**Result:** Mean finish seconds (misses/12,288): solo 31.47 (0); A/B/C 31.56/31.44/31.67 (0 each); sharper 31.43/31.61/31.49 (5/6/5). No consistent win. Seven of 18 sent a constant bit. For sharper C, swapping road geometry changed 5,339/49,149 probe messages vs. 163 for swapping speed. This measures sensitivity, not time saved.
+
+**Readable exception:** Sharper A, seed 19: bit 0 iff forward < 25.25 m + 0.148 × right (rounded; car-relative point 140 m along the road). Holding local sensors fixed, 0 lowered the pedal on all 313,428 post-startup probe ticks. 30.94 s vs. 31.57 solo, but 5 misses on 4,096 roads (limit 4); shuffling caused 171 misses. The other two sharper A seeds sent constants. Sharper C seed 19 met the floor: 31.00 s, 2 misses, 58 shuffled.
+
+## Eight independent numbers
+
+**Frozen 180 kW demo:** `make native`, then `OMP_NUM_THREADS=1 uv run driver_study.py lesions`. 37 interventions including the intact driver, 4,096 identical development roads. Removing the four smallest coefficients: 0 misses; six: 1,328. Zeroing speed → pedal: 4,096 misses; removing brakes: 1,753. Zeroing a sensor weight changes the operating point too; it does not prove what the sensor encodes. `runs/lesions.json`.
+
+**Compression:** `driver_study.py compress`. Three continuations (21–23) of the same replay checkpoint per arm, 250 PPO updates, matched calibration and selection. Tie left/right ray weights with opposite signs for steering and equal signs for pedal. Prune once by magnitude, reserving pedal bias. Project gradients to keep ties and zeros. Count free coefficients, not matrix slots or the fixed sensor wiring. `runs/compression.json` stores the independent numbers.
+
+**Result:** Mirror-12 lost 1,197/4,096 without retraining. After training, all 15 policies finished every stage on 4,096 new roads. Dense 24 / magnitude 12 / mirror 12 / 10 / 8 averaged 31.63 / 32.44 / 31.20 / 31.30 / 31.38 s. All met ≥99.9% completion and ≤105% of matched dense time in every seed. Eight uses two ray differences to steer; pedal uses three ray sums, forward range, speed and bias. Smallest tested, not a lower bound.
+
+**Pedal:** `driver_probe.py` after compression and the stock width sweep. On 512 new roads the demo missed 0 normally, 175 forcing every positive pedal to full gas, 439 additionally forcing every negative pedal to full brake. Frozen interventions, not retrained discrete policies. `runs/pedals.json`.
+
+## Could two neurons represent the direct policy?
+
+**Yes.** `OMP_NUM_THREADS=1 uv run driver_probe.py` embeds the three stock direct policies, replacing tanh(z) by tanh(100 × tanh(0.01 × z)). No PPO. Zero outcome changes on 12,288 paired runs; mean finish times differed by <0.00002 s per seed. Large, deliberately constructed output weights; not evidence that training finds them. `runs/width-embedding.json`.
+
+**Skip connection:** `OMP_NUM_THREADS=1 uv run driver_study.py residual`. Same stock-car width protocol, seeds 9–11, 1,300 updates, identical initial behavior, plus 22 zero-initialized direct weights. Widths 2/3/4/6 went from 45.37/42.29/40.62/39.06 s to 36.20/36.80/37.30/34.66 s. Faster in 11/12 comparisons, 2 vs. 7 misses. Supports an optimization explanation, not a parameter-matched test. `runs/residual.json`.
+
+## Permission to accelerate
+
+`straight_probe.py` after `compact_study.py publish`. Training straights: 65–100 m at the start, 55–174 m between bends. Diagnostic only: one straight 600 m stage and 42 variants with one 20 m radius hairpin (left/right, 120–220 m entry every 5 m). Sample speed 25 m before entry, outside the 20 m sensors, vs. the same distance on the straight. `runs/straight.json`.
+
+**Sharper C, seed 19:** 28.70 s straight vs. 29.50 solo. Both finished 42/42 hairpins; the pair braked before the 25 m gate on all 42 and was already 2.44 MPH slower vs. its own straight. Force the higher-pedal bit: 28.70 s, 27/42. Force the other: 33.20 s, 42/42. Bits also affect steering. Only 1/18 learned teams slowed >0.1 MPH early on every variant; selected example, not a general advantage.
+
+**Original opening lengths:** `OMP_NUM_THREADS=1 uv run straight_probe.py --training-starts` (65–100 m × both directions, still synthetic single bends). Same pair slowed early on 72/72, actively braked on 20/72. Normal vs. forced higher pedal: 32.10 vs. 32.19 s, both finished all 72. The long-approach failure gap does not carry over to short starts. `runs/straight-starts.json`. Final test still sealed.
+
+**Next experiment:** Can preview let a driver accelerate on clear roads without sacrificing hidden-corner finishes? Train on a mix of longer approaches, short approaches and occasional straight-only stages. Keep the same car, 20 m sensors, rewards, 600 m distance and radio timing. Compare solo vs. one bit by road type, not just aggregate time. Keep the original generator for replication and transfer tests.

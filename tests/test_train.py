@@ -3,7 +3,8 @@ import unittest
 import numpy as np
 import torch
 
-from train import Batch, Channel, Exploration, GAMMA, LAMBDA, Rollout, Team, Validation, gae, hairpin_seeds
+from reliability import set_pedal
+from train import Batch, Channel, Exploration, GAMMA, LAMBDA, Rollout, Team, Validation, constrain_direct, gae, hairpin_seeds
 
 
 class ActionDistribution(unittest.TestCase):
@@ -117,6 +118,60 @@ class DriverVisibility(unittest.TestCase):
             torch.testing.assert_close(value_a, value_b)
 
 
+class DriverConstraints(unittest.TestCase):
+    def test_fine_tuning_and_calibration_cannot_break_reflection_or_regrow_weights(self):
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(4)
+            obs = torch.randn(15, 11)
+            mirror = torch.cat((obs[:, :7].flip(1), obs[:, 7:8], -obs[:, 8:]), dim=1)
+            for symmetric, keep in ((True, 12), (True, 10), (True, 8), (False, 12)):
+                head = Team(Channel("local", 0, 0)).driver.mean
+                with torch.no_grad():
+                    head.bias.copy_(torch.tensor([.3, .001]))
+                original = head(obs).detach()
+                flipped = head(mirror).detach()
+                constrain_direct(head, symmetric=symmetric, keep=keep)
+                if symmetric and keep == 12:
+                    expected = (original + flipped * torch.tensor([-1., 1.])) / 2
+                    torch.testing.assert_close(head(obs), expected)
+                active = head.weight.detach() != 0
+                independent = active.sum().item() + head.bias.count_nonzero().item()
+                if symmetric:
+                    independent -= active[:, 4:7].sum().item()
+                self.assertEqual(independent, keep)
+                optimizer = torch.optim.Adam(head.parameters(), lr=.01)
+                for _ in range(3):
+                    optimizer.zero_grad()
+                    head(obs).square().mean().backward()
+                    optimizer.step()
+                set_pedal(head, head.weight[1], head.bias[1].item(), 2.5, -.05)
+                self.assertTrue((head.weight[~active] == 0).all())
+                if symmetric:
+                    torch.testing.assert_close(head(mirror), head(obs) * torch.tensor([-1., 1.]))
+
+    def test_residual_starts_matched_and_calibration_scales_both_paths_on_reload(self):
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            local = Channel("local", 0, 0)
+            obs = torch.randn(12, 11)
+            torch.manual_seed(19)
+            plain = Team(local, 3)
+            initial_rng = torch.get_rng_state()
+            torch.manual_seed(19)
+            team = Team(local, 3, residual=True)
+            self.assertTrue(torch.equal(initial_rng, torch.get_rng_state()))
+            before, value = plain.driver(obs)
+            actual, critic = team.driver(obs)
+            torch.testing.assert_close(actual.mean, before.mean)
+            torch.testing.assert_close(critic, value)
+            head = team.driver.mean
+            head.weight[1, 3 + 7] = -.5
+            expected = plain.driver.mean(plain.driver.features(obs))
+            expected[:, 1] = 1.75 * (expected[:, 1] - .5 * obs[:, 7] - .025)
+            set_pedal(head, head.weight[1], head.bias[1].item(), 1.75, -.025)
+            loaded = Team.from_checkpoint({"channel": local._asdict(), "residual": True, "team": team.state_dict()})
+            torch.testing.assert_close(loaded.driver(obs)[0].mean, expected.tanh())
+
+
 class DriverHandoff(unittest.TestCase):
     def test_direct_actor_preserves_bounded_controls_through_reload_and_radio_handoff(self):
         with torch.random.fork_rng(devices=[]), torch.no_grad():
@@ -183,7 +238,7 @@ class DriverHandoff(unittest.TestCase):
                 full.reset(seeds)
                 full.listen()
                 start = 11 + 2 * (distance // 5)
-                np.testing.assert_allclose(env.planner, full.driver[:, start:start+2])
+                np.testing.assert_allclose(env.preview(env.due), full.driver[:, start:start+2])
                 for tick in range(29):
                     env.symbols[:] = int(tick >= 20)
                     env.listen()
@@ -205,10 +260,60 @@ class DriverHandoff(unittest.TestCase):
                 torch.testing.assert_close(policy.probs, torch.tensor([-1., .5]).sigmoid())
                 torch.testing.assert_close(sender.greedy(xy), torch.tensor([False, True]))
 
+    def test_temperature_changes_packet_likelihood_but_not_greedy_decisions(self):
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            channel = Channel.resolve("waypoint", 1, 400, 140, True)
+            team = Team(channel)
+            team.sender.logits.weight.copy_(torch.tensor([[.01, 0., 0.]]))
+            team.sender.logits.bias.zero_()
+            saved = {"channel": channel._asdict(), "team": team.state_dict(), "sender_temperature": .01}
+            sharp = Team.from_checkpoint(saved).sender
+            preview = torch.tensor([[-1., 0., .5], [1., 0., .5]])
+            policy, _ = sharp(preview)
+            torch.testing.assert_close(policy.probs, torch.tensor([-1., 1.]).sigmoid())
+            torch.testing.assert_close(team.sender(preview)[0].probs, torch.tensor([-.01, .01]).sigmoid())
+            torch.testing.assert_close(sharp.greedy(preview), team.sender.greedy(preview))
+
+    def test_speed_comes_from_the_same_snapshot_as_each_waypoint(self):
+        seeds = np.arange(5, dtype=np.uint32)
+        mask = np.array([False, True, False, False, True])
+        action = np.zeros((len(seeds), 2), np.float32)
+        action[:, 1] = np.linspace(-1, 1, len(seeds))
+        for near in (0, 60):
+            channel = Channel.resolve("waypoint", 1, 400, 140, True, near)
+            with Batch(len(seeds), channel) as env, Batch(len(seeds), Channel("full", 0, 0)) as full:
+                env.reset(seeds)
+                full.reset(seeds)
+                for _ in range(20):
+                    env.step(action, seeds)
+                    full.step(action, seeds)
+                full.listen()
+                raw = full.driver[mask, 11:]
+                # FULL exposes speed once, as the eighth local sensor.
+                expected = np.column_stack((raw[:, 56:58], full.driver[mask, 7]))
+                if near:
+                    expected = np.column_stack((raw[:, 24:26] * (140 / 60), expected))
+                snapshot = env.preview(mask)
+                with torch.random.fork_rng(devices=[]), torch.no_grad():
+                    team = Team(channel)
+                    team.sender.logits.weight.copy_(torch.arange(1, expected.shape[1] + 1))
+                    team.sender.logits.bias.fill_(-1.)
+                    loaded = Team.from_checkpoint({"channel": channel._asdict(), "team": team.state_dict()})
+                    logits = loaded.sender.messages(torch.from_numpy(snapshot)).numpy().ravel()
+                    np.testing.assert_allclose(logits, expected @ np.arange(1, expected.shape[1] + 1) - 1, atol=1e-6)
+                env.step(action, seeds)
+                # A later tick may change the speed but not the already captured packet.
+                np.testing.assert_array_equal(env.preview(mask), snapshot)
+
     def test_waypoint_cannot_be_an_off_grid_or_nonexistent_sample(self):
         for distance in (-5, 0, 21, 145):
             with self.assertRaises(ValueError):
                 Channel.resolve("waypoint", 1, 400, distance)
+        for near in (-5, 61, 140, 145):
+            with self.assertRaises(ValueError):
+                Channel.resolve("waypoint", 1, 400, 140, True, near)
+        with self.assertRaises(ValueError):
+            Channel.resolve("local", 0, 0, sender_speed=True)
 
     def test_matched_handoff_replays_first_rollout_with_identical_exploration(self):
         with torch.random.fork_rng(devices=[]):

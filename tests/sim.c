@@ -33,6 +33,29 @@ static void blind_pair(void) {
     close_enough(a[0], a[6]);
 }
 
+static void straight_or_hairpin(void) {
+    Batch *batch = rally_batch_create(3, LEARNED, 1, 400, 0.02f, 0, CAR_180KW);
+    uint32_t seeds[] = {10, 11, 12};
+    int32_t entries[] = {0, -120, 120};
+    float preview[3][MAP_SIZE], local[3][DRIVER_SIZE];
+    uint8_t due[3];
+    rally_batch_reset(batch, seeds, &preview[0][0], due);
+    rally_batch_course(batch, entries, &preview[0][0], due);
+    for (int i = 0; i < 3; ++i) {
+        Rally *r = &batch->envs[i];
+        assert(due[i]);
+        assert(memcmp(preview[i], rally_latest(r)->map, sizeof(preview[i])) == 0);
+        rally_listen(r, 0, local[i], NULL);
+        assert(memcmp(local[0], local[i], LOCAL_SIZE * sizeof(float)) == 0);
+    }
+    close_enough(preview[0][56], 0);
+    close_enough(preview[0][57], 1);
+    assert(preview[1][56] < 0 && preview[2][56] > 0);
+    close_enough(preview[1][56], -preview[2][56]);
+    close_enough(road_at(&batch->envs[0].road, STAGE_M).y, -STAGE_M);
+    rally_batch_free(batch);
+}
+
 static void packet_clock(void) {
     int widths[] = {1, 2, 4};
     int delays[] = {0, 100, 200, 400};
@@ -257,6 +280,7 @@ int main(void) {
     power_curve();
     speed_limits();
     blind_pair();
+    straight_or_hairpin();
     packet_clock();
     scripted_clock();
     preview_controls();

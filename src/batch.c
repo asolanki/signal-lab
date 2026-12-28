@@ -46,6 +46,26 @@ void rally_batch_reset(Batch *b, const uint32_t *seeds, float *planner, uint8_t 
     }
 }
 
+// Diagnostic intervention immediately after reset. Zero: straight for 600 m.
+// Otherwise the sign chooses left/right, magnitude the distance to a 20 m
+// radius hairpin. The arc uses the same midpoint integration as road_generate.
+void rally_batch_course(Batch *b, const int32_t *entries, float *planner, uint8_t *due) {
+    for (int i = 0; i < b->count; ++i) {
+        Rally *r = &b->envs[i];
+        Point *p = r->road.center + LEAD_IN;
+        float start = fabsf((float)entries[i]);
+        float curvature = entries[i] == 0 ? 0 : copysignf(1.0f / 20, entries[i]);
+        for (int j = 0; j < END_M; ++j) {
+            float angle = curvature * clip(j + 0.5f - start, 0, 60);
+            p[j + 1] = add(p[j], forward(angle));
+        }
+        road_edges(&r->road);
+        // Replace even the first packet; it must not describe the random road.
+        rally_capture(r);
+        publish(r, i, planner, due);
+    }
+}
+
 static float bend(const Point *p) {
     return fabsf(cross(sub(p[0], p[-1]), sub(p[1], p[0])));
 }

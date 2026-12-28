@@ -16,6 +16,7 @@
 - **Transfer:** pretraining · fine-tuning · function-preserving initialization · common random numbers · negative control
 - **Multi-agent:** independent PPO (IPPO) · centralized critic (MAPPO) · decentralized execution
 - **Communication:** positive signaling vs. positive listening · message permutation · counterfactual actions · protocol collapse
-- **Binary policies:** Bernoulli logit · decision boundary · stochastic training vs. greedy evaluation
+- **Binary policies:** Bernoulli logit · decision boundary · sampling temperature · stochastic training vs. greedy evaluation
 - **Tradeoffs:** Pareto dominance · constrained optimization · reliability threshold · parameter count vs. MACs per second
-- **Control:** linear feedback · actuator saturation · representational capacity vs. optimization · friction circle · braking distance · traction-limited vs. power-limited acceleration
+- **Control:** linear feedback · actuator saturation · bang-bang control · friction circle · braking distance · traction-limited vs. power-limited acceleration
+- **Architecture:** reflection equivariance · weight tying · magnitude pruning · residual paths · expressivity vs. optimization

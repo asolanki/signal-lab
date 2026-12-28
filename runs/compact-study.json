@@ -1,0 +1,682 @@
+{
+  "car": "180kw",
+  "updates": 500,
+  "parentCheckpoint": "checkpoints/widths/0-base-s9-u1275-g2.5-t-0.05.pt",
+  "validationFirstSeed": 2181103616,
+  "validationRoads": 2048,
+  "probeFirstSeed": 2214592512,
+  "probeRoads": 512,
+  "firstSeed": 2214658048,
+  "roads": 4096,
+  "points": [
+    {
+      "arch": "solo",
+      "seed": 18,
+      "checkpoint": "checkpoints/power/solo-180kw-base-s18-u300-g2.5-t-0.025.pt",
+      "finished": 4096,
+      "seconds": 31.3782958984375
+    },
+    {
+      "arch": "solo",
+      "seed": 19,
+      "checkpoint": "checkpoints/power/solo-180kw-base-s19-u425-g1.75-t0.0.pt",
+      "finished": 4096,
+      "seconds": 31.5694580078125
+    },
+    {
+      "arch": "solo",
+      "seed": 20,
+      "checkpoint": "checkpoints/power/solo-180kw-base-s20-u375-g2.5-t-0.05.pt",
+      "finished": 4096,
+      "seconds": 31.448779296875
+    },
+    {
+      "arch": "A",
+      "seed": 18,
+      "reward": "base",
+      "update": 475,
+      "gain": 1.75,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.5862060546875,
+      "finished": 4096,
+      "seconds": 31.6000244140625,
+      "symbols": [
+        131488,
+        0
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.6000244140625,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          16479,
+          0
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.01725706017721234
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "A",
+      "seed": 19,
+      "reward": "base",
+      "update": 225,
+      "gain": 2.5,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.631396484375,
+      "finished": 4096,
+      "seconds": 31.6531005859375,
+      "symbols": [
+        22183,
+        109553
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.6913330078125,
+        "shared": 4096,
+        "paired_loss_s": 0.038232421875,
+        "capped_loss_s": 0.03823242187500002
+      },
+      "probe": {
+        "symbols": [
+          2872,
+          13631
+        ],
+        "geometrySwapFlips": 4558,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.003385810005313041
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "A",
+      "seed": 20,
+      "reward": "base",
+      "update": 375,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.4171142578125,
+      "finished": 4096,
+      "seconds": 31.4270751953125,
+      "symbols": [
+        128573,
+        2124
+      ],
+      "shuffled": {
+        "finished": 4095,
+        "seconds": 31.42206349206349,
+        "shared": 4095,
+        "paired_loss_s": -0.004493284493284493,
+        "capped_loss_s": 0.001965332031250053
+      },
+      "probe": {
+        "symbols": [
+          16126,
+          250
+        ],
+        "geometrySwapFlips": 482,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.014474812678494101
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "B",
+      "seed": 18,
+      "reward": "base",
+      "update": 400,
+      "gain": 2.5,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.410546875,
+      "finished": 4096,
+      "seconds": 31.4206298828125,
+      "symbols": [
+        130646,
+        0
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.4206298828125,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          16365,
+          0
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": 0,
+        "meanAbsProbabilityOffset": 0.01457249144876983
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "B",
+      "seed": 19,
+      "reward": "base",
+      "update": 475,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.562890625,
+      "finished": 4096,
+      "seconds": 31.57877197265625,
+      "symbols": [
+        131328,
+        0
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.57877197265625,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          16458,
+          0
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": 0,
+        "meanAbsProbabilityOffset": 0.010035018765386015
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "B",
+      "seed": 20,
+      "reward": "base",
+      "update": 400,
+      "gain": 2.5,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.3198486328125,
+      "finished": 4096,
+      "seconds": 31.3332763671875,
+      "symbols": [
+        104018,
+        26201
+      ],
+      "shuffled": {
+        "finished": 4011,
+        "seconds": 31.311879830466218,
+        "shared": 4011,
+        "paired_loss_s": 0.02991772625280479,
+        "capped_loss_s": 0.5739379882812501
+      },
+      "probe": {
+        "symbols": [
+          12914,
+          3391
+        ],
+        "geometrySwapFlips": 5192,
+        "speedSwapFlips": 51,
+        "meanAbsProbabilityOffset": 0.0030323669063061593
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "C",
+      "seed": 18,
+      "reward": "base",
+      "update": 325,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.3931884765625,
+      "finished": 4096,
+      "seconds": 31.407177734375,
+      "symbols": [
+        34855,
+        95586
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.40107421875,
+        "shared": 4096,
+        "paired_loss_s": -0.006103515625,
+        "capped_loss_s": -0.006103515625000013
+      },
+      "probe": {
+        "symbols": [
+          4484,
+          11861
+        ],
+        "geometrySwapFlips": 6276,
+        "speedSwapFlips": 126,
+        "meanAbsProbabilityOffset": 0.011719483640369708
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "C",
+      "seed": 19,
+      "reward": "base",
+      "update": 200,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.6652587890625,
+      "finished": 4096,
+      "seconds": 31.68558349609375,
+      "symbols": [
+        124881,
+        6795
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.74647216796875,
+        "shared": 4096,
+        "paired_loss_s": 0.060888671875,
+        "capped_loss_s": 0.060888671875000015
+      },
+      "probe": {
+        "symbols": [
+          15589,
+          911
+        ],
+        "geometrySwapFlips": 1651,
+        "speedSwapFlips": 25,
+        "meanAbsProbabilityOffset": 0.014482213349053355
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "C",
+      "seed": 20,
+      "reward": "base",
+      "update": 225,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.90908203125,
+      "finished": 4096,
+      "seconds": 31.93204345703125,
+      "symbols": [
+        85,
+        132888
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.93214111328125,
+        "shared": 4096,
+        "paired_loss_s": 9.765625e-05,
+        "capped_loss_s": 9.765624999999705e-05
+      },
+      "probe": {
+        "symbols": [
+          13,
+          16641
+        ],
+        "geometrySwapFlips": 18,
+        "speedSwapFlips": 9,
+        "meanAbsProbabilityOffset": 0.01985434221665914
+      },
+      "senderTemperature": 1.0
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 18,
+      "reward": "base",
+      "update": 500,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.55205078125,
+      "finished": 4096,
+      "seconds": 31.568359375,
+      "symbols": [
+        0,
+        131314
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.568359375,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          0,
+          16448
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.23008229820137474
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 19,
+      "reward": "base",
+      "update": 325,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2045,
+      "validationSeconds": 30.910929095354522,
+      "finished": 4091,
+      "seconds": 30.93809582009289,
+      "symbols": [
+        13470,
+        115352
+      ],
+      "shuffled": {
+        "finished": 3925,
+        "seconds": 31.151248407643312,
+        "shared": 3924,
+        "paired_loss_s": 0.3184378185524975,
+        "capped_loss_s": 1.3820556640625
+      },
+      "probe": {
+        "symbols": [
+          1682,
+          14448
+        ],
+        "geometrySwapFlips": 2836,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.36558273180035133
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 20,
+      "reward": "base",
+      "update": 450,
+      "gain": 1.75,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.7664306640625,
+      "finished": 4096,
+      "seconds": 31.78846435546875,
+      "symbols": [
+        132357,
+        0
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.78846435546875,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          16576,
+          0
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": null,
+        "meanAbsProbabilityOffset": 0.2500124584423184
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 18,
+      "reward": "base",
+      "update": 475,
+      "gain": 1.0,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2046,
+      "validationSeconds": 31.66950146627566,
+      "finished": 4092,
+      "seconds": 31.695576735092864,
+      "symbols": [
+        7208,
+        124454
+      ],
+      "shuffled": {
+        "finished": 4019,
+        "seconds": 32.007078875342124,
+        "shared": 4017,
+        "paired_loss_s": 0.34568085636046797,
+        "capped_loss_s": 0.8100952148437499
+      },
+      "probe": {
+        "symbols": [
+          946,
+          15562
+        ],
+        "geometrySwapFlips": 1707,
+        "speedSwapFlips": 109,
+        "meanAbsProbabilityOffset": 0.4560493404419855
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 19,
+      "reward": "base",
+      "update": 375,
+      "gain": 2.5,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 31.5783935546875,
+      "finished": 4096,
+      "seconds": 31.588134765625,
+      "symbols": [
+        0,
+        131490
+      ],
+      "shuffled": {
+        "finished": 4096,
+        "seconds": 31.588134765625,
+        "shared": 4096,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          0,
+          16458
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": 0,
+        "meanAbsProbabilityOffset": 0.08096320573853931
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 20,
+      "reward": "base",
+      "update": 325,
+      "gain": 1.75,
+      "trim": -0.025,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2047,
+      "validationSeconds": 31.530337078651684,
+      "finished": 4094,
+      "seconds": 31.555385930630187,
+      "symbols": [
+        130965,
+        0
+      ],
+      "shuffled": {
+        "finished": 4094,
+        "seconds": 31.555385930630187,
+        "shared": 4094,
+        "paired_loss_s": 0.0,
+        "capped_loss_s": 0.0
+      },
+      "probe": {
+        "symbols": [
+          16411,
+          0
+        ],
+        "geometrySwapFlips": 0,
+        "speedSwapFlips": 0,
+        "meanAbsProbabilityOffset": 0.37809539383140983
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 18,
+      "reward": "base",
+      "update": 425,
+      "gain": 1.75,
+      "trim": -0.075,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2047,
+      "validationSeconds": 31.193404982901807,
+      "finished": 4093,
+      "seconds": 31.213596384070364,
+      "symbols": [
+        7564,
+        122201
+      ],
+      "shuffled": {
+        "finished": 4038,
+        "seconds": 31.678306092124814,
+        "shared": 4036,
+        "paired_loss_s": 0.4884167492566898,
+        "capped_loss_s": 0.84466552734375
+      },
+      "probe": {
+        "symbols": [
+          985,
+          15261
+        ],
+        "geometrySwapFlips": 1729,
+        "speedSwapFlips": 80,
+        "meanAbsProbabilityOffset": 0.3860152569601399
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 19,
+      "reward": "base",
+      "update": 375,
+      "gain": 1.75,
+      "trim": -0.05,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2048,
+      "validationSeconds": 30.9812255859375,
+      "finished": 4094,
+      "seconds": 30.99908402540303,
+      "symbols": [
+        14169,
+        114770
+      ],
+      "shuffled": {
+        "finished": 4038,
+        "seconds": 31.493746904408123,
+        "shared": 4038,
+        "paired_loss_s": 0.5228578504210005,
+        "capped_loss_s": 0.8841552734375
+      },
+      "probe": {
+        "symbols": [
+          1822,
+          14330
+        ],
+        "geometrySwapFlips": 3045,
+        "speedSwapFlips": 47,
+        "meanAbsProbabilityOffset": 0.4016460732636681
+      },
+      "senderTemperature": 0.01
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 20,
+      "reward": "base",
+      "update": 475,
+      "gain": 1.0,
+      "trim": 0.0,
+      "targets": [
+        0.999
+      ],
+      "validationFinished": 2046,
+      "validationSeconds": 32.22133431085044,
+      "finished": 4096,
+      "seconds": 32.24429931640625,
+      "symbols": [
+        131661,
+        2290
+      ],
+      "shuffled": {
+        "finished": 4092,
+        "seconds": 32.313856304985336,
+        "shared": 4092,
+        "paired_loss_s": 0.07152981427174976,
+        "capped_loss_s": 0.09659423828124997
+      },
+      "probe": {
+        "symbols": [
+          16460,
+          291
+        ],
+        "geometrySwapFlips": 565,
+        "speedSwapFlips": 36,
+        "meanAbsProbabilityOffset": 0.4754082575199334
+      },
+      "senderTemperature": 0.01
+    }
+  ]
+}

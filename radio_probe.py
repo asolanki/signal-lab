@@ -36,7 +36,7 @@ def probe(point):
     def observe(env, active):
         due = active & (env.due != 0)
         if due.any():
-            preview = env.planner[due]
+            preview = env.preview(due)
             original = env.symbols[due] == rare
             curve = bend_ahead(preview)
             tight = np.abs(curve) > 1/30

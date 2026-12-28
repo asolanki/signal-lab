@@ -1,0 +1,777 @@
+{
+  "car": "180kw",
+  "entries": [
+    0,
+    -120,
+    120,
+    -125,
+    125,
+    -130,
+    130,
+    -135,
+    135,
+    -140,
+    140,
+    -145,
+    145,
+    -150,
+    150,
+    -155,
+    155,
+    -160,
+    160,
+    -165,
+    165,
+    -170,
+    170,
+    -175,
+    175,
+    -180,
+    180,
+    -185,
+    185,
+    -190,
+    190,
+    -195,
+    195,
+    -200,
+    200,
+    -205,
+    205,
+    -210,
+    210,
+    -215,
+    215,
+    -220,
+    220
+  ],
+  "beforeTurnM": 25,
+  "points": [
+    {
+      "arch": "solo",
+      "seed": 18,
+      "straightSeconds": 29.5,
+      "peakMPH": 46.71430969238281,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 32.98690476190476
+      }
+    },
+    {
+      "arch": "solo",
+      "seed": 19,
+      "straightSeconds": 29.5,
+      "peakMPH": 47.189002990722656,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": -9.08261253720238e-08,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.11190476190476
+      }
+    },
+    {
+      "arch": "solo",
+      "seed": 20,
+      "straightSeconds": 29.6,
+      "peakMPH": 46.542449951171875,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.095238095238095
+      }
+    },
+    {
+      "arch": "A",
+      "seed": 18,
+      "straightSeconds": 29.45,
+      "peakMPH": 47.22140884399414,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 1.816522507440476e-07,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.082142857142856
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.75,
+        "peakMPH": 48.517189025878906,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 30,
+          "seconds": 32.656666666666666
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.45,
+        "peakMPH": 47.22140884399414,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 1.816522507440476e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.082142857142856
+        }
+      }
+    },
+    {
+      "arch": "A",
+      "seed": 19,
+      "straightSeconds": 29.6,
+      "peakMPH": 46.55073928833008,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 2.724783761160714e-07,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.45595238095238
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.6,
+        "peakMPH": 46.55073928833008,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.48095238095238
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.9,
+        "peakMPH": 46.06404495239258,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.68928571428572
+        }
+      }
+    },
+    {
+      "arch": "A",
+      "seed": 20,
+      "straightSeconds": 29.6,
+      "peakMPH": 46.486270904541016,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.096428571428575
+      },
+      "alwaysGo": {
+        "straightSeconds": 27.95,
+        "peakMPH": 49.48878479003906,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 0,
+          "seconds": null
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.6,
+        "peakMPH": 46.486270904541016,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.11190476190476
+        }
+      }
+    },
+    {
+      "arch": "B",
+      "seed": 18,
+      "straightSeconds": 29.55,
+      "peakMPH": 46.57915496826172,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 2.724783761160714e-07,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.06071428571428
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.55,
+        "peakMPH": 46.57915496826172,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.06071428571428
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 31.25,
+        "peakMPH": 43.829566955566406,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 34.40119047619048
+        }
+      }
+    },
+    {
+      "arch": "B",
+      "seed": 19,
+      "straightSeconds": 29.4,
+      "peakMPH": 47.336021423339844,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": -1.816522507440476e-07,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.076190476190476
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.25,
+        "peakMPH": 49.53110885620117,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 2.724783761160714e-07,
+        "hairpins": {
+          "finished": 21,
+          "seconds": 32.364285714285714
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.4,
+        "peakMPH": 47.336021423339844,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -1.816522507440476e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.076190476190476
+        }
+      }
+    },
+    {
+      "arch": "B",
+      "seed": 20,
+      "straightSeconds": 29.05,
+      "peakMPH": 47.47282791137695,
+      "paired": 42,
+      "slowerBeforeSight": 21,
+      "brakedBeforeGate": 13,
+      "meanEarlySlowdownMPH": 0.5694983346121651,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 32.73690476190476
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.05,
+        "peakMPH": 47.47282791137695,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 21,
+          "seconds": 32.673809523809524
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 30.0,
+        "peakMPH": 45.85239028930664,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.351190476190474
+        }
+      }
+    },
+    {
+      "arch": "C",
+      "seed": 18,
+      "straightSeconds": 29.1,
+      "peakMPH": 48.003543853759766,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.001884369623093378,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.148809523809526
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.15,
+        "peakMPH": 47.873817443847656,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 1.816522507440476e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.19642857142857
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.1,
+        "peakMPH": 48.003543853759766,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.10952380952381
+        }
+      }
+    },
+    {
+      "arch": "C",
+      "seed": 19,
+      "straightSeconds": 29.3,
+      "peakMPH": 47.70553207397461,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 9.08261253720238e-08,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.4797619047619
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.25,
+        "peakMPH": 49.6978759765625,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 4,
+          "seconds": 32.7125
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.3,
+        "peakMPH": 47.70553207397461,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.69166666666667
+        }
+      }
+    },
+    {
+      "arch": "C",
+      "seed": 20,
+      "straightSeconds": 29.65,
+      "peakMPH": 47.065181732177734,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.78928571428572
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.5,
+        "peakMPH": 47.34836196899414,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.673809523809524
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.65,
+        "peakMPH": 47.065181732177734,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.79047619047619
+        }
+      }
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 18,
+      "straightSeconds": 29.45,
+      "peakMPH": 47.21864700317383,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.023809523809526
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.45,
+        "peakMPH": 47.21864700317383,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.023809523809526
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 29.8,
+        "peakMPH": 46.57823181152344,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.26904761904762
+        }
+      }
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 19,
+      "straightSeconds": 28.55,
+      "peakMPH": 49.02627944946289,
+      "paired": 42,
+      "slowerBeforeSight": 34,
+      "brakedBeforeGate": 33,
+      "meanEarlySlowdownMPH": 0.7050657726469494,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 32.660714285714285
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.55,
+        "peakMPH": 49.02627944946289,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 7,
+          "seconds": 32.871428571428574
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 31.1,
+        "peakMPH": 44.546260833740234,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -3.633045014880952e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 34.607142857142854
+        }
+      }
+    },
+    {
+      "arch": "A-sharp",
+      "seed": 20,
+      "straightSeconds": 29.75,
+      "peakMPH": 46.739418029785156,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.33095238095238
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.75,
+        "peakMPH": 46.739418029785156,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.33095238095238
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 31.35,
+        "peakMPH": 44.03422546386719,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 1.816522507440476e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 34.55952380952381
+        }
+      }
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 18,
+      "straightSeconds": 29.0,
+      "peakMPH": 49.59811782836914,
+      "paired": 42,
+      "slowerBeforeSight": 4,
+      "brakedBeforeGate": 2,
+      "meanEarlySlowdownMPH": 0.03627195812406994,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.160714285714285
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.0,
+        "peakMPH": 49.59811782836914,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 35,
+          "seconds": 33.371428571428574
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 36.2,
+        "peakMPH": 38.15357971191406,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 38.98452380952381
+        }
+      }
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 19,
+      "straightSeconds": 29.9,
+      "peakMPH": 45.977787017822266,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 9.08261253720238e-08,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.05119047619048
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.9,
+        "peakMPH": 45.977787017822266,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.05119047619048
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 30.0,
+        "peakMPH": 45.79772186279297,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.10952380952381
+        }
+      }
+    },
+    {
+      "arch": "B-sharp",
+      "seed": 20,
+      "straightSeconds": 29.2,
+      "peakMPH": 47.790931701660156,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": -2.724783761160714e-07,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.37380952380953
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.2,
+        "peakMPH": 47.790931701660156,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.37380952380953
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 30.2,
+        "peakMPH": 46.02734375,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -9.08261253720238e-08,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.99404761904762
+        }
+      }
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 18,
+      "straightSeconds": 28.95,
+      "peakMPH": 48.21965789794922,
+      "paired": 42,
+      "slowerBeforeSight": 14,
+      "brakedBeforeGate": 12,
+      "meanEarlySlowdownMPH": 0.5479397546677363,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 32.49166666666667
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.95,
+        "peakMPH": 48.21965789794922,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 28,
+          "seconds": 32.91428571428572
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 35.9,
+        "peakMPH": 38.013916015625,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 38.5202380952381
+        }
+      }
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 19,
+      "straightSeconds": 28.7,
+      "peakMPH": 48.73982238769531,
+      "paired": 42,
+      "slowerBeforeSight": 42,
+      "brakedBeforeGate": 42,
+      "meanEarlySlowdownMPH": 2.442620050339472,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 32.40238095238095
+      },
+      "alwaysGo": {
+        "straightSeconds": 28.7,
+        "peakMPH": 48.73982238769531,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -3.633045014880952e-07,
+        "hairpins": {
+          "finished": 27,
+          "seconds": 32.705555555555556
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 33.2,
+        "peakMPH": 41.38875961303711,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -2.724783761160714e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 36.279761904761905
+        }
+      }
+    },
+    {
+      "arch": "C-sharp",
+      "seed": 20,
+      "straightSeconds": 29.7,
+      "peakMPH": 48.10498809814453,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 33.78333333333333
+      },
+      "alwaysGo": {
+        "straightSeconds": 29.7,
+        "peakMPH": 48.10498809814453,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.70357142857143
+        }
+      },
+      "alwaysCaution": {
+        "straightSeconds": 36.35,
+        "peakMPH": 37.9630126953125,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": -3.633045014880952e-07,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 38.865476190476194
+        }
+      }
+    }
+  ]
+}

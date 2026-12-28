@@ -1,0 +1,46 @@
+{
+  "epsilon": 0.01,
+  "firstSeed": 2151809024,
+  "roads": 4096,
+  "points": [
+    {
+      "seed": 9,
+      "checkpoint": "checkpoints/widths/0-base-s9-u1275-g2.5-t-0.05.pt",
+      "original": {
+        "finished": 4094,
+        "seconds": 35.054726428920375
+      },
+      "embedded": {
+        "finished": 4094,
+        "seconds": 35.054726428920375
+      },
+      "changedOutcome": 0
+    },
+    {
+      "seed": 10,
+      "checkpoint": "checkpoints/widths/0-base-s10-u1275-g2.5-t-0.05.pt",
+      "original": {
+        "finished": 4096,
+        "seconds": 36.34342041015625
+      },
+      "embedded": {
+        "finished": 4096,
+        "seconds": 36.34342041015625
+      },
+      "changedOutcome": 0
+    },
+    {
+      "seed": 11,
+      "checkpoint": "checkpoints/widths/0-base-s11-u1100-g2.5-t-0.05.pt",
+      "original": {
+        "finished": 4096,
+        "seconds": 37.4754150390625
+      },
+      "embedded": {
+        "finished": 4096,
+        "seconds": 37.47542724609375
+      },
+      "changedOutcome": 0
+    }
+  ]
+}

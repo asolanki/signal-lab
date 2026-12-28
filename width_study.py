@@ -16,16 +16,20 @@ WORK = Path('build/widths')
 MODELS = Path('checkpoints/widths')
 
 
+def lock_strict(folder, tuning):
+    choices = operating_points(select(candidate_paths(folder), tuning))
+    extended = extend_selection(choices, tuning)
+    strict = next(p for p in extended if TARGETS[-1] in p['targets'])
+    (folder / 'selection.json').write_text(json.dumps(strict, indent=2, allow_nan=False) + '\n')
+    print(f'{folder.name} locked: {strict["finished"]}/{SELECTION_SIZE} validation finishes', flush=True)
+
+
 def fit_seed(seed):
     tuning = tuning_roads()
     for width in WIDTHS:
         folder = WORK / f'w{width}-s{seed}'
         train_snapshots(folder, seed, 1300, ['--width', str(width)])
-        choices = operating_points(select(candidate_paths(folder), tuning))
-        extended = extend_selection(choices, tuning)
-        strict = next(p for p in extended if TARGETS[-1] in p['targets'])
-        (folder / 'selection.json').write_text(json.dumps(strict, indent=2, allow_nan=False) + '\n')
-        print(f'{folder.name} locked: {strict["finished"]}/{SELECTION_SIZE} validation finishes', flush=True)
+        lock_strict(folder, tuning)
 
 
 def references():

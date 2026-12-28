@@ -17,8 +17,8 @@ def export(checkpoint, *, car=None):
     team = Team.from_checkpoint(saved)
     if car is not None:
         team.car = car
-    if channel.mode != "local":
-        raise ValueError("The 3D viewer expects a local driver")
+    if channel.mode != "local" or team.driver.residual:
+        raise ValueError("The 3D viewer expects a local driver without a residual path")
     driver = team.driver
     layers = (driver.mean,) if driver.local is None else (driver.local, driver.mean)
     count = VALIDATION_EPISODES
