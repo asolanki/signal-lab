@@ -27,3 +27,6 @@ __pycache__/
 !/checkpoints/driver-study/
 /checkpoints/driver-study/*
 !/checkpoints/driver-study/*-base-s*.pt
+!/checkpoints/sprint/
+/checkpoints/sprint/*
+!/checkpoints/sprint/*-base-s*.pt

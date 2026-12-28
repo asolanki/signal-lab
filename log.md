@@ -139,3 +139,11 @@
 **Original opening lengths:** `OMP_NUM_THREADS=1 uv run straight_probe.py --training-starts` (65–100 m × both directions, still synthetic single bends). Same pair slowed early on 72/72, actively braked on 20/72. Normal vs. forced higher pedal: 32.10 vs. 32.19 s, both finished all 72. The long-approach failure gap does not carry over to short starts. `runs/straight-starts.json`. Final test still sealed.
 
 **Next experiment:** Can preview let a driver accelerate on clear roads without sacrificing hidden-corner finishes? Train on a mix of longer approaches, short approaches and occasional straight-only stages. Keep the same car, 20 m sensors, rewards, 600 m distance and radio timing. Compare solo vs. one bit by road type, not just aggregate time. Keep the original generator for replication and transfer tests.
+
+## Sprint: more time to accelerate
+
+**Environment:** `train.py --road-profile sprint` (Ocean: `road_profile = 1`). 10% entirely straight; otherwise 65–320 m opening, 55–320 m between bends, original corner generator. `classic` remains the default for new training and old checkpoints. No road label reaches either policy.
+
+**Protocol:** `make native`; with `OMP_NUM_THREADS=1`, run `uv run sprint_study.py fit`, `uv run sprint_study.py publish`, then `uv run straight_probe.py --sprint`. Same 180 kW solo vs. sharper C, seeds 18–20, direct parent, 500 updates, selection at ≥99.9% on 2,048 validation draws. 4,096 fresh development draws include 418 copies of **one** straight, not 418 distinct track designs. `runs/sprint.json`.
+
+**Result:** Solo vs. radio: 31.24 vs. 30.92 s on finishes; 0 vs. 1 misses in 12,288 attempts. Radio was faster in 2/3 pairs. Straight: 29.75 vs. 29.40 s. All three senders used both bits; shuffled misses rose to 69. On the same 42 controlled hairpins, all six policies finished every time. Radio was >0.1 MPH slower at the 25 m gate than on its own clear straight in 125/126 cases, solo 0/126. Anticipation, not necessarily braking: one team slowed early without ever demanding >5% brake before the gate. `runs/sprint-straight.json`. Final test remains sealed.

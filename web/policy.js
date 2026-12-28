@@ -14,7 +14,7 @@ export function driveStage(sim, model, seed, brakes = true) {
   const output = model.layers.at(-1);
   const action = new Float32Array(2);
   const frames = [];
-  let s = sim.reset({ seed, bits: 0, delay: 0, car: model.car });
+  let s = sim.reset({ seed, bits: 0, delay: 0, car: model.car, roadProfile: model.roadProfile });
   // Precompute in this browser, not in the model export. Keeping each decision
   // and its inputs together lets a paused replay scrub in either direction.
   while (s.status === 'running') {

@@ -15,7 +15,7 @@ def vector(values):
 def main():
     model = json.loads(Path("web/alpine/driver.json").read_text())
     seed = model["stages"][0]["seed"]
-    with Batch(1, Channel("local", 0, 0), car=model["car"]) as env:
+    with Batch(1, Channel("local", 0, 0), car=model["car"], road_profile=model.get("roadProfile", "classic")) as env:
         env.reset(np.array([seed], dtype=np.uint32))
         env.listen()
         x = env.driver[0]

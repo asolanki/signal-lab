@@ -43,6 +43,34 @@ class ActionDistribution(unittest.TestCase):
 
 
 class HairpinPractice(unittest.TestCase):
+    def test_sprint_long_hairpins_and_straights_survive_checkpoint_and_autoreset(self):
+        seeds = np.arange(256, dtype=np.uint32)
+        channel = Channel("local", 0, 0)
+        with torch.random.fork_rng(devices=[]):
+            saved = {"team": Team(channel).state_dict(), "channel": channel._asdict()}
+            classic = Team.from_checkpoint(saved)
+            sprint = Team.from_checkpoint(dict(saved, road_profile="sprint"))
+        with Batch(len(seeds), channel, road_profile=classic.road_profile) as env:
+            env.reset(seeds)
+            self.assertTrue(np.all((65 <= env.openings()) & (env.openings() <= 100)))
+        with Batch(len(seeds), channel, road_profile=sprint.road_profile) as env:
+            env.reset(seeds)
+            lengths = env.openings()
+            self.assertTrue((lengths == 600).any())
+            self.assertTrue(((lengths > 175) & (lengths <= 320)).any())
+            tight = hairpin_seeds(seeds, radius=24, approach=200, road_profile=sprint.road_profile)
+            self.assertTrue(tight.size)
+            self.assertFalse((lengths[tight] == 600).any())
+            # A stall resets every car on the same tick, with different seeds.
+            brake = np.zeros_like(env.actions)
+            brake[:, 1] = -1
+            replacements = seeds[::-1].copy()
+            for _ in range(100):
+                env.step(brake, replacements)
+                if env.status.any():
+                    break
+            np.testing.assert_array_equal(env.openings(), lengths[::-1])
+
     def test_tight_turns_and_minimum_approach(self):
         # Measured 21 m and 20 m corners from the earlier development run.
         roads = np.array([2147483800, 2147483896], dtype=np.uint32)

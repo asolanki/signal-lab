@@ -15,6 +15,7 @@ static inline float cross(Point a, Point b) { return a.x * b.y - a.y * b.x; }
 static inline float clip(float x, float a, float b) { return fminf(b, fmaxf(a, x)); }
 static inline Point forward(float angle) { return xy(sinf(angle), -cosf(angle)); }
 
+enum RoadProfile { ROAD_CLASSIC, ROAD_SPRINT };
 enum { STAGE_M = 600, PREVIEW_M = 140, LEAD_IN = 32, END_M = STAGE_M + PREVIEW_M + 2,
        ROAD_SAMPLES = LEAD_IN + END_M + 1, HALF_WIDTH = 5, RAY_M = 20, RAYS = 7 };
 
@@ -51,13 +52,21 @@ static inline void road_edges(Road *road) {
     }
 }
 
-static inline void road_generate(Road *road, uint32_t seed, int mirror) {
+static inline void road_generate(Road *road, uint32_t seed, int mirror, int profile) {
     Point *p = road->center + LEAD_IN;
     for (int i = -LEAD_IN; i <= 0; ++i) p[i] = xy(0, (float)-i);
+    // Draw once per stage, not per retry of a self-intersecting road.
+    // Classic must consume exactly the original random sequence.
+    int sprint = profile == ROAD_SPRINT;
+    if (sprint && road_rand(&seed) % 10 == 0) {
+        for (int i = 1; i <= END_M; ++i) p[i] = xy(0, (float)-i);
+        road_edges(road);
+        return;
+    }
     do {
         int i = 0;
         float angle = 0;
-        int straight = 65 + (int)(road_rand(&seed) % 36);
+        int straight = 65 + (int)(road_rand(&seed) % (sprint ? 320 - 65 + 1 : 36));
         while (i < END_M) {
             Point tangent = forward(angle);
             while (straight-- > 0 && i < END_M) {
@@ -85,7 +94,7 @@ static inline void road_generate(Road *road, uint32_t seed, int mirror) {
                 }
                 sign = -sign;
             }
-            straight = 55 + (int)(road_rand(&seed) % 120);
+            straight = 55 + (int)(road_rand(&seed) % (sprint ? 320 - 55 + 1 : 120));
         }
     } while (!road_separated(p));
     road_edges(road);

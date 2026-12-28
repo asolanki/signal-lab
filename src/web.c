@@ -51,9 +51,9 @@ static void publish(void) {
     memcpy(telemetry, frame, sizeof(frame));
 }
 
-int reset(uint32_t seed, int bits, int delay, int mirror, int car) {
+int reset(uint32_t seed, int bits, int delay, int mirror, int car, int road_profile) {
     RallyConfig cfg;
-    if (!rally_config(&cfg, bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE, bits, delay, car)) return 0;
+    if (!rally_config(&cfg, bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE, bits, delay, car, road_profile)) return 0;
     rally_reset(&race, cfg, seed, mirror);
     steer = pedal = 0;
     publish();

@@ -30,6 +30,7 @@ MAP_SPACING, MAP_RANGE = 5, 140
 POWERS = (60, 120, 180, 240)
 CARS = {"stock": 0, "high-limit": 1, "boost": 2, **{f"{kw}kw": kw for kw in POWERS}}
 DEFAULT_CAR = "180kw"
+ROAD_PROFILES = {"classic": 0, "sprint": 1}
 DELAYS = (0, 100, 200, 400)
 OUTCOMES = ("running", "finished", "offroad", "timeout", "stalled")
 RUNNING, FINISHED = 0, 1
@@ -95,9 +96,10 @@ def load_native():
     handle, matrix = ctypes.c_void_p, array(np.float32, 2)
     seeds, flags = array(np.uint32, 1), array(np.uint8, 1)
     signatures = {
-        "create": (handle, [ctypes.c_int] * 4 + [ctypes.c_float, ctypes.c_int, ctypes.c_int]),
+        "create": (handle, [ctypes.c_int] * 4 + [ctypes.c_float] + [ctypes.c_int] * 3),
         "track": (None, [handle, matrix]),
-        "approach": (None, [ctypes.c_int, seeds, ctypes.c_int, array(np.float32, 1)]),
+        "openings": (None, [handle, array(np.int32, 1)]),
+        "approach": (None, [ctypes.c_int, seeds, ctypes.c_int, ctypes.c_int, array(np.float32, 1)]),
         "free": (None, [handle]),
         "reset": (None, [handle, seeds, matrix, flags]),
         "course": (None, [handle, array(np.int32, 1), matrix, flags]),
@@ -111,10 +113,10 @@ def load_native():
     return lib
 
 
-def hairpin_seeds(candidates, *, radius, approach):
+def hairpin_seeds(candidates, *, radius, approach, road_profile="classic"):
     """Keep roads with an integer-radius bend at least this tight after a straight."""
     peak = np.empty(len(candidates), np.float32)
-    load_native().rally_batch_approach(len(candidates), candidates, approach, peak)
+    load_native().rally_batch_approach(len(candidates), candidates, approach, ROAD_PROFILES[road_profile], peak)
     return candidates[peak > np.sin(1 / (radius + 0.5))]
 
 
@@ -125,13 +127,16 @@ class Batch:
     A planner row is only refreshed when that env's decision is due.
     """
 
-    def __init__(self, n, channel, time_penalty=DEFAULT_TIME_PENALTY, strong_finish=False, *, car=DEFAULT_CAR):
+    def __init__(self, n, channel, time_penalty=DEFAULT_TIME_PENALTY, strong_finish=False, *,
+                 car=DEFAULT_CAR, road_profile="classic"):
         self.lib = load_native()
+        self.road_profile = road_profile
         self.signed = channel.mode in SIGNED_MODES
         self.scripted = channel.mode == "brake-signed"
         native = SIGNED_MODES.get(channel.mode, channel.mode)
         self.handle = self.lib.rally_batch_create(
-            n, MODES.index(native), channel.bits, channel.delay, time_penalty, strong_finish, CARS[car]
+            n, MODES.index(native), channel.bits, channel.delay, time_penalty, strong_finish, CARS[car],
+            ROAD_PROFILES[road_profile]
         )
         if not self.handle:
             raise ValueError(f"the native simulator rejected {n} envs with {channel}")
@@ -163,6 +168,12 @@ class Batch:
 
     def reset(self, seeds):
         self.lib.rally_batch_reset(self.handle, seeds, self._planner_buffer, self.due)
+
+    def openings(self):
+        """Metres to the first turn (600 for straight-only). Evaluation only."""
+        lengths = np.empty(len(self.status), dtype=np.int32)
+        self.lib.rally_batch_openings(self.handle, lengths)
+        return lengths
 
     def set_course(self, entries):
         """Override the fresh reset's road and first snapshot, for diagnostics only."""
@@ -386,9 +397,11 @@ class Sender(nn.Module):
 class Team(nn.Module):
     """The networks share a reward, never features or gradients."""
 
-    def __init__(self, channel, width=DRIVER_WIDTH, *, car=DEFAULT_CAR, sender_temperature=1., residual=False):
+    def __init__(self, channel, width=DRIVER_WIDTH, *, car=DEFAULT_CAR, road_profile="classic",
+                 sender_temperature=1., residual=False):
         super().__init__()
         self.car = car
+        self.road_profile = road_profile
         self.driver = Driver(driver_dim(channel), width, residual=residual)
         self.sender = Sender(channel, sender_temperature) if channel.mode in ("learned", "waypoint") else None
 
@@ -396,6 +409,7 @@ class Team(nn.Module):
     def from_checkpoint(cls, saved):
         channel = Channel(**saved["channel"])
         team = cls(channel, checkpoint_width(saved), car=saved.get("car", "stock"),
+                   road_profile=saved.get("road_profile", "classic"),
                    sender_temperature=saved.get("sender_temperature", 1.), residual=saved.get("residual", False))
         team.load_state_dict(saved["team"])
         return team.eval()
@@ -441,7 +455,7 @@ class Rollout:
             # Independent RNG so practice does not advance the ordinary seed stream.
             self.practice = self.rng.spawn(1)[0]
             pool = self.practice.integers(*TRAIN_SEEDS, 16384, dtype=np.uint32)
-            self.hairpins = hairpin_seeds(pool, radius=21, approach=0)
+            self.hairpins = hairpin_seeds(pool, radius=21, approach=0, road_profile=env.road_profile)
         self.ticks = np.zeros(n, np.int64)
         shape = (horizon, n)
         self.obs = torch.zeros(*shape, env.driver.shape[1])
@@ -604,8 +618,8 @@ class Validation:
 
 def train(args, channel, path, parent):
     torch.manual_seed(args.seed)
-    team = Team(channel, args.width, car=args.car, sender_temperature=args.sender_temperature,
-                residual=args.residual)
+    team = Team(channel, args.width, car=args.car, road_profile=args.road_profile,
+                sender_temperature=args.sender_temperature, residual=args.residual)
     sender_rng = None
     if parent is not None:
         team.start_from_driver(parent)
@@ -626,7 +640,8 @@ def train(args, channel, path, parent):
     if args.snapshots:
         args.snapshots.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(path.name + ".partial")
-    with Batch(args.envs, channel, args.time_penalty, args.strong_finish, car=team.car) as env:
+    with Batch(args.envs, channel, args.time_penalty, args.strong_finish,
+               car=team.car, road_profile=team.road_profile) as env:
         roll = Rollout(env, team, args.horizon, seed, args.hairpin_fraction, sender_rng=sender_rng)
         for number in range(1, args.updates + 1):
             started = time.perf_counter()
@@ -653,6 +668,7 @@ def train(args, channel, path, parent):
                     "team": team.state_dict(), "validation": result,
                     "time_penalty": args.time_penalty, "hairpin_fraction": args.hairpin_fraction,
                     "strong_finish": args.strong_finish, "width": args.width, "car": team.car,
+                    "road_profile": team.road_profile,
                     "sender_temperature": args.sender_temperature,
                     "residual": args.residual, "symmetric": args.symmetric, "keep_weights": args.keep_weights,
                     "lr": args.lr, "final_lr": args.final_lr, "budget": args.updates,
@@ -681,7 +697,7 @@ def drive_stages(team, channel, seeds, observe=None, *, sample=None, shuffle=Non
     outcome = np.zeros(episodes, np.uint8)
     ticks = np.zeros(episodes, np.int64)
     driver = team.driver
-    with Batch(episodes, channel, car=team.car) as env:
+    with Batch(episodes, channel, car=team.car, road_profile=team.road_profile) as env:
         env.reset(seeds)
         if entries is not None:
             env.set_course(entries)
@@ -730,6 +746,9 @@ def main():
                         "on the same signed channel as waypoint (brake is the original 2.5 Hz demo).")
     parser.add_argument("--car", choices=CARS, help="Rally2 wheel power (default 180kw), 124 MPH; "
                         "stock: 89.5 MPH; high-limit/boost: 224 MPH. Evaluation uses the checkpoint car by default.")
+    parser.add_argument("--road-profile", choices=ROAD_PROFILES,
+                        help="classic (default), or sprint: longer straights and 10%% straight-only stages; "
+                             "inherits the checkpoint profile when resuming or evaluating")
     parser.add_argument("--bits", type=int, choices=(0, 1, 2, 4), help="default: 2; fixed except in learned/pace")
     parser.add_argument("--distance", type=int, help="waypoint lookahead, in metres along the road (5:5:140)")
     parser.add_argument("--sender-speed", action="store_true", default=None, help="append speed at packet capture to waypoint XY")
@@ -778,6 +797,10 @@ def main():
         args.car = saved.get("car", "stock") if args.eval and saved else DEFAULT_CAR
     if args.car != "stock":
         suffix += f"-{args.car}"
+    if args.road_profile is None:
+        args.road_profile = saved.get("road_profile", "classic") if saved else "classic"
+    if args.road_profile != "classic":
+        suffix += f"-{args.road_profile}"
     if channel.distance:
         suffix += "".join(f"-{d}m" for d in channel.waypoints)
         if channel.sender_speed:
@@ -841,7 +864,9 @@ def main():
         parser.error(f"{path} was trained with {saved['channel']}, not {channel._asdict()}")
     team = Team.from_checkpoint(saved)
     team.car = args.car
-    result = {"checkpoint": str(path), "car": team.car, **saved["channel"], "seed": saved["seed"], "updates": saved["updates"],
+    team.road_profile = args.road_profile
+    result = {"checkpoint": str(path), "car": team.car, "road_profile": team.road_profile,
+              **saved["channel"], "seed": saved["seed"], "updates": saved["updates"],
               "width": team.driver.width, "strong_finish": saved.get("strong_finish", False)}
     print(json.dumps(result | evaluate(team, channel, args.eval), indent=2))
 

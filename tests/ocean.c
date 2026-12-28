@@ -7,6 +7,7 @@ int main(void) {
     dict_set(&args, "bits", 2);
     dict_set(&args, "delay_ms", 400);
     dict_set(&args, "car", CAR_180KW);
+    dict_set(&args, "road_profile", ROAD_CLASSIC);
     Env env = {0};
     puf_init(&env, &args);
     float obs[OBS_SIZE], actions[NUM_ATNS] = {6, 6}, reward, done;
@@ -30,6 +31,10 @@ int main(void) {
     env.race.car.speed = 30;
     puf_step(&env);
     assert(env.race.car.speed > 30.21f && env.race.car.speed < 30.22f);
+    dict_set(&args, "road_profile", ROAD_SPRINT);
+    puf_init(&env, &args);
+    puf_reset(&env);
+    assert(env.race.cfg.road_profile == ROAD_SPRINT);
     free(args.items);
     puts("Pass: PufferLib 5.0 driver episode and autoreset");
 }

@@ -10,9 +10,9 @@ typedef struct {
 } Batch;
 
 Batch *rally_batch_create(int n, int mode, int bits, int delay_ms, float time_penalty,
-                          int strong_finish, int car) {
+                          int strong_finish, int car, int road_profile) {
     RallyConfig cfg;
-    if (n < 1 || !rally_config(&cfg, mode, bits, delay_ms, car)) return NULL;
+    if (n < 1 || !rally_config(&cfg, mode, bits, delay_ms, car, road_profile)) return NULL;
     if (!isfinite(time_penalty) || time_penalty < 0) return NULL;
     cfg.time_penalty = time_penalty;
     cfg.strong_finish = strong_finish;
@@ -72,10 +72,10 @@ static float bend(const Point *p) {
 
 // Filter unmodified procedural roads, not car observations. At turn-in the
 // first change of heading is a half step; the next sample has the full angle.
-void rally_batch_approach(int count, const uint32_t *seeds, int approach, float *peak) {
+void rally_batch_approach(int count, const uint32_t *seeds, int approach, int road_profile, float *peak) {
     Road road;
     for (int i = 0; i < count; ++i) {
-        road_generate(&road, seeds[i], 0);
+        road_generate(&road, seeds[i], 0, road_profile);
         const Point *p = road.center + LEAD_IN;
         int straight = 0;
         peak[i] = 0;
@@ -87,6 +87,16 @@ void rally_batch_approach(int count, const uint32_t *seeds, int approach, float 
             if (straight >= approach) peak[i] = fmaxf(peak[i], bend(p + j + 1));
             straight = 0;
         }
+    }
+}
+
+// First actual bend after any generation retries. Northbound starts have x=0.
+void rally_batch_openings(const Batch *b, int32_t *lengths) {
+    for (int i = 0; i < b->count; ++i) {
+        const Point *p = b->envs[i].road.center + LEAD_IN;
+        int j = 0;
+        while (j < STAGE_M && p[j+1].x == 0) ++j;
+        lengths[i] = j;
     }
 }
 

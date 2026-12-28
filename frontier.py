@@ -183,7 +183,7 @@ def model_name(arch, seed, reward, choice):
     return f"{arch}-{reward}-s{seed}-u{choice['update']}-g{choice['gain']}-t{choice['trim']}.pt"
 
 
-def measure(arch, seed, reward, choice, *, first_seed=REPORT, models=MODELS):
+def measure(arch, seed, reward, choice, *, first_seed=REPORT, models=MODELS, groups=None):
     team, channel, saved = apply(choice)
     name = model_name(arch, seed, reward, choice)
     saved['team'] = team.state_dict()
@@ -201,6 +201,8 @@ def measure(arch, seed, reward, choice, *, first_seed=REPORT, models=MODELS):
     point = dict(arch=arch, seed=seed, reward=reward, update=choice['update'], gain=choice['gain'],
                  trim=choice['trim'], targets=choice['targets'], validationFinished=choice['finished'],
                  validationSeconds=choice['seconds'], **metrics(status, ticks))
+    if groups is not None:
+        point['groups'] = {name: metrics(status[mask], ticks[mask]) for name, mask in groups.items()}
     if packets:
         point['symbols'] = counts.tolist()
         if TARGETS[-1] in choice['targets']:

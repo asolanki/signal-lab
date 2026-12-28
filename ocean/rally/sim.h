@@ -23,12 +23,15 @@ typedef struct {
     float time_penalty;
     int strong_finish; // terminal reward +25/-15 instead of +10/-5
     int car;
+    int road_profile;
 } RallyConfig;
 
-static inline int rally_config(RallyConfig *cfg, int mode, int bits, int delay_ms, int car) {
+static inline int rally_config(RallyConfig *cfg, int mode, int bits, int delay_ms, int car, int road_profile) {
+    if (road_profile != ROAD_CLASSIC && road_profile != ROAD_SPRINT) return 0;
     if ((car < CAR_STOCK || car > CAR_BOOST) &&
         car != CAR_60KW && car != CAR_120KW && car != CAR_180KW && car != CAR_240KW) return 0;
     cfg->car = car;
+    cfg->road_profile = road_profile;
     if (delay_ms != 0 && delay_ms != 100 && delay_ms != 200 && delay_ms != 400) return 0;
     if (mode < LOCAL || mode > COIN) return 0;
     if (bits != 0 && bits != 1 && bits != 2 && bits != 4) return 0;
@@ -134,7 +137,7 @@ static inline void rally_capture(Rally *r) {
 }
 
 static inline void rally_reset(Rally *r, RallyConfig cfg, uint32_t seed, int mirror) {
-    road_generate(&r->road, seed, mirror);
+    road_generate(&r->road, seed, mirror, cfg.road_profile);
     // Separate stream: replay a road's coin flips regardless of batching or policy.
     r->coin_rng = seed ^ 0xa511e9b3u;
     r->cfg = cfg;

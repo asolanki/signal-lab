@@ -22,10 +22,10 @@ def roads(start, count):
     return np.arange(start, start + count, dtype=np.uint32)
 
 
-def stress_roads(start, count):
+def stress_roads(start, count, *, road_profile='classic'):
     # Include long approaches where the driver has time to build up speed.
-    turns = hairpin_seeds(roads(start, count * 64), radius=20, approach=0)
-    fast = hairpin_seeds(roads(start + count * 64, count * 256), radius=20, approach=130)
+    turns = hairpin_seeds(roads(start, count * 64), radius=20, approach=0, road_profile=road_profile)
+    fast = hairpin_seeds(roads(start + count * 64, count * 256), radius=20, approach=130, road_profile=road_profile)
     if min(len(turns), len(fast)) < count // 2:
         raise RuntimeError('Not enough tight turns in the requested validation block')
     return np.concatenate((turns[:count // 2], fast[:count // 2]))

@@ -6,7 +6,7 @@ static void close_enough(float x, float y) { assert(fabsf(x - y) < 0.0001f); }
 
 static void blind_pair(void) {
     Rally left, right;
-    RallyConfig cfg = {LEARNED, 2, 8, 0.01f, 0, CAR_HIGH_LIMIT};
+    RallyConfig cfg = {LEARNED, 2, 8, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC};
     rally_reset(&left, cfg, 42, 0);
     rally_reset(&right, cfg, 42, 1);
     float a[DRIVER_SIZE], b[DRIVER_SIZE];
@@ -33,8 +33,58 @@ static void blind_pair(void) {
     close_enough(a[0], a[6]);
 }
 
+static void sprint_roads(void) {
+    Batch *batch = rally_batch_create(1, LEARNED, 1, 400, 0.02f, 0, CAR_180KW, ROAD_SPRINT);
+    assert(batch);
+    float map[MAP_SIZE], first[DRIVER_SIZE], obs[DRIVER_SIZE];
+    int straight = 0, short_start = 0, long_hairpin[2] = {0}, long_middle = 0;
+    uint8_t due;
+    for (uint32_t seed = 0; seed < 512; ++seed) {
+        rally_batch_reset(batch, &seed, map, &due);
+        Rally *r = batch->envs;
+        int32_t start;
+        rally_batch_openings(batch, &start);
+        assert(due && ((start >= 65 && start <= 320) || start == STAGE_M));
+        rally_listen(r, 0, obs, NULL);
+        if (seed == 0) memcpy(first, obs, sizeof(first));
+        assert(memcmp(first, obs, LOCAL_SIZE * sizeof(float)) == 0);
+        const Point *p = r->road.center + LEAD_IN;
+        if (start == STAGE_M) {
+            ++straight;
+            for (int i = 0; i <= END_M; ++i) {
+                close_enough(p[i].x, 0);
+                close_enough(p[i].y, -i);
+            }
+            while (!r->status) rally_step(r, 0, 1);
+            assert(r->status == FINISHED);
+        } else {
+            short_start += start <= 100;
+            if (start > 175 && bend(p + start + 1) > 1.0f / 26)
+                ++long_hairpin[p[start+1].x > 0];
+            int run = 0;
+            for (int j = start + 1; j < STAGE_M; ++j) {
+                if (bend(p + j) < 0.001f) ++run;
+                else {
+                    long_middle += run > 175;
+                    run = 0;
+                }
+            }
+            Road reflected;
+            road_generate(&reflected, seed, 1, ROAD_SPRINT);
+            for (int i = 0; i <= END_M; i += 5) {
+                Point q = reflected.center[LEAD_IN+i];
+                close_enough(q.x, -p[i].x);
+                close_enough(q.y, p[i].y);
+            }
+        }
+    }
+    assert(straight > 25 && straight < 80 && short_start && long_middle);
+    assert(long_hairpin[0] && long_hairpin[1]);
+    rally_batch_free(batch);
+}
+
 static void straight_or_hairpin(void) {
-    Batch *batch = rally_batch_create(3, LEARNED, 1, 400, 0.02f, 0, CAR_180KW);
+    Batch *batch = rally_batch_create(3, LEARNED, 1, 400, 0.02f, 0, CAR_180KW, ROAD_CLASSIC);
     uint32_t seeds[] = {10, 11, 12};
     int32_t entries[] = {0, -120, 120};
     float preview[3][MAP_SIZE], local[3][DRIVER_SIZE];
@@ -61,7 +111,7 @@ static void packet_clock(void) {
     int delays[] = {0, 100, 200, 400};
     for (int i = 0; i < 3; ++i) for (int j = 0; j < 4; ++j) {
         int bits = widths[i], lag = delays[j] / 50;
-        Batch *batch = rally_batch_create(1, LEARNED, bits, delays[j], 0.01f, 0, CAR_HIGH_LIMIT);
+        Batch *batch = rally_batch_create(1, LEARNED, bits, delays[j], 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC);
         assert(batch);
         uint32_t seed = 0;
         uint8_t due, status;
@@ -82,16 +132,17 @@ static void packet_clock(void) {
         }
         rally_batch_free(batch);
     }
-    assert(!rally_batch_create(1, LEARNED, 0, 400, 0.01f, 0, CAR_HIGH_LIMIT));
-    assert(!rally_batch_create(1, LEARNED, 3, 100, 0.01f, 0, CAR_HIGH_LIMIT));
-    assert(!rally_batch_create(1, PACE, 2, 150, 0.01f, 0, CAR_HIGH_LIMIT));
-    assert(!rally_batch_create(1, LOCAL, 0, 0, 0.01f, 0, CAR_BOOST + 1));
+    assert(!rally_batch_create(1, LEARNED, 0, 400, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC));
+    assert(!rally_batch_create(1, LEARNED, 3, 100, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC));
+    assert(!rally_batch_create(1, PACE, 2, 150, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC));
+    assert(!rally_batch_create(1, LOCAL, 0, 0, 0.01f, 0, CAR_BOOST + 1, ROAD_CLASSIC));
+    assert(!rally_batch_create(1, LOCAL, 0, 0, 0.01f, 0, CAR_180KW, ROAD_SPRINT + 1));
 }
 
 static void scripted_clock(void) {
     int modes[] = {BRAKE, PACE};
     for (int i = 0; i < 2; ++i) {
-        RallyConfig cfg = {modes[i], i + 1, 4, 0.01f, 0, CAR_HIGH_LIMIT};
+        RallyConfig cfg = {modes[i], i + 1, 4, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC};
         Rally r;
         rally_reset(&r, cfg, 0, 0);
         float obs[DRIVER_SIZE];
@@ -105,7 +156,8 @@ static void scripted_clock(void) {
 }
 
 static void preview_controls(void) {
-    RallyConfig delayed = {DELAYED, 0, 8, 0.01f, 0, CAR_HIGH_LIMIT}, full = {FULL, 0, 0, 0.01f, 0, CAR_HIGH_LIMIT};
+    RallyConfig delayed = {DELAYED, 0, 8, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC};
+    RallyConfig full = {FULL, 0, 0, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC};
     Rally a, b;
     rally_reset(&a, delayed, 7, 0);
     rally_reset(&b, full, 7, 0);
@@ -130,7 +182,7 @@ static void preview_controls(void) {
 }
 
 static void independent_resets(void) {
-    Batch *batch = rally_batch_create(2, LEARNED, 2, 400, 0.01f, 0, CAR_HIGH_LIMIT);
+    Batch *batch = rally_batch_create(2, LEARNED, 2, 400, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC);
     uint32_t seeds[] = {1, 2};
     uint8_t due[2], status[2];
     int32_t symbols[] = {0, 3};
@@ -162,7 +214,7 @@ static void place_at_finish(Rally *r) {
 }
 
 static void finish_and_timeout(void) {
-    RallyConfig cfg = {LOCAL, 0, 0, 0.01f, 0, CAR_HIGH_LIMIT};
+    RallyConfig cfg = {LOCAL, 0, 0, 0.01f, 0, CAR_HIGH_LIMIT, ROAD_CLASSIC};
     Rally r;
     rally_reset(&r, cfg, 19, 0);
     r.tick = TIMEOUT - 1;
@@ -177,7 +229,7 @@ static void finish_and_timeout(void) {
 static void terminal_rewards(void) {
     float wins[] = {10, 25}, losses[] = {-5, -15};
     for (int strong = 0; strong < 2; ++strong) {
-        Batch *batch = rally_batch_create(1, LOCAL, 0, 0, 0.02f, strong, CAR_HIGH_LIMIT);
+        Batch *batch = rally_batch_create(1, LOCAL, 0, 0, 0.02f, strong, CAR_HIGH_LIMIT, ROAD_CLASSIC);
         assert(batch);
         Rally *r = &batch->envs[0];
         uint32_t seed = 19;
@@ -207,7 +259,7 @@ static void speed_limits(void) {
     for (int car = CAR_STOCK; car <= CAR_BOOST; ++car) {
         Rally r;
         RallyConfig cfg;
-        assert(rally_config(&cfg, BRAKE, 1, 0, car));
+        assert(rally_config(&cfg, BRAKE, 1, 0, car, ROAD_CLASSIC));
         rally_reset(&r, cfg, 42, 0);
         for (int i = 0; i <= END_M; ++i) r.road.center[LEAD_IN+i] = xy(0, (float)-i);
         for (int t = 0; t < CONTROL_HZ; ++t) rally_step(&r, 0, 1);
@@ -247,7 +299,7 @@ static void power_curve(void) {
     for (int i = 0; i < 4; ++i) {
         int kw = powers[i];
         RallyConfig cfg;
-        assert(rally_config(&cfg, LOCAL, 0, 0, kw));
+        assert(rally_config(&cfg, LOCAL, 0, 0, kw, ROAD_CLASSIC));
         Car c = {0};
         rally_integrate(&c, 0, 1, kw);
         close_enough(c.speed, 0.09f);
@@ -281,6 +333,7 @@ int main(void) {
     speed_limits();
     blind_pair();
     straight_or_hairpin();
+    sprint_roads();
     packet_clock();
     scripted_clock();
     preview_controls();

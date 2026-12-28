@@ -27,6 +27,7 @@ def export(checkpoint, *, car=None):
     return {
         "update": saved["updates"],
         "car": team.car,
+        "roadProfile": team.road_profile,
         "layers": [{"w": layer.weight.tolist(), "b": layer.bias.tolist()} for layer in layers],
         "stages": [{"seed": int(seed), "status": OUTCOMES[s], "ticks": int(t)}
                    for seed, s, t in zip(seeds, status, ticks)],
