@@ -46,7 +46,9 @@ This trains eight solo drivers and eight driver/co-driver pairs. It took about t
 
 AI coding agents wrote all of the code. Adarsh Solanki directed the project.
 
-## Third-party assets
+## License
+
+[MIT](LICENSE), except for these third-party assets:
 
 - Ground, rock, bark, asphalt and sky images are adapted from [Poly Haven](https://polyhaven.com) (CC0). Sources are named in `web/forest.js`, `web/road.js` and `web/stage.js`.
 - The Barlow font is under the SIL Open Font License (`web/alpine/OFL.txt`).
