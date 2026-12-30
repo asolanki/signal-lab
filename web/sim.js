@@ -27,8 +27,9 @@ export async function createSim() {
     return { tick, status: statusNames[status], x, y, heading, speed, lateral, yaw, wheel,
       steer, pedal, progress, length, road, rays, map, mapTick, mapSpeed, symbol, sent, age };
   }
-  function reset({ seed = 42, bits = 2, delay = 400, mirror = false, car = '180kw', roadProfile = 'classic' } = {}) {
-    if (!api.reset(seed, bits, delay, mirror, cars.get(car) ?? -1, roadProfiles.get(roadProfile) ?? -1)) {
+  function reset({ seed = 42, bits = 2, delay = 400, mirror = false, car = '180kw', roadProfile = 'classic', cutoff } = {}) {
+    if (!api.reset(seed, bits, delay, mirror, cars.get(car) ?? -1, roadProfiles.get(roadProfile) ?? -1,
+                   cutoff !== undefined, cutoff ?? 0)) {
       throw new RangeError('Invalid car, road profile or channel settings');
     }
     return state();

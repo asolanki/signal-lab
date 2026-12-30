@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How many numbers does it take to drive a rally car? — Adarsh Solanki</title>
+  <meta name="description" content="Eight numbers drive a simulated rally car. Two more give it a co-driver with one bit a second. Then the hard part: trusting it.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How many numbers does it take to drive a rally car?">
+  <meta property="og:description" content="Eight numbers drive a simulated rally car. Two more give it a co-driver with one bit a second. Then the hard part: trusting it.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ten.css">
+  <link rel="stylesheet" href="landscape.css">
+  <script type="module" src="landscape.js"></script>
+  <script type="module" src="hairpin.js"></script>
+</head>
+<body>
+<main><article>
+  <header>
+    <div><b>SIGNAL RALLY</b><span><a href="https://github.com/asolanki/signal-lab">Code on GitHub</a> · <a href="https://adarshsolanki.com/">Adarsh Solanki</a></span></div>
+    <h1>How many numbers does it take to drive a <em>rally car?</em></h1>
+    <p>Eight got my simulated car through 32,768 races without a single failure. Two more gave it a co-driver. Adding one to a finished driver rarely paid off. Training them together got me a car that does 96 mph, and a few I wouldn’t trust.</p>
+    <nav aria-label="In this article"><a href="#radio">The bit</a><a href="#test">Final results</a><a href="#grid">Try the experiment</a><a href="#offset">One number</a><a href="#scratch">From scratch</a><a href="#methods">Methods</a></nav>
+  </header>
+
+  <p>I gave a self-driving car a perfectly straight road, 180 kW of power and a reason to get to the finish line as fast as possible. It got up to 53 mph and just sat there.</p>
+  <p>Shouldn’t it be flooring it? But imagine driving at 53 mph when you can see only 20 metres ahead. That’s less than a second of road. The next 100 metres could be perfectly straight. They could also take you around a hairpin.</p>
+  <p>The car was making the same decision in those two situations because, as far as it could tell, <strong>they were the same situation.</strong></p>
+
+  <figure class="replay" data-scene="pair">
+    <figcaption>Two of the cars this post ends up with, on the same hidden hairpin. Solo sees 20 metres. The other also gets one bit a second from a co-driver with a map. The ring marks where its warning arrives, more than 100 metres before the corner. Times are for the full 600 m. There’s also a <a href="rally.html?driver=y">3D replay</a> of an earlier one-bit driver.</figcaption>
+  </figure>
+
+  <h2>What if I gave it a co-driver?</h2>
+  <p>I wanted to see what two systems could learn to communicate with one bit a second. One would steer and work the pedals. The other would read the map. Could the pair learn to use that bit to go faster on straights and still slow down in time for corners?</p>
+  <p>I’d used <a href="https://github.com/PufferAI/PufferLib">PufferLib</a> to play Atari. This time I wanted my own environment: a rally simulator in C, with an adapter for Ocean, PufferLib’s collection of fast simulation environments. The adapter works, but the results here come from custom training code that calls the same simulator directly.</p>
+  <p>I didn’t hand-write a line of that code. AI coding agents wrote the simulator, the training code, the tests and the first draft of this page. I chose the problem, kept asking for fewer parts and pushed back when a result didn’t make sense to me. One of those arguments changes how this post ends.</p>
+  <p>The two systems ran on different clocks: the driver acted 20 times a second, the co-driver just once. The early experiments used PPO, a reinforcement learning algorithm, in a custom PyTorch version that kept track of when each agent acted and what came of it.</p>
+  <p>Before adding the radio, I wanted to know how small the driver could be. Every 50 milliseconds it took in <strong>11 readings</strong>: seven distances to the road edge, speed, sideways slide, how fast the car was turning and the steering angle. It produced <strong>two controls</strong>: steering and a single pedal that accelerates when positive and brakes when negative.</p>
+  <p>Between those inputs and outputs I put one layer of artificial neurons. Its <strong>width</strong> is just the number of neurons in that middle layer. A width of 8 meant 11 inputs → 8 hidden neurons → 2 controls. What if I removed the middle layer altogether?</p>
+  <p>Now each control got its own weight for each of the 11 readings, plus one bias that set its starting value. That’s <strong>2 × (11 weights + 1 bias) = 24 learned numbers</strong> for the whole solo driver.</p>
+  <p>On the original car, I trained three drivers at each width. Comparing median finish times, the driver with no hidden layer beat the ones with 2, 3, 4 or 6 hidden neurons. The ones with 8 or 16 were faster still. Adding a few neurons actually made things worse before adding more helped.</p>
+  <details>
+    <summary>Why would two neurons do worse than none?</summary>
+    <p>Two neurons are enough to drive like the car with no hidden layer. Setting the weights by hand reproduced all three of those drivers, with the same outcome in every one of 12,288 test races. PPO just didn’t find weights that good.</p>
+    <p>Adding a direct path from the sensors to the controls helped. It started at zero, so each car began training with the same behaviour as before. At width 2, the average finish dropped from 45.4 to 36.2 seconds. Across widths 2 to 6 it was faster in 11 of 12 comparisons. That points to a training problem, though the extra path also adds 22 weights.</p>
+  </details>
+  <p>Those 24 numbers were what the car needed to drive. During training, PPO also used a separate network with two layers of 64 neurons, called a critic, to estimate future reward. After training I adjusted the pedal’s gain and trim and folded both adjustments into its existing weights and bias.</p>
+  <p>I then baked in one useful fact: if you mirror the whole road, the car should steer the other way but press the same pedal. That got me down to eight coefficients.</p>
+  <p>Then I moved to a faster car and much longer straights, and PPO struggled. Trained from scratch, its eight-number drivers finished 72% of stages. Turning down the random exploration as training went on got that to 88%.</p>
+  <p>With only eight numbers, there’s a blunter option: race sets of numbers against each other, keep the good ones and try variations. That’s roughly what <a href="https://arxiv.org/abs/1604.00772">CMA-ES</a> does. A run took about 40 seconds instead of nearly ten minutes.</p>
+  <p>At first it was much worse. I’d scored it on average time, with a crash counting as 60 seconds. So it floored it, won every straight stage and crashed on every stage with a corner. When I ranked finishing ahead of going fast, eight of nine new drivers cleared my reliability bar. I’d changed the scoring as well as the algorithm, so I can’t tell you CMA-ES beats PPO here. I can tell you the scoring mattered a lot.</p>
+  <details>
+    <summary>All eight coefficients of driver #28</summary>
+    <p>Seven range sensors point at 0°, ±15°, ±35° and ±75° relative to the nose. Each reading is the distance to the road edge divided by 20 m, capped at one. L and R denote the left and right sensors at each angle. Speed is in units of 40 m/s, about 89.5 mph. Rounded for display:</p>
+    <pre>steer = tanh(−1.909 × (L35 − R35)
+             −0.814 × (L15 − R15))
+
+p = −0.891 × (L75 + R75)
+    −1.412 × (L35 + R35)
+    +3.769 × (L15 + R15)
+    −3.318 × forward
+    −5.717 × speed + 1.104
+
+pedal = tanh(p)</pre>
+    <p>Positive pedal accelerates, negative brakes. On a straight the rays barely change. As the car gathers speed, the negative speed term pushes the pedal back toward zero. No explicit speed limit in this equation. This count excludes sensors, geometry, the simulator and the symmetry I chose.</p>
+  </details>
+
+  <h2 id="radio"><span class="eyebrow">01 / The radio</span>One bit. Once a second.</h2>
+  <p>Put a pin on the map exactly 140 metres ahead <em>along the road</em>. Now measure how far you are from the pin <em>as the crow flies</em>.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 360 145" role="img" aria-label="On a straight, the 140 metre route and direct distance coincide.">
+      <text x="18" y="24">Straight</text>
+      <path class="road" d="M28 73H308"/><path class="route" d="M28 73H308"/>
+      <path class="chord" d="M28 73H308"/><path class="car" d="M17 65L39 73 17 81Z"/><circle class="waypoint" cx="308" cy="73" r="7"/>
+      <text x="28" y="115" fill="#97f5cf">140 m direct</text>
+    </svg>
+    <svg viewBox="0 0 360 202" role="img" aria-label="A 60 metre straight followed by 80 metres of bend puts the same pin about 112 metres away.">
+      <text x="18" y="24">Bend</text>
+      <path class="road" d="M28 60H148A80 80 0 0 1 220.74 173.29"/><path class="route" d="M28 60H148A80 80 0 0 1 220.74 173.29"/>
+      <path class="chord" d="M28 60L220.74 173.29"/><path class="car" d="M17 52L39 60 17 68Z"/><circle class="waypoint" cx="220.74" cy="173.29" r="7"/>
+      <text x="20" y="158" fill="#97f5cf">≈ 112 m direct</text>
+    </svg>
+    <figcaption>Same 140 m of road. Different straight-line distance, or chord. The orange arrow is the car. The mint dot is the pin. Illustrative geometry, not a sensor trace.</figcaption>
+  </figure>
+  <p>That distance was the co-driver’s entire input. No speed, no turn direction, no calculation of stopping distance. I gave the pair exactly two new numbers to learn:</p>
+  <pre>Once per second, send:
+    1 if distance ≥ cutoff, else 0
+
+At the wheel, 20 times per second:
+    pedal = tanh(p + boost × received_bit)</pre>
+  <p>The bit takes 400 milliseconds to arrive. Until then, and whenever the bit is zero, the driver does exactly what it did before. A positive boost means the message is <strong>permission to go faster</strong>. Taking that permission away can make the original speed controller brake. The pair never has to agree on the word “hairpin.”</p>
+  <p>I picked the sensor, the threshold rule and the pedal connection. The search picked the cutoff and the signed boost. I wouldn’t call that a language.</p>
+  <details>
+    <summary>How much would the whole map be worth?</summary>
+    <p>An earlier study took the same eight frozen drivers and gave each a braking calculation I’d supplied. Then it varied how much of the map got through. With no map, the average was 28.80 seconds. One bit a second, 400 milliseconds late, got 25.27. The whole 140 m map on that same schedule got 25.09. A live map, 20 times a second, got 23.35.</p>
+    <p>So that bit captured about two-thirds of what the live map was worth. These averages count each failure as 60 seconds. The co-driver in this post is simpler and never ran against those baselines, so I can’t give you the same fraction for it.</p>
+  </details>
+
+  <h2 id="test"><span class="eyebrow">02 / The test</span>Would I actually leave it on?</h2>
+  <p>I froze my fastest qualifying solo driver, #28, and kept the other seven qualifying drivers as replications. The numbers are training seeds, 24 to 32. There’s no #30 because it never learned to corner. I never let the search rewrite the eight weights. I compared leaving the car alone with three ways to modify it:</p>
+  <ul>
+    <li><strong>Two knobs, no map.</strong> Adjust the pedal’s gain and trim. Maybe I just needed to press harder.</li>
+    <li><strong>Two knobs, one bit.</strong> Learn the cutoff and boost above.</li>
+    <li><strong>Three knobs, still one bit.</strong> Learn a different pedal offset for each symbol. Now zero can actively slow the car down instead of merely withdrawing the boost.</li>
+  </ul>
+  <p>Each got the same search budget and the same option to leave the original car alone. The scoring rule was fixed before this run: average the time over <em>every</em> start, with a non-finish counting as 6,000 seconds instead of a finishing time. Lower wins.</p>
+  <p>Why so harsh? I wanted a three-second speedup to be worth about one extra failure per 2,000 races. You might pick a different price. Whatever you pick, failures that rare are hard to measure in a small sample.</p>
+  <figure class="data">
+    <table aria-label="Development outcomes for primary driver 28">
+      <thead><tr><th scope="col">#28 · before fallback</th><th scope="col">Mean finish (s)</th><th scope="col">DNFs / 256<br>screen</th><th scope="col">DNFs / 8,192<br>validation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Original</th><td>27.85</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">Pedal only</th><td>27.29–27.34</td><td>0</td><td>40–74</td></tr>
+        <tr class="primary"><th scope="row">Two + map</th><td>25.59–25.84</td><td>0</td><td>102–161</td></tr>
+        <tr><th scope="row">Three + map</th><td>23.90–24.07</td><td>0</td><td>58–102</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Development only. Ranges span all four independently seeded search winners per modification. Mean time is over validation finishes only. Every one of the 12 candidates had a perfect screening record.</figcaption>
+  </figure>
+  <p><strong>All three modifications lost.</strong> The winning setting for #28 was to do nothing. I locked that choice for every variant before opening the final 32,768 stages. All four entries therefore ran the same driver: 27.83 seconds, zero failures. I count that as one result.</p>
+  <p>If I’d stopped at the 256-road screen, I could have shown you a car doing 100 mph on a straight with a perfect record. Even for a single fixed policy with a real failure rate of one in 200, the chance of seeing zero failures in 256 independent tries is about 28%. And I was actively searching for the best-looking policies on that screen.</p>
+
+  <h2>One driver won almost every race and lost the championship</h2>
+  <p>Driver #24 actually kept the two-number radio. It was faster on <strong>32,696 of the 32,732 stages both cars finished</strong>. The catch was the other 36. Solo finished every one. The radio car didn’t.</p>
+  <figure class="data">
+    <table aria-label="Held-out results for driver 24">
+      <thead><tr><th scope="col">#24 · final</th><th scope="col">Mean finish</th><th scope="col">DNFs</th><th scope="col">Score ↓</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Original</th><td>28.42 s</td><td>0</td><td>28.42 s</td></tr>
+        <tr><th scope="row">Pedal only</th><td>27.86 s</td><td>0</td><td>27.86 s</td></tr>
+        <tr class="primary"><th scope="row">Two + map</th><td>25.20 s</td><td>36</td><td>31.77 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Same 32,768 stages. The three-knob option reverted to the original. On paired finishes, the bit saved 3.21 seconds versus solo and 2.65 versus pedal calibration.</figcaption>
+  </figure>
+  <p>How much should a crash cost? For these exact frozen policies, below 2,441 seconds per failure the two-number radio beats even the calibrated car. Above that, it loses. I worked that out from the same races, with no more training.</p>
+  <p>The cleanest positive result came from <strong>#31 with three numbers</strong>. Its co-driver used a 139.12 m cutoff. A one added 2.79 to the pedal input. A zero subtracted 0.33. Mean finish time fell from 27.97 to 24.61 seconds. It failed three times versus zero for solo, but even after charging the full penalty its score was 25.16 seconds.</p>
+  <figure class="data">
+    <table aria-label="All held-out replication scores, lower is better">
+      <thead><tr><th scope="col">Driver</th><th scope="col">Original</th><th scope="col">Pedal only</th><th scope="col">Two + map</th><th scope="col">Three + map</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">#24</th><td>28.42</td><td>27.86</td><td>31.77</td><td>—</td></tr>
+        <tr><th scope="row">#25</th><td>29.07</td><td>28.59</td><td>—</td><td>29.25</td></tr>
+        <tr><th scope="row">#26</th><td>32.30</td><td>32.97</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">#27</th><td>28.11</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">#29</th><td>30.36</td><td>—</td><td>30.36</td><td>—</td></tr>
+        <tr class="primary"><th scope="row">#31</th><td>27.97</td><td>—</td><td>—</td><td>25.16</td></tr>
+        <tr><th scope="row">#32</th><td>28.45</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <figcaption>All seven replications. Scores in seconds, including failures. A dash means validation picked the original. #29’s two-knob improvement was just 0.00038 s per stage. All drivers saw the same test seeds.</figcaption>
+  </figure>
+  <p>Across those seven, the mean score went from 29.24 solo to 29.72 with two radio knobs and 28.86 with three. The entire advantage for three came from #31. I wouldn’t conclude that a third number generally solves the problem, or that two can’t.</p>
+
+  <h2 id="grid"><span class="eyebrow">03 / Try it</span>Ten centimetres either way</h2>
+  <p>Two numbers have one big advantage: you can draw the whole experiment on a page. I raced #28 at every point on a 51 × 51 grid, on a separate set of 256 development stages. None of these results were allowed to pick the final car.</p>
+  <p>Try <strong>Grid best</strong>, then move the cutoff one step left and right. With a boost of 2.3, at 139.9 m the car failed four times. At 140.0 m it finished all 256 at 25.13 seconds. At 140.1 m its mean time matched solo.</p>
+  <figure id="landscape"><figcaption>Interactive reward landscape. Enable JavaScript to explore the grid.</figcaption></figure>
+  <p>Why the cliff? An ideal straight gives you exactly 140 m. Just above that, even a perfectly straight road won’t qualify if you’re on the centreline. Just below it, a small bend can still look straight enough. Off-centre driving and numerical precision matter near equality. I’d take the best-looking cell as a hint about the sensor. I wouldn’t race it.</p>
+
+  <h2>Did the message actually matter?</h2>
+  <p>On separate development stages I shuffled packets between cars still racing at the same instant. This kept the mix of zeros and ones at each transmission but broke the link between the message and the road. On #24 with two knobs, failures went from <strong>1 to 1,689 out of 2,048</strong>. Always sending zero gave the original driver back. Always sending one caused 1,850 failures.</p>
+  <p>Shuffling shows that a car depends on its messages. It doesn’t show they’re good advice, and <a href="https://arxiv.org/abs/1903.05168">measuring communication is easy to get wrong</a>. My earlier PPO pairs finished fewer races with their messages shuffled. On the hidden hairpins, they finished more when I held back the early warnings.</p>
+  <p>I also gave the car a straight and a matching road that secretly turned into a hairpin. I measured speed 25 metres before the corner, five metres beyond the sensors’ reach. On all 42 left and right approaches, #24 with the radio was already slower on the hairpin road. The difference averaged 19.3 mph. It finished all 42.</p>
+  <p>Even the rejected two-number versions of #28 slowed down early on all 42 approaches, and every one made it through the hairpin. Depending on the restart, just <strong>zero to four</strong> made it to the finish. They lost control on the straight afterwards, which I’ll come back to.</p>
+  <details>
+    <summary>Can changing a single packet change the outcome?</summary>
+    <p>In an earlier exploratory study, I compared the forward component of the waypoint with its straight-line distance, keeping the forward-trained cutoff fixed. Across eight drivers and 42 hairpins each, 44 attempts that finished using the forward component failed after that substitution.</p>
+    <p>I restored just the first packet on which the two senders disagreed, leaving later decisions live. That rescued 36 of the 44. In 26, the reverse swap also broke the original run. In those races, one packet decided the outcome. I haven’t measured how often that happens with the final policies.</p>
+  </details>
+  <p>The map was perfectly accurate, so I tried making it worse. For #31’s three-number pair, the same 2,048 development stages produced zero failures with perfect position, zero at a 2 cm median error, one at 50 cm and 15 at 1.5 m. A few metres of uncertainty can erase a win under this scoring rule.</p>
+  <p>You might expect those errors to make a straight look bent. They don’t. Move the car 1.5 m sideways and a point 140 m away gets less than a centimetre farther. None of the 17,452 messages sent on a clear straight changed. With a bend in range, 999 of 33,754 did, and about half of those said go when they should have said slow down.</p>
+
+  <h2 id="offset"><span class="eyebrow">04 / Follow-up · development only</span>One number, 42 lost races</h2>
+  <p>Something bothered me. In an earlier experiment I’d had #28 hitting nearly 90 mph and finishing every one of those 42 hairpins. What happened to that car?</p>
+  <p>I found its exact settings in that experiment’s saved results. The cutoff was 139.55 m. A one added 2.361 to the pedal input. A zero added <strong>−0.212</strong>. I replayed the original 4,096 stages and reproduced its 4,095 finishes. Then I changed just that last number to zero. No training.</p>
+  <p>Take the hairpin after a 220 m straight. Both cars got the warning 4.4 seconds into the race at 76.6 mph. Both slowed down. The original entered at 44.1 mph and finished. The modified car entered at 48.2 mph and never made it to the finish.</p>
+  <p>The obvious explanation was that it arrived too fast and missed the corner. That’s what my draft said until I saw the replay.</p>
+  <figure class="replay" data-scene="offset" data-steering>
+    <figcaption>Recorded from the simulator. Rings mark the warning. The bottom trace shows how far each car has turned its front wheels.</figcaption>
+  </figure>
+  <p><strong>It makes the corner.</strong> But it comes out with its steering swinging from side to side. The co-driver sees a straight and says go. The car speeds up, the swings grow and it drives off a perfectly straight road.</p>
+  <figure class="data">
+    <table aria-label="Frozen driver 28 offset intervention on fresh development starts">
+      <thead><tr><th scope="col">#28 · replay</th><th scope="col">Mean finish</th><th scope="col">DNFs</th><th scope="col">Score ↓</th><th scope="col">Hairpins</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Solo</th><td>27.83 s</td><td>0</td><td>27.83 s</td><td>42/42</td></tr>
+        <tr class="primary"><th scope="row">Archived</th><td>24.50 s</td><td>54</td><td>26.96 s</td><td>42/42</td></tr>
+        <tr><th scope="row">−0.212 removed</th><td>23.73 s</td><td>6,509</td><td>320.51 s</td><td>0/42</td></tr>
+      </tbody>
+    </table>
+    <figcaption>131,072 new development starts per car, plus 21 controlled approaches in both directions. Same 6,000 s failure cost. The archived car beat solo on score here. It was not entered retroactively in the final test.</figcaption>
+  </figure>
+  <p>Across the 42 approaches, the edited car left the road inside the hairpin four times and after it 38 times. When I held back the boost after the corner, those 38 all finished. Keeping the −0.212 only until the corner exit saved all 42. Adding it only after the exit saved none.</p>
+  <p>So the number does its work before and during the corner. The pedal equation subtracts 5.717 times speed in units of 40 m/s. Subtracting another 0.212 has the same immediate effect as telling the driver it’s going about <strong>3.3 mph faster</strong> than it is. Without it, mean turn-in speed rose from 44.37 to 47.89 mph. That was enough to leave the car unsettled on the way out.</p>
+  <p>On a road with no corners both cars still reach 89.74 mph, because nothing ever knocks them off line. On the random roads, the edit introduced 6,455 failures and rescued none. In a sample of 4,096 of those roads, 134 of its 204 failures ended on a straight.</p>
+  <p>This tells me what that number did in this particular controller. It doesn’t prove a different two-number policy couldn’t work, or explain which change in training kept the later three-number search from finding this solution.</p>
+  <h2 id="scratch"><span class="eyebrow">05 / From scratch · development only</span>What if I let the driver learn too?</h2>
+  <p>By now I’d changed almost everything around that frozen driver, and I was still building on it. Why? This is a tiny simulator. Retraining takes minutes.</p>
+  <p>So I threw the weights away. I trained eight new pairs from scratch: eight free coefficients for solo, the same eight plus a signed radio gain and a chord cutoff for the team. Same initial local weights and same roads within each pair. No previous winner to fall back on. All 16 searches together took seven and a half minutes on my Mac: 1.3 million race attempts, at 1.4 million simulated control steps a second.</p>
+  <p>The first attempt fell into the same trap as before. Fourteen of the 16 searches learned to finish the straight stages in 14.35 seconds and failed every controlled hairpin. When two beginners finished the same straight, the faster one won even if the other got much further around the bends before crashing.</p>
+  <p>I restarted both groups. For the first half of training, when finish counts tied, I used the simulator’s progress and time reward. Then I switched back to the championship score. This time 15 of 16 finished all 42 controlled hairpins.</p>
+  <p><strong>Seed #107 ranked first on validation in both groups.</strong> On 16,384 fresh development starts the joint policy averaged 24.02 seconds with no failures. Solo averaged 27.46 with one failure, for a penalized score of 27.83. On the straight the joint car reached 96.3 mph instead of 53.0. It learned a 139.69 m cutoff and a +3.708 boost. Shuffling its messages on 2,048 separate starts took it from zero failures to 1,627.</p>
+  <p>That’s the best pair. Here are all eight:</p>
+  <figure class="data">
+    <table aria-label="All eight pairs trained from scratch, 16,384 starts each">
+      <thead><tr><th scope="col">Seed</th><th scope="col">Solo DNFs</th><th scope="col">Solo score ↓</th><th scope="col">Joint DNFs</th><th scope="col">Joint score ↓</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">#100</th><td>14,753</td><td>5,404.14</td><td>17</td><td>32.48</td></tr>
+        <tr><th scope="row">#101</th><td>0</td><td>27.49</td><td>2</td><td>24.93</td></tr>
+        <tr><th scope="row">#102</th><td>6</td><td>30.00</td><td>9</td><td>27.45</td></tr>
+        <tr><th scope="row">#103</th><td>0</td><td>29.41</td><td>28</td><td>35.35</td></tr>
+        <tr><th scope="row">#104</th><td>1</td><td>28.14</td><td>11</td><td>28.40</td></tr>
+        <tr><th scope="row">#105</th><td>0</td><td>27.93</td><td>1</td><td>24.71</td></tr>
+        <tr><th scope="row">#106</th><td>0</td><td>27.87</td><td>31</td><td>35.32</td></tr>
+        <tr class="primary"><th scope="row">#107</th><td>1</td><td>27.83</td><td>0</td><td>24.02</td></tr>
+      </tbody>
+    </table>
+    <figcaption>16,384 development starts per car. Scores in seconds, with each failure counted as 6,000. Solo #100 never learned to corner.</figcaption>
+  </figure>
+  <p>Set #100 aside and look at the other seven. The radio cars averaged 24.3 seconds when they finished, against 28.0 for solo. They also failed 82 times to solo’s eight. With my penalty, that averages out to 28.60 for the radio and 28.38 for solo. <strong>The typical radio car is much faster and, by my own scoring, slightly worse.</strong></p>
+  <p>The best one wins by almost four seconds. So ten numbers can be enough for a very fast car that I haven’t seen fail. Training doesn’t reliably find it, and 16,384 clean starts still leave room for a rare failure.</p>
+  <p class="note">This is a follow-up on separate development roads. Reproduce with <code>OMP_NUM_THREADS=1 uv run --locked --group search scratch.py</code>. Add <code>--pace-from-start</code> for the first attempt. Each comparison ran 128 generations × 10 candidates × 64 races per search, including 16 difficult approaches per batch. Reports: <code>runs/scratch-curriculum.json</code> and <code>runs/scratch.json</code>.</p>
+  <h2>What I’d take away</h2>
+  <p>In <a href="https://adarshsolanki.com/posts/synthetic-hospital/">my last project</a>, a tool that supplied missing information did more than additional training. Here the bit clearly supplied useful information. That was the easy part to demonstrate. The harder question was whether the car could use it without occasionally making a much more expensive mistake.</p>
+  <p>I’m glad I let the original driver turn the radio off. I’m even more glad I stopped insisting on keeping that driver. Starting over gave me the fastest reliable car in the project. It also gave me four that failed more than ten times each, so I’d still check before letting one race.</p>
+
+  <h2 id="methods"><span class="eyebrow">06 / Reproducibility</span>What exactly did I run?</h2>
+  <p class="note"><strong>Code.</strong> The simulator, training code, saved results and this page are <a href="https://github.com/asolanki/signal-lab">on GitHub</a>. <a href="https://github.com/asolanki/signal-lab/blob/main/log.md">The research log</a> covers the experiments that didn’t make it into this post.</p>
+  <p class="note"><strong>Simulation.</strong> A custom C environment with a PufferLib Ocean adapter. The final experiment used direct native rollouts and CMA-ES, a derivative-free search over controller parameters. A 1,400 kg simulated car races 600 m stages with long approaches, sweepers, linked turns and hairpins. About 10% of draws repeat the same straight. The final seeds are held out, though many of them repeat that straight. None of this says anything about real driving.</p>
+  <p class="note"><strong>Selection.</strong> The eight base policies came from an earlier curriculum that oversampled difficult turns. #28 was picked on earlier validation performance. For each modification per driver: four seeded restarts, each 32 generations × 10 candidates × 64 fresh races. Within a restart, arms shared road draws. The search started around identity, with a 139 m cutoff prior informed by earlier development. The mean and generation winner every fourth generation made 16 candidates per restart. I screened on 256 roads, then compared the four survivors and identity on 8,192. Equal stage budgets don’t guarantee equally good search in different parameterizations.</p>
+  <p class="note"><strong>Controls.</strong> The 2,048-stage diagnostics, 42 fixed hairpins and 256-stage grid are separate from final evaluation. After validation picked silence for #28, I also measured all four screened restarts per arm on development roads only. Noise is a correlated 2D Gaussian position error with a five-second correlation time. The navigator reprojects onto the route within ±12 m of true progress and measures from the noisy position. This assumes the right stretch of map is known. The <a href="https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf">u-blox ZED-F9P data sheet, table 3</a> gives a sense of scale for median horizontal errors. I haven’t checked my simulated noise against real hardware. <code>localization.py</code> counts the messages it changed.</p>
+  <p class="note"><strong>Standalone follow-up.</strong> With the native library built, run <code>OMP_NUM_THREADS=1 uv run --locked --group search offset_probe.py</code>. It reads the original four-start chord winner from <code>runs/distance-study.json</code>, checks the parent against the curriculum archive and writes the paired counts and approach traces to <code>runs/offset-probe.json</code>. It never reads or modifies the final results. <code>weave_probe.py</code> finds where each car left the road and runs the corner-exit tests, and <code>hairpin_trace.py</code> records the replays.</p>
+  <details>
+    <summary>Reproduce from the archived parents in a fresh output directory</summary>
+    <p>From a separate checkout with <code>runs/curriculum.json</code> and no existing <code>runs/ten-final.json</code>, run the following from the repository root. The commands refuse to reopen a finished study.</p>
+    <pre>make native check
+export OMP_NUM_THREADS=1
+uv run --locked --group search ten_numbers.py fit
+uv run --locked --group search ten_numbers.py diagnose
+uv run --locked --group search ten_probe.py
+uv run --locked --group search ten_numbers.py landscape
+uv run --locked --group search ten_numbers.py final</pre>
+    <p>In <code>runs/</code>, see <code>ten-lock.json</code> for settings, seeds and every candidate that reached validation, <code>ten-diagnostics.json</code> and <code>ten-screened.json</code> for interventions, and <code>ten-final.json</code> for scores and paired outcomes. Earlier experiments: <code>width-study.csv</code> and <code>packet-probe.json</code>. <a href="landscape.json">Download the grid</a>.</p>
+  </details>
+  <footer><a href="https://adarshsolanki.com/">Adarsh Solanki</a><a href="https://github.com/asolanki/signal-lab">Code on GitHub</a><a href="#radio">Back to the bit ↑</a></footer>
+</article></main>
+</body>
+</html>

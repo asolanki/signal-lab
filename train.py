@@ -98,6 +98,8 @@ def load_native():
     signatures = {
         "create": (handle, [ctypes.c_int] * 4 + [ctypes.c_float] + [ctypes.c_int] * 3),
         "track": (None, [handle, matrix]),
+        "poses": (None, [handle, matrix]),
+        "localize": (None, [handle, matrix, matrix]),
         "openings": (None, [handle, array(np.int32, 1)]),
         "approach": (None, [ctypes.c_int, seeds, ctypes.c_int, ctypes.c_int, array(np.float32, 1)]),
         "free": (None, [handle]),
@@ -106,7 +108,11 @@ def load_native():
         "warnings": (None, [handle, array(np.int32, 1)]),
         "listen": (None, [handle, array(np.int32, 1), matrix]),
         "step": (None, [handle, matrix, seeds, array(np.float32, 1), flags, matrix, flags]),
+        "search": (ctypes.c_int, [handle, ctypes.c_int, matrix, ctypes.c_int, seeds, ctypes.c_int,
+                                  array(np.float32, 3)]),
     }
+    signatures["govern"] = signatures["search"]
+    signatures["raw"] = (ctypes.c_int, signatures["search"][1] + [ctypes.c_int, ctypes.c_int])
     for name, (restype, argtypes) in signatures.items():
         function = getattr(lib, f"rally_batch_{name}")
         function.restype, function.argtypes = restype, argtypes
@@ -180,6 +186,12 @@ class Batch:
         if entries.shape != self.status.shape:
             raise ValueError("one signed turn distance is required per stage")
         self.lib.rally_batch_course(self.handle, entries, self._planner_buffer, self.due)
+
+    def localize(self, errors):
+        """Recompute the radio's last waypoint from world-space XY errors in metres."""
+        if errors.shape != self.actions.shape:
+            raise ValueError("one XY position error is required per stage")
+        self.lib.rally_batch_localize(self.handle, errors, self._planner_buffer)
 
     def preview(self, due):
         """Gather only the requested snapshot features for cars transmitting now."""
@@ -691,7 +703,8 @@ def train(args, channel, path, parent):
 
 
 @torch.no_grad()
-def drive_stages(team, channel, seeds, observe=None, *, sample=None, shuffle=None, entries=None):
+def drive_stages(team, channel, seeds, observe=None, *, sample=None, shuffle=None, entries=None,
+                 position_errors=None):
     """Optional shuffle permutes simultaneous packets among still-active cars, before delay."""
     episodes = len(seeds)
     outcome = np.zeros(episodes, np.uint8)
@@ -706,6 +719,9 @@ def drive_stages(team, channel, seeds, observe=None, *, sample=None, shuffle=Non
             if team.sender is not None and env.due.any():
                 due = running & (env.due != 0)
                 if due.any():
+                    if position_errors is not None:
+                        # Still-running stages share the same 1 Hz packet clock.
+                        env.localize(next(position_errors))
                     env.symbols[due] = team.sender.greedy(torch.from_numpy(env.preview(due))).numpy()
             env.listen(shuffle=shuffle, running=running)
             if observe is not None:

@@ -7,7 +7,7 @@ static float obs[DRIVER_SIZE];
 static Point rays[RAYS];
 static float map_xy[MAP_POINTS * 2];
 static float telemetry[17];
-static float steer, pedal;
+static float steer, pedal, cutoff;
 
 // Approximate the displacement of the corridor from three pairs of edge rays.
 // This is a fixed demo controller, not an RL checkpoint. It uses only System 1
@@ -35,10 +35,11 @@ static void drive(void) {
 
 static void publish(void) {
     Rally *r = &race;
-    rally_listen(r, -1, obs, rays);
     const Note *sent = rally_latest(r);
+    int symbol = rally_due(r) ? sent->map[MAP_SIZE-2] >= cutoff : -1;
+    rally_listen(r, symbol, obs, rays);
     const Note *got = rally_received(r);
-    if (r->tick % CLOCK == 0) {
+    if (r->tick == sent->tick) {
         for (int i = 0; i < 2 * MAP_POINTS; ++i) map_xy[i] = PREVIEW_M * sent->map[i];
     }
     float frame[] = {
@@ -51,9 +52,12 @@ static void publish(void) {
     memcpy(telemetry, frame, sizeof(frame));
 }
 
-int reset(uint32_t seed, int bits, int delay, int mirror, int car, int road_profile) {
+int reset(uint32_t seed, int bits, int delay, int mirror, int car, int road_profile,
+          int learned, float threshold) {
     RallyConfig cfg;
-    if (!rally_config(&cfg, bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE, bits, delay, car, road_profile)) return 0;
+    int mode = learned ? LEARNED : bits == 0 ? LOCAL : bits == 1 ? BRAKE : PACE;
+    if (!rally_config(&cfg, mode, bits, delay, car, road_profile)) return 0;
+    cutoff = threshold;
     rally_reset(&race, cfg, seed, mirror);
     steer = pedal = 0;
     publish();

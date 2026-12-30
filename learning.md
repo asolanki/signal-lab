@@ -20,3 +20,13 @@
 - **Tradeoffs:** Pareto dominance · constrained optimization · reliability threshold · parameter count vs. MACs per second
 - **Control:** linear feedback · actuator saturation · bang-bang control · friction circle · braking distance · traction-limited vs. power-limited acceleration
 - **Architecture:** reflection equivariance · weight tying · magnitude pruning · residual paths · expressivity vs. optimization
+- **Policy search:** CMA-ES · common random numbers · fitness shaping · local optima · exploration annealing
+- **Preview control:** braking envelope · time headway · sample and hold · delayed feedback · inductive bias
+- **Raw communication:** affine threshold · reflection invariance · maxout · successive halving · protocol transfer
+- **Search reliability:** paired ablation · random restarts · best-so-far vs. final iterate · selection bias
+- **Navigation:** arc length · chord length · body-frame projection · map matching · heading bias
+- **Causal probes:** first disagreement · counterfactual action · closed-loop intervention
+- **Objectives:** loss scalarization · constrained optimization · Pareto dominance · rare-event estimation
+- **Evaluation:** winner’s curse · paired counterfactuals · cost-sensitive decisions · break-even failure cost · circular error probable (CEP50)
+- **Control:** negative feedback · bias as an equivalent sensor offset · closed-loop trajectories · paired ablation vs. retraining
+- **Search:** curriculum learning · deceptive objectives · lexicographic ranking · joint optimization · simulator throughput (ticks vs. episodes)

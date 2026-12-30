@@ -3,7 +3,11 @@
 __pycache__/
 /build/
 /web/rally.wasm
+/web/training.json
+/web/training.tmp
 /web/vendor/
+# Early project briefs, unrelated to the rally study.
+/handoff/
 /checkpoints/*
 *.pt
 !/checkpoints/driver.pt

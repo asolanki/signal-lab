@@ -1,0 +1,808 @@
+{
+  "seed": 28,
+  "source": "distance-study/chord/4x1",
+  "firstSeed": 2717908992,
+  "roads": 131072,
+  "dnf": 6000,
+  "weights": {
+    "solo": [
+      -1.9091012477874756,
+      -0.8138667345046997,
+      -0.8910626769065857,
+      -1.4119634628295898,
+      3.769087314605713,
+      -3.318079710006714,
+      -5.71699857711792,
+      1.1042202711105347
+    ],
+    "original": [
+      -1.9091012477874756,
+      -0.8138667345046997,
+      -0.8910626769065857,
+      -1.4119634628295898,
+      3.769087314605713,
+      -3.318079710006714,
+      -5.71699857711792,
+      1.1042202711105347,
+      -0.21235457062721252,
+      2.3607330322265625,
+      0.9967966675758362
+    ],
+    "zeroed": [
+      -1.9091012477874756,
+      -0.8138667345046997,
+      -0.8910626769065857,
+      -1.4119634628295898,
+      3.769087314605713,
+      -3.318079710006714,
+      -5.71699857711792,
+      1.1042202711105347,
+      0.0,
+      2.3607330322265625,
+      0.9967966675758362
+    ]
+  },
+  "scores": {
+    "solo": {
+      "misses": 0,
+      "seconds": 27.831348037719728,
+      "score": 27.831348037719728
+    },
+    "original": {
+      "misses": 54,
+      "seconds": 24.498528064846052,
+      "score": 26.960358810424804
+    },
+    "zeroed": {
+      "misses": 6509,
+      "seconds": 23.732921092138117,
+      "score": 320.51272468566896
+    }
+  },
+  "paired": {
+    "addRadio": {
+      "both": 131018,
+      "introduced": 54,
+      "rescued": 0,
+      "neither": 0,
+      "faster": 124201,
+      "sharedDeltaSeconds": -3.3323715062052544,
+      "scoreDelta": -0.870989227294922,
+      "pairedSE": 0.3349521486076911
+    },
+    "removeOffset": {
+      "both": 124563,
+      "introduced": 6455,
+      "rescued": 0,
+      "neither": 54,
+      "faster": 109408,
+      "sharedDeltaSeconds": -0.7102923821680595,
+      "scoreDelta": 293.5523658752441,
+      "pairedSE": 3.5712640903294344
+    },
+    "boostOnlyVsSolo": {
+      "both": 124563,
+      "introduced": 6509,
+      "rescued": 0,
+      "neither": 0,
+      "faster": 124422,
+      "sharedDeltaSeconds": -4.041349357353307,
+      "scoreDelta": 292.6813766479492,
+      "pairedSE": 3.5853823166029217
+    }
+  },
+  "probes": {
+    "solo": {
+      "straightSeconds": 26.0,
+      "peakMPH": 52.82803726196289,
+      "paired": 42,
+      "slowerBeforeSight": 0,
+      "brakedBeforeGate": 0,
+      "meanEarlySlowdownMPH": 0.0,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 28.56904761904762
+      }
+    },
+    "original": {
+      "straightSeconds": 16.9,
+      "peakMPH": 89.73696899414062,
+      "paired": 42,
+      "slowerBeforeSight": 42,
+      "brakedBeforeGate": 30,
+      "meanEarlySlowdownMPH": 30.98174376714797,
+      "hairpins": {
+        "finished": 42,
+        "seconds": 22.895238095238096
+      },
+      "approaches": [
+        {
+          "entry": -120,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 49.19445037841797,
+          "turnInMPH": 44.33177185058594,
+          "outcome": "finished"
+        },
+        {
+          "entry": 120,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 49.19445037841797,
+          "turnInMPH": 44.33177185058594,
+          "outcome": "finished"
+        },
+        {
+          "entry": -125,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 49.2540397644043,
+          "turnInMPH": 44.0623664855957,
+          "outcome": "finished"
+        },
+        {
+          "entry": 125,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 49.2540397644043,
+          "turnInMPH": 44.0623664855957,
+          "outcome": "finished"
+        },
+        {
+          "entry": -130,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.49860382080078,
+          "turnInMPH": 44.59264373779297,
+          "outcome": "finished"
+        },
+        {
+          "entry": 130,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.49860382080078,
+          "turnInMPH": 44.59264373779297,
+          "outcome": "finished"
+        },
+        {
+          "entry": -135,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.499755859375,
+          "turnInMPH": 44.30913543701172,
+          "outcome": "finished"
+        },
+        {
+          "entry": 135,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.499755859375,
+          "turnInMPH": 44.30913543701172,
+          "outcome": "finished"
+        },
+        {
+          "entry": -140,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.50052261352539,
+          "turnInMPH": 44.0222282409668,
+          "outcome": "finished"
+        },
+        {
+          "entry": 140,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.50052261352539,
+          "turnInMPH": 44.0222282409668,
+          "outcome": "finished"
+        },
+        {
+          "entry": -145,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.50133514404297,
+          "turnInMPH": 44.33292770385742,
+          "outcome": "finished"
+        },
+        {
+          "entry": 145,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 49.50133514404297,
+          "turnInMPH": 44.33292770385742,
+          "outcome": "finished"
+        },
+        {
+          "entry": -150,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.597476959228516,
+          "turnInMPH": 44.26754379272461,
+          "outcome": "finished"
+        },
+        {
+          "entry": 150,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.597476959228516,
+          "turnInMPH": 44.26754379272461,
+          "outcome": "finished"
+        },
+        {
+          "entry": -155,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.57366943359375,
+          "turnInMPH": 44.573341369628906,
+          "outcome": "finished"
+        },
+        {
+          "entry": 155,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.57366943359375,
+          "turnInMPH": 44.573341369628906,
+          "outcome": "finished"
+        },
+        {
+          "entry": -160,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.55231475830078,
+          "turnInMPH": 44.27840805053711,
+          "outcome": "finished"
+        },
+        {
+          "entry": 160,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.55231475830078,
+          "turnInMPH": 44.27840805053711,
+          "outcome": "finished"
+        },
+        {
+          "entry": -165,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.54009246826172,
+          "turnInMPH": 44.584903717041016,
+          "outcome": "finished"
+        },
+        {
+          "entry": 165,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 49.54009246826172,
+          "turnInMPH": 44.584903717041016,
+          "outcome": "finished"
+        },
+        {
+          "entry": -170,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.999359130859375,
+          "turnInMPH": 44.57185363769531,
+          "outcome": "finished"
+        },
+        {
+          "entry": 170,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.999359130859375,
+          "turnInMPH": 44.57185363769531,
+          "outcome": "finished"
+        },
+        {
+          "entry": -175,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.846187591552734,
+          "turnInMPH": 44.23257064819336,
+          "outcome": "finished"
+        },
+        {
+          "entry": 175,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.846187591552734,
+          "turnInMPH": 44.23257064819336,
+          "outcome": "finished"
+        },
+        {
+          "entry": -180,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.75855255126953,
+          "turnInMPH": 44.52836227416992,
+          "outcome": "finished"
+        },
+        {
+          "entry": 180,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.75855255126953,
+          "turnInMPH": 44.52836227416992,
+          "outcome": "finished"
+        },
+        {
+          "entry": -185,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.67993927001953,
+          "turnInMPH": 44.209354400634766,
+          "outcome": "finished"
+        },
+        {
+          "entry": 185,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.67993927001953,
+          "turnInMPH": 44.209354400634766,
+          "outcome": "finished"
+        },
+        {
+          "entry": -190,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.634971618652344,
+          "turnInMPH": 44.51675033569336,
+          "outcome": "finished"
+        },
+        {
+          "entry": 190,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.634971618652344,
+          "turnInMPH": 44.51675033569336,
+          "outcome": "finished"
+        },
+        {
+          "entry": -195,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.59465026855469,
+          "turnInMPH": 44.2086181640625,
+          "outcome": "finished"
+        },
+        {
+          "entry": 195,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 49.59465026855469,
+          "turnInMPH": 44.2086181640625,
+          "outcome": "finished"
+        },
+        {
+          "entry": -200,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.684852600097656,
+          "turnInMPH": 44.91423416137695,
+          "outcome": "finished"
+        },
+        {
+          "entry": 200,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.684852600097656,
+          "turnInMPH": 44.91423416137695,
+          "outcome": "finished"
+        },
+        {
+          "entry": -205,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.382389068603516,
+          "turnInMPH": 44.53205871582031,
+          "outcome": "finished"
+        },
+        {
+          "entry": 205,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.382389068603516,
+          "turnInMPH": 44.53205871582031,
+          "outcome": "finished"
+        },
+        {
+          "entry": -210,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.11069107055664,
+          "turnInMPH": 44.17130661010742,
+          "outcome": "finished"
+        },
+        {
+          "entry": 210,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 50.11069107055664,
+          "turnInMPH": 44.17130661010742,
+          "outcome": "finished"
+        },
+        {
+          "entry": -215,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 49.95521545410156,
+          "turnInMPH": 44.4385986328125,
+          "outcome": "finished"
+        },
+        {
+          "entry": 215,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 49.95521545410156,
+          "turnInMPH": 44.4385986328125,
+          "outcome": "finished"
+        },
+        {
+          "entry": -220,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 49.815677642822266,
+          "turnInMPH": 44.110740661621094,
+          "outcome": "finished"
+        },
+        {
+          "entry": 220,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 49.815677642822266,
+          "turnInMPH": 44.110740661621094,
+          "outcome": "finished"
+        }
+      ]
+    },
+    "zeroed": {
+      "straightSeconds": 16.9,
+      "peakMPH": 89.73696899414062,
+      "paired": 42,
+      "slowerBeforeSight": 42,
+      "brakedBeforeGate": 30,
+      "meanEarlySlowdownMPH": 27.729320162818546,
+      "hairpins": {
+        "finished": 0,
+        "seconds": null
+      },
+      "approaches": [
+        {
+          "entry": -120,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 52.25959014892578,
+          "turnInMPH": 47.75265121459961,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 120,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 52.25959014892578,
+          "turnInMPH": 47.75265121459961,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -125,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 52.36282730102539,
+          "turnInMPH": 47.93006134033203,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 125,
+          "firstZeroTick": 8,
+          "firstZeroMPH": 33.98110580444336,
+          "beforeSightMPH": 52.36282730102539,
+          "turnInMPH": 47.93006134033203,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -130,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.62472915649414,
+          "turnInMPH": 47.735267639160156,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 130,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.62472915649414,
+          "turnInMPH": 47.735267639160156,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -135,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.66150665283203,
+          "turnInMPH": 47.89521026611328,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 135,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.66150665283203,
+          "turnInMPH": 47.89521026611328,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -140,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.68606185913086,
+          "turnInMPH": 48.04256820678711,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 140,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.68606185913086,
+          "turnInMPH": 48.04256820678711,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -145,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.70698928833008,
+          "turnInMPH": 47.580650329589844,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 145,
+          "firstZeroTick": 28,
+          "firstZeroMPH": 49.36945343017578,
+          "beforeSightMPH": 52.70698928833008,
+          "turnInMPH": 47.580650329589844,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -150,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.9062614440918,
+          "turnInMPH": 48.046199798583984,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 150,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.9062614440918,
+          "turnInMPH": 48.046199798583984,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -155,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.88627243041992,
+          "turnInMPH": 48.17516326904297,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 155,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.88627243041992,
+          "turnInMPH": 48.17516326904297,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -160,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.871402740478516,
+          "turnInMPH": 47.69731140136719,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 160,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.871402740478516,
+          "turnInMPH": 47.69731140136719,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -165,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.8603515625,
+          "turnInMPH": 47.847991943359375,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 165,
+          "firstZeroTick": 48,
+          "firstZeroMPH": 60.76856994628906,
+          "beforeSightMPH": 52.8603515625,
+          "turnInMPH": 47.847991943359375,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -170,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.26940155029297,
+          "turnInMPH": 47.72611618041992,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 170,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.26940155029297,
+          "turnInMPH": 47.72611618041992,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -175,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.15620803833008,
+          "turnInMPH": 47.845645904541016,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 175,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.15620803833008,
+          "turnInMPH": 47.845645904541016,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -180,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.05464172363281,
+          "turnInMPH": 47.96983337402344,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 180,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 53.05464172363281,
+          "turnInMPH": 47.96983337402344,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -185,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.996551513671875,
+          "turnInMPH": 48.09244918823242,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 185,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.996551513671875,
+          "turnInMPH": 48.09244918823242,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -190,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.953372955322266,
+          "turnInMPH": 47.59060287475586,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 190,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.953372955322266,
+          "turnInMPH": 47.59060287475586,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -195,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.921287536621094,
+          "turnInMPH": 47.73479461669922,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 195,
+          "firstZeroTick": 68,
+          "firstZeroMPH": 69.77153015136719,
+          "beforeSightMPH": 52.921287536621094,
+          "turnInMPH": 47.73479461669922,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -200,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.908451080322266,
+          "turnInMPH": 47.844947814941406,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 200,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.908451080322266,
+          "turnInMPH": 47.844947814941406,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -205,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.631526947021484,
+          "turnInMPH": 47.92110061645508,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 205,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.631526947021484,
+          "turnInMPH": 47.92110061645508,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -210,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.38284683227539,
+          "turnInMPH": 48.01148986816406,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 210,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.38284683227539,
+          "turnInMPH": 48.01148986816406,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -215,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.240577697753906,
+          "turnInMPH": 48.11159896850586,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 215,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.240577697753906,
+          "turnInMPH": 48.11159896850586,
+          "outcome": "offroad"
+        },
+        {
+          "entry": -220,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.13478469848633,
+          "turnInMPH": 48.211936950683594,
+          "outcome": "offroad"
+        },
+        {
+          "entry": 220,
+          "firstZeroTick": 88,
+          "firstZeroMPH": 76.63247680664062,
+          "beforeSightMPH": 53.13478469848633,
+          "turnInMPH": 48.211936950683594,
+          "outcome": "offroad"
+        }
+      ]
+    }
+  }
+}

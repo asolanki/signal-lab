@@ -1,0 +1,431 @@
+{
+  "protocol": {
+    "primary": 28,
+    "dnf": 6000,
+    "starts": 4,
+    "car": "180kw",
+    "profile": "sprint",
+    "arms": [
+      "solo",
+      "calibration",
+      "two",
+      "three"
+    ],
+    "population": 10,
+    "generations": 32,
+    "stagesPerGeneration": 64,
+    "screen": [
+      2703097856,
+      256
+    ],
+    "validation": [
+      2703163392,
+      8192
+    ],
+    "probe": [
+      2703228928,
+      2048
+    ],
+    "grid": [
+      2703294464,
+      256
+    ],
+    "test": [
+      1207959552,
+      32768
+    ],
+    "noiseCEP": [
+      0.02,
+      0.5,
+      1.5
+    ],
+    "noiseSeed": 67130,
+    "shuffleSeed": 92103
+  },
+  "points": [
+    {
+      "seed": 24,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.416648864746094,
+          "score": 28.416648864746094
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.85623779296875,
+          "score": 27.85623779296875
+        },
+        "two": {
+          "misses": 36,
+          "seconds": 25.201831540999635,
+          "score": 31.765940856933593
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.416648864746094,
+          "score": 28.416648864746094
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32732,
+          "faster": 32696,
+          "savedSeconds": 3.2130911877939003,
+          "rescued": 0,
+          "introduced": 36
+        },
+        "calibration": {
+          "both": 32732,
+          "faster": 32338,
+          "savedSeconds": 2.6523387033889985,
+          "rescued": 0,
+          "introduced": 36
+        },
+        "three": {
+          "both": 32732,
+          "faster": 32696,
+          "savedSeconds": 3.2130911877939003,
+          "rescued": 0,
+          "introduced": 36
+        }
+      }
+    },
+    {
+      "seed": 25,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 29.065632629394532,
+          "score": 29.065632629394532
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.593511962890624,
+          "score": 28.593511962890624
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 29.065632629394532,
+          "score": 29.065632629394532
+        },
+        "three": {
+          "misses": 27,
+          "seconds": 24.329250786475672,
+          "score": 29.2530517578125
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32768,
+          "faster": 519,
+          "savedSeconds": -0.4721206729498135,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32741,
+          "faster": 115,
+          "savedSeconds": -4.735826605328399,
+          "rescued": 27,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 26,
+      "scores": {
+        "solo": {
+          "misses": 5,
+          "seconds": 31.387717852455513,
+          "score": 32.298455810546876
+        },
+        "calibration": {
+          "misses": 16,
+          "seconds": 30.05349291646312,
+          "score": 32.968505859375
+        },
+        "two": {
+          "misses": 5,
+          "seconds": 31.387717852455513,
+          "score": 32.298455810546876
+        },
+        "three": {
+          "misses": 5,
+          "seconds": 31.387717852455513,
+          "score": 32.298455810546876
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32763,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32747,
+          "faster": 578,
+          "savedSeconds": -1.3333465656440295,
+          "rescued": 16,
+          "introduced": 5
+        },
+        "three": {
+          "both": 32763,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 27,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.105606079101562,
+          "score": 28.105606079101562
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.105606079101562,
+          "score": 28.105606079101562
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 28.105606079101562,
+          "score": 28.105606079101562
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.105606079101562,
+          "score": 28.105606079101562
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 28,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 27.834378051757813,
+          "score": 27.834378051757813
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.834378051757813,
+          "score": 27.834378051757813
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 27.834378051757813,
+          "score": 27.834378051757813
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 27.834378051757813,
+          "score": 27.834378051757813
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "scores": {
+        "solo": {
+          "misses": 3,
+          "seconds": 29.81319090492904,
+          "score": 30.35977783203125
+        },
+        "calibration": {
+          "misses": 3,
+          "seconds": 29.81319090492904,
+          "score": 30.35977783203125
+        },
+        "two": {
+          "misses": 3,
+          "seconds": 29.8128109262933,
+          "score": 30.359397888183594
+        },
+        "three": {
+          "misses": 3,
+          "seconds": 29.81319090492904,
+          "score": 30.35977783203125
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32765,
+          "faster": 196,
+          "savedSeconds": 0.0003799786420836624,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32765,
+          "faster": 196,
+          "savedSeconds": 0.0003799786420836624,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32765,
+          "faster": 196,
+          "savedSeconds": 0.0003799786420836624,
+          "rescued": 0,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 27.966180419921876,
+          "score": 27.966180419921876
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.966180419921876,
+          "score": 27.966180419921876
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 27.966180419921876,
+          "score": 27.966180419921876
+        },
+        "three": {
+          "misses": 3,
+          "seconds": 24.60803754005799,
+          "score": 25.155101013183593
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32765,
+          "faster": 2414,
+          "savedSeconds": -3.358225259485339,
+          "rescued": 3,
+          "introduced": 0
+        }
+      }
+    },
+    {
+      "seed": 32,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.44519500732422,
+          "score": 28.44519500732422
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.44519500732422,
+          "score": 28.44519500732422
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 28.44519500732422,
+          "score": 28.44519500732422
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.44519500732422,
+          "score": 28.44519500732422
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 32768,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      }
+    }
+  ]
+}

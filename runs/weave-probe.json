@@ -1,0 +1,57 @@
+{
+  "courses": 42,
+  "hairpinM": 60,
+  "archived": {
+    "finished": 42,
+    "lostInHairpin": 0,
+    "lostAfterExit": 0
+  },
+  "edited": {
+    "finished": 0,
+    "lostInHairpin": 4,
+    "lostAfterExit": 38
+  },
+  "editedNoBoostAfterExit": {
+    "finished": 38,
+    "lostInHairpin": 4,
+    "lostAfterExit": 0
+  },
+  "offsetOnlyUntilExit": {
+    "finished": 42,
+    "lostInHairpin": 0,
+    "lostAfterExit": 0
+  },
+  "offsetOnlyAfterExit": {
+    "finished": 0,
+    "lostInHairpin": 4,
+    "lostAfterExit": 38
+  },
+  "twoNumberRestarts": [
+    {
+      "finished": 4,
+      "lostInHairpin": 0,
+      "lostAfterExit": 38
+    },
+    {
+      "finished": 2,
+      "lostInHairpin": 0,
+      "lostAfterExit": 40
+    },
+    {
+      "finished": 0,
+      "lostInHairpin": 0,
+      "lostAfterExit": 42
+    },
+    {
+      "finished": 2,
+      "lostInHairpin": 0,
+      "lostAfterExit": 40
+    }
+  ],
+  "editedRandomRoads": {
+    "firstSeed": 2717908992,
+    "roads": 4096,
+    "misses": 204,
+    "endedOnStraight": 134
+  }
+}

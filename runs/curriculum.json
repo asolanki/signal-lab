@@ -1,0 +1,1373 @@
+{
+  "car": "180kw",
+  "profile": "sprint",
+  "parentBudget": 10649600,
+  "continuationBudget": 21299200,
+  "penalty": 0.02,
+  "population": 10,
+  "roadsPerGeneration": 64,
+  "stressPerGeneration": 16,
+  "screen": 2688548864,
+  "select": 2688811008,
+  "validationRoads": 2048,
+  "floor": 0.999,
+  "firstSeed": 2689073152,
+  "roads": 4096,
+  "labels": [
+    "steer35",
+    "steer15",
+    "pedal75",
+    "pedal35",
+    "pedal15",
+    "pedal0",
+    "speed",
+    "bias",
+    "pedalBit",
+    "right140",
+    "forward140",
+    "senderBias"
+  ],
+  "points": [
+    {
+      "arm": "parent",
+      "seed": 24,
+      "trainingSeconds": 36.02,
+      "usedTicks": 10319139,
+      "iterations": 39,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -0.608994041396699,
+          -1.7127918816530439,
+          1.6076340375837006,
+          0.08560937471471178,
+          0.4486005155889107,
+          0.31409504500278806,
+          -1.9290460363927455,
+          -1.189087165336343
+        ],
+        "iteration": 39,
+        "ticks": 10319139,
+        "source": "mean",
+        "finished": 2048,
+        "seconds": 33.7532470703125
+      },
+      "finished": 4092,
+      "seconds": 33.73712121212121,
+      "cappedSeconds": 33.7627685546875,
+      "probe": {
+        "straightSeconds": 33.15,
+        "peakMPH": 41.672786712646484,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 34.909523809523805
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 24,
+      "trainingSeconds": 52.45,
+      "usedTicks": 21060828,
+      "iterations": 51,
+      "sigma": 0.17852041075523659,
+      "validation": {
+        "weights": [
+          -2.6669978415750313,
+          -0.4576591895112801,
+          3.2813819519163605,
+          -1.1386694781218907,
+          3.2990987501984885,
+          -1.5681859144725208,
+          -5.184182223140434,
+          -2.4848752161707424
+        ],
+        "iteration": 51,
+        "ticks": 21060828,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.4363037109375
+      },
+      "finished": 4096,
+      "seconds": 28.39090576171875,
+      "cappedSeconds": 28.390905761718752,
+      "probe": {
+        "straightSeconds": 26.35,
+        "peakMPH": 52.232276916503906,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 29.26904761904762
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 24,
+      "trainingSeconds": 51.58,
+      "usedTicks": 21262214,
+      "iterations": 49,
+      "sigma": 0.17852041075523659,
+      "validation": {
+        "weights": [
+          -0.043434444838492015,
+          -1.058253789950745,
+          1.7154477152579912,
+          -0.856790527725702,
+          1.5836155438686097,
+          -0.3606009784911539,
+          -1.907046189805369,
+          -0.7740136989912211,
+          -1.0422573894298148,
+          -1.0246405920042894,
+          0.0834779601809611,
+          1.0899313815777578
+        ],
+        "iteration": 24,
+        "ticks": 10166767,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 30.4289794921875
+      },
+      "finished": 4096,
+      "seconds": 30.35709228515625,
+      "cappedSeconds": 30.35709228515625,
+      "probe": {
+        "straightSeconds": 29.0,
+        "peakMPH": 48.02070617675781,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.36666666666667
+        }
+      },
+      "symbols": [
+        0,
+        126558
+      ],
+      "clearApproach": {
+        "clear": 1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 33.36666666666667
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 30.35709228515625,
+        "cappedSeconds": 30.35709228515625
+      },
+      "high": {
+        "finished": 429,
+        "seconds": 14.85,
+        "cappedSeconds": 55.271154785156256
+      },
+      "low": {
+        "finished": 4096,
+        "seconds": 30.35709228515625,
+        "cappedSeconds": 30.35709228515625
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 25,
+      "trainingSeconds": 35.7,
+      "usedTicks": 10581566,
+      "iterations": 40,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -0.35868680726929353,
+          -1.1310869084704425,
+          -1.2252789942021483,
+          -2.4869504071555117,
+          4.7754382066805885,
+          -0.26728370237454135,
+          -6.03773612363938,
+          -3.0611414173193006
+        ],
+        "iteration": 29,
+        "ticks": 5837712,
+        "source": "mean",
+        "finished": 2048,
+        "seconds": 30.743603515625
+      },
+      "finished": 4096,
+      "seconds": 30.72637939453125,
+      "cappedSeconds": 30.72637939453125,
+      "probe": {
+        "straightSeconds": 29.7,
+        "peakMPH": 45.86423110961914,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 32.3
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 25,
+      "trainingSeconds": 53.7,
+      "usedTicks": 20982716,
+      "iterations": 55,
+      "sigma": 0.4677599735453676,
+      "validation": {
+        "weights": [
+          -0.7512226779770629,
+          -1.2163476615828193,
+          -1.0639148643501952,
+          -2.8589586720779834,
+          4.691541099246399,
+          0.4925110522163797,
+          -7.330222427696992,
+          -2.497786105330854
+        ],
+        "iteration": 55,
+        "ticks": 20982716,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 29.08779296875
+      },
+      "finished": 4096,
+      "seconds": 29.0411865234375,
+      "cappedSeconds": 29.0411865234375,
+      "probe": {
+        "straightSeconds": 27.85,
+        "peakMPH": 49.01123809814453,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 31.159523809523808
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 25,
+      "trainingSeconds": 52.61,
+      "usedTicks": 20965368,
+      "iterations": 53,
+      "sigma": 0.4677599735453676,
+      "validation": {
+        "weights": [
+          -0.17895634954013487,
+          -1.080823207033578,
+          -1.6789538743420576,
+          -1.9280989100239023,
+          5.323115097352122,
+          -1.0185242928466076,
+          -7.24714280785688,
+          -3.0142151597146634,
+          -0.3350020730596839,
+          -0.1904031133739209,
+          -0.027178909703000527,
+          -0.5761688840251826
+        ],
+        "iteration": 50,
+        "ticks": 19887469,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.462939453125
+      },
+      "finished": 4096,
+      "seconds": 28.41593017578125,
+      "cappedSeconds": 28.41593017578125,
+      "probe": {
+        "straightSeconds": 27.4,
+        "peakMPH": 49.82903289794922,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 30.39761904761905
+        }
+      },
+      "symbols": [
+        118199,
+        0
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 30.39761904761905
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 28.41593017578125,
+        "cappedSeconds": 28.41593017578125
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 28.41593017578125,
+        "cappedSeconds": 28.41593017578125
+      },
+      "low": {
+        "finished": 4096,
+        "seconds": 33.2582275390625,
+        "cappedSeconds": 33.2582275390625
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 26,
+      "trainingSeconds": 36.11,
+      "usedTicks": 10368235,
+      "iterations": 37,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -0.5944635274206849,
+          -1.8489437251085024,
+          -1.2709347860258342,
+          -0.5310321818772232,
+          1.065884114045823,
+          0.8308689588532506,
+          -0.9945905589091846,
+          -1.2887107487346139
+        ],
+        "iteration": 12,
+        "ticks": 1757652,
+        "source": "mean",
+        "finished": 2048,
+        "seconds": 34.479248046875
+      },
+      "finished": 4096,
+      "seconds": 34.4751220703125,
+      "cappedSeconds": 34.475122070312494,
+      "probe": {
+        "straightSeconds": 32.95,
+        "peakMPH": 43.17829132080078,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 37.17857142857143
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 26,
+      "trainingSeconds": 52.45,
+      "usedTicks": 21270752,
+      "iterations": 50,
+      "sigma": 0.16892231317177583,
+      "validation": {
+        "weights": [
+          -0.3799673153963413,
+          -1.674291547672639,
+          -0.597553757592522,
+          -0.49746021911081284,
+          0.9752364099016028,
+          0.2549965483780079,
+          -1.3856896585523222,
+          -0.6547631622794646
+        ],
+        "iteration": 45,
+        "ticks": 19163650,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 31.41435546875
+      },
+      "finished": 4096,
+      "seconds": 31.3491455078125,
+      "cappedSeconds": 31.3491455078125,
+      "probe": {
+        "straightSeconds": 29.75,
+        "peakMPH": 47.83858108520508,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.826190476190476
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 26,
+      "trainingSeconds": 51.65,
+      "usedTicks": 21211812,
+      "iterations": 50,
+      "sigma": 0.16892231317177583,
+      "validation": {
+        "weights": [
+          -0.4339655475604539,
+          -1.5425638488332147,
+          -0.9523544861126435,
+          -0.09058272895285582,
+          1.5123830492651746,
+          0.17085246962710282,
+          -2.47338697057287,
+          -1.5116645215283528,
+          -0.3298257356369607,
+          0.15075238213223388,
+          -0.9410448877567916,
+          -1.397248732337868
+        ],
+        "iteration": 41,
+        "ticks": 17514409,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 30.0673583984375
+      },
+      "finished": 4096,
+      "seconds": 30.01651611328125,
+      "cappedSeconds": 30.01651611328125,
+      "probe": {
+        "straightSeconds": 28.8,
+        "peakMPH": 48.43108367919922,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 32.16190476190476
+        }
+      },
+      "symbols": [
+        125179,
+        0
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 32.16190476190476
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 30.01651611328125,
+        "cappedSeconds": 30.01651611328125
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 30.01651611328125,
+        "cappedSeconds": 30.01651611328125
+      },
+      "low": {
+        "finished": 4055,
+        "seconds": 56.09388409371147,
+        "cappedSeconds": 56.1329833984375
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 27,
+      "trainingSeconds": 35.44,
+      "usedTicks": 10293591,
+      "iterations": 34,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -1.3495349512440837,
+          -0.6180666345063334,
+          -0.3922527474673251,
+          -1.9395713630198264,
+          3.372076121246641,
+          -2.477064330488808,
+          -4.802577782054504,
+          0.6020291542635712
+        ],
+        "iteration": 28,
+        "ticks": 7635154,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 29.0637451171875
+      },
+      "finished": 4096,
+      "seconds": 29.02264404296875,
+      "cappedSeconds": 29.02264404296875,
+      "probe": {
+        "straightSeconds": 26.9,
+        "peakMPH": 51.15147018432617,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 29.838095238095242
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 27,
+      "trainingSeconds": 53.18,
+      "usedTicks": 21264133,
+      "iterations": 54,
+      "sigma": 0.3637808792031922,
+      "validation": {
+        "weights": [
+          -1.753383351094743,
+          -0.8850931083867779,
+          0.23681991394028803,
+          -0.8612875381912405,
+          3.975011543278633,
+          -2.806655794583082,
+          -5.744932698863941,
+          -0.894223593127674
+        ],
+        "iteration": 50,
+        "ticks": 19814101,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.1235595703125
+      },
+      "finished": 4096,
+      "seconds": 28.0847412109375,
+      "cappedSeconds": 28.0847412109375,
+      "probe": {
+        "straightSeconds": 26.3,
+        "peakMPH": 52.176605224609375,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 28.969047619047622
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 27,
+      "trainingSeconds": 52.95,
+      "usedTicks": 21253681,
+      "iterations": 51,
+      "sigma": 0.3637808792031922,
+      "validation": {
+        "weights": [
+          -1.3495349512440837,
+          -0.6180666345063334,
+          -0.3922527474673251,
+          -1.9395713630198264,
+          3.372076121246641,
+          -2.477064330488808,
+          -4.802577782054504,
+          0.6020291542635712,
+          0.0,
+          -0.00014813542657066137,
+          -0.009998900815844536,
+          0.0
+        ],
+        "iteration": 0,
+        "ticks": 0,
+        "source": "incumbent",
+        "finished": 2048,
+        "seconds": 29.070849609375
+      },
+      "finished": 4096,
+      "seconds": 29.02264404296875,
+      "cappedSeconds": 29.02264404296875,
+      "probe": {
+        "straightSeconds": 26.9,
+        "peakMPH": 51.15147018432617,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 29.838095238095242
+        }
+      },
+      "symbols": [
+        115013,
+        5626
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 6,
+        "finished": 42,
+        "seconds": 29.838095238095242
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 29.02264404296875,
+        "cappedSeconds": 29.02264404296875
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 29.02264404296875,
+        "cappedSeconds": 29.02264404296875
+      },
+      "low": {
+        "finished": 4096,
+        "seconds": 29.02264404296875,
+        "cappedSeconds": 29.02264404296875
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 28,
+      "trainingSeconds": 35.96,
+      "usedTicks": 10302762,
+      "iterations": 38,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -1.6572885316423476,
+          -1.612805667626458,
+          0.5549769621653537,
+          -1.3176921721485917,
+          3.6218951056775675,
+          -3.456687000596191,
+          -5.015744361747996,
+          -0.07858461142051898
+        ],
+        "iteration": 38,
+        "ticks": 10302762,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 30.828125
+      },
+      "finished": 4096,
+      "seconds": 30.7908447265625,
+      "cappedSeconds": 30.790844726562497,
+      "probe": {
+        "straightSeconds": 29.45,
+        "peakMPH": 46.38743209838867,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 36.83809523809524
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 28,
+      "trainingSeconds": 53.46,
+      "usedTicks": 21272415,
+      "iterations": 57,
+      "sigma": 0.4025716634072287,
+      "validation": {
+        "weights": [
+          -1.9091012590413134,
+          -0.8138667507751972,
+          -0.8910626951119079,
+          -1.411963462473707,
+          3.769087274041109,
+          -3.3180797974762757,
+          -5.71699855101104,
+          1.1042202307013047
+        ],
+        "iteration": 53,
+        "ticks": 19846868,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 27.851416015625
+      },
+      "finished": 4096,
+      "seconds": 27.81334228515625,
+      "cappedSeconds": 27.813342285156253,
+      "probe": {
+        "straightSeconds": 26.0,
+        "peakMPH": 52.82803726196289,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 28.56904761904762
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 28,
+      "trainingSeconds": 53.17,
+      "usedTicks": 20994398,
+      "iterations": 50,
+      "sigma": 0.4025716634072287,
+      "validation": {
+        "weights": [
+          -1.0942373859737968,
+          -1.0150262091072817,
+          0.38590247509738596,
+          -1.5426485713755318,
+          4.308050286957829,
+          -4.3153754930311115,
+          -5.694734173909872,
+          -0.0249752689958683,
+          -0.5131350308988147,
+          0.5206877060127701,
+          -0.49078371852042146,
+          -0.06027895694919638
+        ],
+        "iteration": 12,
+        "ticks": 5208992,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.4103515625
+      },
+      "finished": 4096,
+      "seconds": 28.3568359375,
+      "cappedSeconds": 28.356835937499998,
+      "probe": {
+        "straightSeconds": 26.15,
+        "peakMPH": 52.64059829711914,
+        "paired": 42,
+        "slowerBeforeSight": 17,
+        "brakedBeforeGate": 16,
+        "meanEarlySlowdownMPH": 2.4550384339832125,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 28.871428571428574
+        }
+      },
+      "symbols": [
+        110693,
+        7589
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 17,
+        "finished": 42,
+        "seconds": 28.81904761904762
+      },
+      "shuffle": {
+        "finished": 4081,
+        "seconds": 28.294694927713795,
+        "cappedSeconds": 28.410803222656252
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 27.81414794921875,
+        "cappedSeconds": 27.81414794921875
+      },
+      "low": {
+        "finished": 4096,
+        "seconds": 39.57518310546875,
+        "cappedSeconds": 39.57518310546875
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 29,
+      "trainingSeconds": 35.95,
+      "usedTicks": 10414788,
+      "iterations": 32,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -0.8300529369188174,
+          -0.39608169075209676,
+          0.15604765857588965,
+          -1.2410964673169291,
+          0.6392338414014608,
+          0.9216582669542885,
+          -2.657612652854072,
+          0.15273301484891427
+        ],
+        "iteration": 30,
+        "ticks": 9459978,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 32.82958984375
+      },
+      "finished": 4096,
+      "seconds": 32.80335693359375,
+      "cappedSeconds": 32.803356933593754,
+      "probe": {
+        "straightSeconds": 31.25,
+        "peakMPH": 44.04377746582031,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 34.72857142857143
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 29,
+      "trainingSeconds": 53.22,
+      "usedTicks": 21166256,
+      "iterations": 55,
+      "sigma": 0.1739195353947732,
+      "validation": {
+        "weights": [
+          -1.1139185194846624,
+          -0.7306780426196167,
+          0.03937738756728888,
+          -0.6701542998218473,
+          0.8701843078864014,
+          0.25789966008067056,
+          -2.880709359284222,
+          0.19550229289409266
+        ],
+        "iteration": 49,
+        "ticks": 18876155,
+        "source": "winner",
+        "finished": 2047,
+        "seconds": 29.837371763556423
+      },
+      "finished": 4096,
+      "seconds": 29.7938232421875,
+      "cappedSeconds": 29.7938232421875,
+      "probe": {
+        "straightSeconds": 28.4,
+        "peakMPH": 48.78572463989258,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 30.96666666666667
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 29,
+      "trainingSeconds": 52.3,
+      "usedTicks": 21114926,
+      "iterations": 50,
+      "sigma": 0.1739195353947732,
+      "validation": {
+        "weights": [
+          -1.07726898969361,
+          -1.069387657417894,
+          0.7557424461756095,
+          -1.341778930103527,
+          0.6335988617940743,
+          0.5612908074055405,
+          -2.688822062235005,
+          -0.1316670353997641,
+          0.589108547677149,
+          -0.07429717022258002,
+          0.02028541609448993,
+          0.2878842151408463
+        ],
+        "iteration": 50,
+        "ticks": 21114926,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 29.963818359375
+      },
+      "finished": 4096,
+      "seconds": 29.913427734375,
+      "cappedSeconds": 29.913427734375,
+      "probe": {
+        "straightSeconds": 28.65,
+        "peakMPH": 48.72755813598633,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 31.345238095238095
+        }
+      },
+      "symbols": [
+        0,
+        124539
+      ],
+      "clearApproach": {
+        "clear": 1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 31.345238095238095
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 29.913427734375,
+        "cappedSeconds": 29.913427734375
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 29.913427734375,
+        "cappedSeconds": 29.913427734375
+      },
+      "low": {
+        "finished": 0,
+        "seconds": null,
+        "cappedSeconds": 60.0
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 30,
+      "trainingSeconds": 37.47,
+      "usedTicks": 10640465,
+      "iterations": 109,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          941.6129030749132,
+          -120.36285764417451,
+          -455.99148998217316,
+          -353.2335270497126,
+          -40.853553080037756,
+          139.38052694004105,
+          125.76045165077149,
+          563.79464212609
+        ],
+        "iteration": 93,
+        "ticks": 9098713,
+        "source": "winner",
+        "finished": 183,
+        "seconds": 14.35
+      },
+      "finished": 429,
+      "seconds": 14.35,
+      "cappedSeconds": 55.218786621093756,
+      "probe": {
+        "straightSeconds": 14.35,
+        "peakMPH": 124.27424621582031,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 0,
+          "seconds": null
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 30,
+      "trainingSeconds": 57.26,
+      "usedTicks": 21280218,
+      "iterations": 219,
+      "sigma": 66.84263812015821,
+      "validation": {
+        "weights": [
+          1775.2970875297158,
+          -648.0291277877885,
+          -1414.37830306949,
+          -68.77902595750702,
+          -99.61319582038507,
+          1630.164628070656,
+          84.76993419600069,
+          852.7066241678067
+        ],
+        "iteration": 101,
+        "ticks": 9894437,
+        "source": "winner",
+        "finished": 204,
+        "seconds": 14.35
+      },
+      "finished": 429,
+      "seconds": 14.35,
+      "cappedSeconds": 55.218786621093756,
+      "probe": {
+        "straightSeconds": 14.35,
+        "peakMPH": 124.27424621582031,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 0,
+          "seconds": null
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 30,
+      "trainingSeconds": 56.01,
+      "usedTicks": 21255715,
+      "iterations": 217,
+      "sigma": 66.84263812015821,
+      "validation": {
+        "weights": [
+          661.8435420201251,
+          -277.1271595966453,
+          -497.5280025689515,
+          -726.3017076140791,
+          539.9486526730257,
+          581.6706195218917,
+          415.2311814814749,
+          416.4498131705856,
+          551.1786889971111,
+          -466.28098828756254,
+          -431.96990830150656,
+          -607.9671427467076
+        ],
+        "iteration": 117,
+        "ticks": 11533061,
+        "source": "winner",
+        "finished": 204,
+        "seconds": 14.35
+      },
+      "finished": 429,
+      "seconds": 14.35,
+      "cappedSeconds": 55.218786621093756,
+      "probe": {
+        "straightSeconds": 14.35,
+        "peakMPH": 124.27424621582031,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 0,
+          "seconds": null
+        }
+      },
+      "symbols": [
+        34419,
+        0
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 0,
+        "finished": 0,
+        "seconds": null
+      },
+      "shuffle": {
+        "finished": 429,
+        "seconds": 14.35,
+        "cappedSeconds": 55.218786621093756
+      },
+      "high": {
+        "finished": 429,
+        "seconds": 14.35,
+        "cappedSeconds": 55.218786621093756
+      },
+      "low": {
+        "finished": 429,
+        "seconds": 14.35,
+        "cappedSeconds": 55.218786621093756
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 31,
+      "trainingSeconds": 36.02,
+      "usedTicks": 10438018,
+      "iterations": 45,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -2.2330557792932058,
+          -0.7747049136114713,
+          0.9189395289838241,
+          -0.8732148589992114,
+          3.958930909097864,
+          -2.064908970384061,
+          -5.296856269605888,
+          -2.232383250635778
+        ],
+        "iteration": 40,
+        "ticks": 8277862,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.644970703125
+      },
+      "finished": 4096,
+      "seconds": 28.607373046875,
+      "cappedSeconds": 28.607373046875,
+      "probe": {
+        "straightSeconds": 26.55,
+        "peakMPH": 51.779640197753906,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 29.416666666666668
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 31,
+      "trainingSeconds": 53.93,
+      "usedTicks": 21241104,
+      "iterations": 57,
+      "sigma": 0.41137641584332446,
+      "validation": {
+        "weights": [
+          -2.4225946910711134,
+          -0.3772541602924117,
+          1.8772058429949503,
+          -0.5504106295073712,
+          3.8185073114097885,
+          -2.0961245625622675,
+          -6.02668716391918,
+          -2.2076451496026195
+        ],
+        "iteration": 57,
+        "ticks": 21241104,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 27.982666015625
+      },
+      "finished": 4096,
+      "seconds": 27.9421875,
+      "cappedSeconds": 27.942187499999996,
+      "probe": {
+        "straightSeconds": 25.95,
+        "peakMPH": 52.92777633666992,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 28.795238095238098
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 31,
+      "trainingSeconds": 53.41,
+      "usedTicks": 21011083,
+      "iterations": 52,
+      "sigma": 0.41137641584332446,
+      "validation": {
+        "weights": [
+          -2.133585845491113,
+          -0.7748845217335625,
+          2.079742332708372,
+          -1.1938744441894409,
+          3.420478700639548,
+          -2.756303351727497,
+          -4.746310092765281,
+          -1.8037877951488912,
+          0.713705747253152,
+          -0.648799130988338,
+          1.3556217212615282,
+          1.466046985520502
+        ],
+        "iteration": 52,
+        "ticks": 21011083,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 28.285595703125
+      },
+      "finished": 4096,
+      "seconds": 28.24295654296875,
+      "cappedSeconds": 28.24295654296875,
+      "probe": {
+        "straightSeconds": 26.2,
+        "peakMPH": 52.73433303833008,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 28.990476190476194
+        }
+      },
+      "symbols": [
+        0,
+        117727
+      ],
+      "clearApproach": {
+        "clear": 1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 28.990476190476194
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 28.24295654296875,
+        "cappedSeconds": 28.24295654296875
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 28.24295654296875,
+        "cappedSeconds": 28.24295654296875
+      },
+      "low": {
+        "finished": 1664,
+        "seconds": 56.41003605769231,
+        "cappedSeconds": 58.5415771484375
+      }
+    },
+    {
+      "arm": "parent",
+      "seed": 32,
+      "trainingSeconds": 35.77,
+      "usedTicks": 10408604,
+      "iterations": 34,
+      "sigma": 0.5,
+      "validation": {
+        "weights": [
+          -3.562385356713037,
+          0.05206083181992427,
+          2.3160579876483216,
+          -1.728790158301826,
+          1.0201660616956394,
+          -1.8551454796976254,
+          -2.612524357745645,
+          1.4997742159967236
+        ],
+        "iteration": 31,
+        "ticks": 9217714,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 32.7397216796875
+      },
+      "finished": 4096,
+      "seconds": 32.7149658203125,
+      "cappedSeconds": 32.7149658203125,
+      "probe": {
+        "straightSeconds": 30.8,
+        "peakMPH": 44.773468017578125,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.938095238095244
+        }
+      }
+    },
+    {
+      "arm": "solo",
+      "seed": 32,
+      "trainingSeconds": 53.27,
+      "usedTicks": 21162551,
+      "iterations": 54,
+      "sigma": 0.3119632619742998,
+      "validation": {
+        "weights": [
+          -2.166738257926828,
+          -0.673527080911942,
+          0.8852938240861633,
+          -1.6303459335867805,
+          2.4910449949139974,
+          -2.5476759569673098,
+          -4.737972848349458,
+          1.4195730606262669
+        ],
+        "iteration": 54,
+        "ticks": 21162551,
+        "source": "mean",
+        "finished": 2048,
+        "seconds": 28.4632080078125
+      },
+      "finished": 4096,
+      "seconds": 28.42421875,
+      "cappedSeconds": 28.42421875,
+      "probe": {
+        "straightSeconds": 26.75,
+        "peakMPH": 51.39150619506836,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 29.133333333333333
+        }
+      }
+    },
+    {
+      "arm": "bit",
+      "seed": 32,
+      "trainingSeconds": 51.99,
+      "usedTicks": 21086751,
+      "iterations": 46,
+      "sigma": 0.3119632619742998,
+      "validation": {
+        "weights": [
+          -4.491431315195241,
+          0.14842076395020432,
+          1.8660497335648514,
+          -1.8805023557052145,
+          0.6860518957256717,
+          -1.351443496869517,
+          -2.629150972636839,
+          1.8859422410926108,
+          -0.1740272023999701,
+          -0.3060080168617444,
+          -0.024702644587443312,
+          -0.5995197092743426
+        ],
+        "iteration": 21,
+        "ticks": 9915403,
+        "source": "winner",
+        "finished": 2048,
+        "seconds": 31.5826904296875
+      },
+      "finished": 4096,
+      "seconds": 31.541748046875,
+      "cappedSeconds": 31.541748046875,
+      "probe": {
+        "straightSeconds": 29.9,
+        "peakMPH": 46.30241775512695,
+        "paired": 42,
+        "slowerBeforeSight": 0,
+        "brakedBeforeGate": 0,
+        "meanEarlySlowdownMPH": 0.0,
+        "hairpins": {
+          "finished": 42,
+          "seconds": 33.371428571428574
+        }
+      },
+      "symbols": [
+        130906,
+        0
+      ],
+      "clearApproach": {
+        "clear": -1,
+        "changed": 0,
+        "finished": 42,
+        "seconds": 33.371428571428574
+      },
+      "shuffle": {
+        "finished": 4096,
+        "seconds": 31.541748046875,
+        "cappedSeconds": 31.541748046875
+      },
+      "high": {
+        "finished": 4096,
+        "seconds": 31.541748046875,
+        "cappedSeconds": 31.541748046875
+      },
+      "low": {
+        "finished": 4096,
+        "seconds": 41.31348876953125,
+        "cappedSeconds": 41.31348876953125
+      }
+    }
+  ]
+}

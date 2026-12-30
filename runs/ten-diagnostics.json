@@ -1,0 +1,1407 @@
+{
+  "protocol": {
+    "primary": 28,
+    "dnf": 6000,
+    "starts": 4,
+    "car": "180kw",
+    "profile": "sprint",
+    "arms": [
+      "solo",
+      "calibration",
+      "two",
+      "three"
+    ],
+    "population": 10,
+    "generations": 32,
+    "stagesPerGeneration": 64,
+    "screen": [
+      2703097856,
+      256
+    ],
+    "validation": [
+      2703163392,
+      8192
+    ],
+    "probe": [
+      2703228928,
+      2048
+    ],
+    "grid": [
+      2703294464,
+      256
+    ],
+    "test": [
+      1207959552,
+      32768
+    ],
+    "noiseCEP": [
+      0.02,
+      0.5,
+      1.5
+    ],
+    "noiseSeed": 67130,
+    "shuffleSeed": 92103
+  },
+  "points": [
+    {
+      "seed": 24,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.4048095703125,
+          "score": 28.4048095703125
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.8424560546875,
+          "score": 27.8424560546875
+        },
+        "two": {
+          "misses": 1,
+          "seconds": 25.184025403028823,
+          "score": 28.101416015625
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.4048095703125,
+          "score": 28.4048095703125
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2047,
+          "faster": 2045,
+          "savedSeconds": 3.22007818611063,
+          "rescued": 0,
+          "introduced": 1
+        },
+        "calibration": {
+          "both": 2047,
+          "faster": 2018,
+          "savedSeconds": 2.657572069385967,
+          "rescued": 0,
+          "introduced": 1
+        },
+        "three": {
+          "both": 2047,
+          "faster": 2045,
+          "savedSeconds": 3.22007818611063,
+          "rescued": 0,
+          "introduced": 1
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 26.35,
+            "peakMPH": 52.232276916503906,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.26904761904762
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 25.85,
+            "peakMPH": 52.910247802734375,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.03809523809524
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 19.3,
+            "peakMPH": 75.05553436279297,
+            "paired": 42,
+            "slowerBeforeSight": 42,
+            "brakedBeforeGate": 30,
+            "meanEarlySlowdownMPH": 19.320966084798176,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 24.70714285714286
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.4048095703125,
+            "score": 28.4048095703125
+          },
+          "constant1": {
+            "misses": 1850,
+            "seconds": 19.3,
+            "score": 5421.78779296875
+          },
+          "shuffle": {
+            "misses": 1689,
+            "seconds": 24.037186629526463,
+            "score": 4952.455737304687
+          },
+          "noise": {
+            "0.02": {
+              "misses": 1,
+              "seconds": 25.184342940889106,
+              "score": 28.1017333984375
+            },
+            "0.5": {
+              "misses": 1,
+              "seconds": 25.182315583781143,
+              "score": 28.09970703125
+            },
+            "1.5": {
+              "misses": 3,
+              "seconds": 25.16283618581907,
+              "score": 33.9150390625
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 26.35,
+            "peakMPH": 52.232276916503906,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.26904761904762
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.4048095703125,
+            "score": 28.4048095703125
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 28.4048095703125,
+            "score": 28.4048095703125
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 28.40478515625,
+            "score": 28.40478515625
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 28.40478515625,
+              "score": 28.40478515625
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 28.40478515625,
+              "score": 28.40478515625
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 28.40478515625,
+              "score": 28.40478515625
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 25,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 29.0418212890625,
+          "score": 29.0418212890625
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.566357421875,
+          "score": 28.566357421875
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 29.0418212890625,
+          "score": 29.0418212890625
+        },
+        "three": {
+          "misses": 1,
+          "seconds": 24.295285784074256,
+          "score": 27.2131103515625
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 29,
+          "savedSeconds": -0.47546387359579967,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2047,
+          "faster": 5,
+          "savedSeconds": -4.745676568151977,
+          "rescued": 1,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 27.85,
+            "peakMPH": 49.01123809814453,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 31.159523809523808
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 27.35,
+            "peakMPH": 49.800498962402344,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 31.173809523809524
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 27.85,
+            "peakMPH": 49.01123809814453,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 31.159523809523808
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 29.0418212890625,
+            "score": 29.0418212890625
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 29.0418212890625,
+            "score": 29.0418212890625
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 29.0418212890625,
+            "score": 29.0418212890625
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 29.0418212890625,
+              "score": 29.0418212890625
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 29.0418212890625,
+              "score": 29.0418212890625
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 29.0418212890625,
+              "score": 29.0418212890625
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 16.95,
+            "peakMPH": 88.77568054199219,
+            "paired": 42,
+            "slowerBeforeSight": 42,
+            "brakedBeforeGate": 38,
+            "meanEarlySlowdownMPH": 33.126053946358816,
+            "hairpins": {
+              "finished": 18,
+              "seconds": 24.155555555555555
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 29.3789306640625,
+            "score": 29.3789306640625
+          },
+          "constant1": {
+            "misses": 1850,
+            "seconds": 16.95,
+            "score": 5421.560595703125
+          },
+          "shuffle": {
+            "misses": 1729,
+            "seconds": 24.222570532915363,
+            "score": 5069.20263671875
+          },
+          "noise": {
+            "0.02": {
+              "misses": 1,
+              "seconds": 24.294968246213973,
+              "score": 27.21279296875
+            },
+            "0.5": {
+              "misses": 3,
+              "seconds": 24.290024449877752,
+              "score": 33.043505859375
+            },
+            "1.5": {
+              "misses": 22,
+              "seconds": 24.25538005923001,
+              "score": 88.44794921875
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 26,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 31.37041015625,
+          "score": 31.37041015625
+        },
+        "calibration": {
+          "misses": 1,
+          "seconds": 30.04829018075232,
+          "score": 32.9633056640625
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 31.37041015625,
+          "score": 31.37041015625
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 31.37041015625,
+          "score": 31.37041015625
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2047,
+          "faster": 39,
+          "savedSeconds": -1.3207132378670432,
+          "rescued": 1,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 29.75,
+            "peakMPH": 47.83858108520508,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 33.826190476190476
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 28.75,
+            "peakMPH": 47.988555908203125,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 31.990476190476194
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 29.75,
+            "peakMPH": 47.83858108520508,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 33.826190476190476
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 31.37041015625,
+            "score": 31.37041015625
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 31.37041015625,
+            "score": 31.37041015625
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 31.3703125,
+            "score": 31.3703125
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 29.75,
+            "peakMPH": 47.83858108520508,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 33.826190476190476
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 31.37041015625,
+            "score": 31.37041015625
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 31.37041015625,
+            "score": 31.37041015625
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 31.3703125,
+            "score": 31.3703125
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 31.3703125,
+              "score": 31.3703125
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 27,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.092822265625,
+          "score": 28.092822265625
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.092822265625,
+          "score": 28.092822265625
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 28.092822265625,
+          "score": 28.092822265625
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.092822265625,
+          "score": 28.092822265625
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 26.3,
+            "peakMPH": 52.176605224609375,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.969047619047622
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 26.3,
+            "peakMPH": 52.176605224609375,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.969047619047622
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 26.3,
+            "peakMPH": 52.176605224609375,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.969047619047622
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 26.3,
+            "peakMPH": 52.176605224609375,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.969047619047622
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 28.092822265625,
+            "score": 28.092822265625
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 28.092822265625,
+              "score": 28.092822265625
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 28,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 27.821044921875,
+          "score": 27.821044921875
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.821044921875,
+          "score": 27.821044921875
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 27.821044921875,
+          "score": 27.821044921875
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 27.821044921875,
+          "score": 27.821044921875
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 26.0,
+            "peakMPH": 52.82803726196289,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.56904761904762
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 26.0,
+            "peakMPH": 52.82803726196289,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.56904761904762
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 26.0,
+            "peakMPH": 52.82803726196289,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.56904761904762
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 26.0,
+            "peakMPH": 52.82803726196289,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.56904761904762
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 27.821044921875,
+            "score": 27.821044921875
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 27.821044921875,
+              "score": 27.821044921875
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 29.7950439453125,
+          "score": 29.7950439453125
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 29.7950439453125,
+          "score": 29.7950439453125
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 29.794482421875,
+          "score": 29.794482421875
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 29.7950439453125,
+          "score": 29.7950439453125
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 16,
+          "savedSeconds": 0.0005615234476863407,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 16,
+          "savedSeconds": 0.0005615234476863407,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 16,
+          "savedSeconds": 0.0005615234476863407,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 28.4,
+            "peakMPH": 48.78572463989258,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 30.96666666666667
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 28.4,
+            "peakMPH": 48.78572463989258,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 30.96666666666667
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 28.4,
+            "peakMPH": 48.78572463989258,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 30.96666666666667
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 29.7950439453125,
+            "score": 29.7950439453125
+          },
+          "constant1": {
+            "misses": 1850,
+            "seconds": 21.45,
+            "score": 5421.995654296875
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 29.7943115234375,
+            "score": 29.7943115234375
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 29.794482421875,
+              "score": 29.794482421875
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 29.7944580078125,
+              "score": 29.7944580078125
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 29.775634765625,
+              "score": 29.775634765625
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 28.4,
+            "peakMPH": 48.78572463989258,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 30.96666666666667
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 29.7950439453125,
+            "score": 29.7950439453125
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 29.7950439453125,
+            "score": 29.7950439453125
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 29.7950439453125,
+            "score": 29.7950439453125
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 29.7950439453125,
+              "score": 29.7950439453125
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 29.7950439453125,
+              "score": 29.7950439453125
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 29.7950439453125,
+              "score": 29.7950439453125
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 27.9569091796875,
+          "score": 27.9569091796875
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 27.9569091796875,
+          "score": 27.9569091796875
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 27.9569091796875,
+          "score": 27.9569091796875
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 24.5970947265625,
+          "score": 24.5970947265625
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 155,
+          "savedSeconds": -3.359814474159066,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 25.95,
+            "peakMPH": 52.92777633666992,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.795238095238098
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 25.95,
+            "peakMPH": 52.92777633666992,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.795238095238098
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 25.95,
+            "peakMPH": 52.92777633666992,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 28.795238095238098
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 27.9569091796875,
+            "score": 27.9569091796875
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 27.9569091796875,
+            "score": 27.9569091796875
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 27.9569091796875,
+            "score": 27.9569091796875
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 27.9569091796875,
+              "score": 27.9569091796875
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 27.9569091796875,
+              "score": 27.9569091796875
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 27.9569091796875,
+              "score": 27.9569091796875
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 16.4,
+            "peakMPH": 94.24775695800781,
+            "paired": 42,
+            "slowerBeforeSight": 42,
+            "brakedBeforeGate": 38,
+            "meanEarlySlowdownMPH": 34.289195651099796,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 22.652380952380952
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 30.4436767578125,
+            "score": 30.4436767578125
+          },
+          "constant1": {
+            "misses": 1850,
+            "seconds": 16.4,
+            "score": 5421.507421875
+          },
+          "shuffle": {
+            "misses": 1758,
+            "seconds": 23.500689655172415,
+            "score": 5153.718359375
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 24.5966552734375,
+              "score": 24.5966552734375
+            },
+            "0.5": {
+              "misses": 1,
+              "seconds": 24.596702491450905,
+              "score": 27.5143798828125
+            },
+            "1.5": {
+              "misses": 15,
+              "seconds": 24.568052139695034,
+              "score": 68.3334228515625
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 32,
+      "scores": {
+        "solo": {
+          "misses": 0,
+          "seconds": 28.4337646484375,
+          "score": 28.4337646484375
+        },
+        "calibration": {
+          "misses": 0,
+          "seconds": 28.4337646484375,
+          "score": 28.4337646484375
+        },
+        "two": {
+          "misses": 0,
+          "seconds": 28.4337646484375,
+          "score": 28.4337646484375
+        },
+        "three": {
+          "misses": 0,
+          "seconds": 28.4337646484375,
+          "score": 28.4337646484375
+        }
+      },
+      "twoVs": {
+        "solo": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "calibration": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        },
+        "three": {
+          "both": 2048,
+          "faster": 0,
+          "savedSeconds": 0.0,
+          "rescued": 0,
+          "introduced": 0
+        }
+      },
+      "controls": {
+        "solo": {
+          "turns": {
+            "straightSeconds": 26.75,
+            "peakMPH": 51.39150619506836,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.133333333333333
+            }
+          }
+        },
+        "calibration": {
+          "turns": {
+            "straightSeconds": 26.75,
+            "peakMPH": 51.39150619506836,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.133333333333333
+            }
+          }
+        },
+        "two": {
+          "turns": {
+            "straightSeconds": 26.75,
+            "peakMPH": 51.39150619506836,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.133333333333333
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            }
+          }
+        },
+        "three": {
+          "turns": {
+            "straightSeconds": 26.75,
+            "peakMPH": 51.39150619506836,
+            "paired": 42,
+            "slowerBeforeSight": 0,
+            "brakedBeforeGate": 0,
+            "meanEarlySlowdownMPH": 0.0,
+            "hairpins": {
+              "finished": 42,
+              "seconds": 29.133333333333333
+            }
+          },
+          "constant0": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "constant1": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "shuffle": {
+            "misses": 0,
+            "seconds": 28.4337646484375,
+            "score": 28.4337646484375
+          },
+          "noise": {
+            "0.02": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            },
+            "0.5": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            },
+            "1.5": {
+              "misses": 0,
+              "seconds": 28.4337646484375,
+              "score": 28.4337646484375
+            }
+          }
+        }
+      }
+    }
+  ]
+}

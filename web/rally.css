@@ -54,6 +54,9 @@ main > header { top: var(--top); }
 .caption { gap: 11px; margin-top: 10px; }
 .caption span + span { border-left: 1px solid #ffffff8a; padding-left: 11px; }
 #badge { color: #fff; background: #db3c1b; padding: 5px 7px; text-shadow: none; }
+#navigator { margin-top: 12px; padding: 9px 12px; background: #10171bdd; border-radius: 6px; font: 600 12px/1.8 var(--mono); }
+#projection { display: block; color: #93efd2; }
+#navigator b { color: #93efd2; }
 .map-wrap, .meters { position: absolute; bottom: calc(var(--foot) + 83px); }
 .map-wrap { left: calc(var(--pad) - 12px); }
 #map { width: clamp(150px,15vw,238px); display: block; filter: drop-shadow(0 2px 4px #000c); }

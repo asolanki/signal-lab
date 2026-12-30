@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live training · Signal Rally</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Barlow;src:url(alpine/barlow.woff2);font-weight:800;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--solo:#ff9366;--joint:#83efc4;--dim:#adbdc0;--line:#354246;background:#101516;color:#f2f7f6;font:14px/1.5 system-ui,sans-serif}
+body{margin:auto;max-width:1260px;padding:clamp(12px,3vw,34px)}
+header,.head,.key,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1,h2{font:italic 800 clamp(30px,4vw,48px)/1 Barlow,sans-serif;margin:0}h1 span{color:var(--solo);letter-spacing:-.1em}h2{font-size:26px;color:var(--color)}
+#phase{letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--joint)}#phase::before{content:'';display:inline-block;width:8px;height:8px;margin-right:9px;background:currentColor;border-radius:50%}
+#phase[data-state=live]::before{animation:pulse 1.5s infinite alternate}#phase[data-state=idle]{color:var(--dim)}@keyframes pulse{to{opacity:.3}}
+#pace{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 12px}b{font-size:clamp(20px,2.8vw,32px);color:white;line-height:1.1;display:block;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+small,footer,.key,#pace,th{color:var(--dim);font-weight:400}progress{width:100%;height:10px;accent-color:var(--joint);display:block;margin:10px 0 6px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 14px}section{border:1px solid var(--line);border-radius:10px;padding:14px;background:#171f21;min-width:0;--color:var(--solo)}section+section{--color:var(--joint)}.head{margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font:13px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}th{font:12px/1.2 system-ui,sans-serif;padding:6px 2px}td,th{text-align:right;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td{padding:10px 2px}td:first-child,th:first-child{text-align:left}td:first-child{color:var(--color)}td:nth-child(2){width:31%;padding-inline:8px}td:last-child{color:var(--dim);font:12px system-ui,sans-serif}svg{width:100%;height:28px;display:block;background:#101718;overflow:visible}path{stroke:var(--color);fill:none;stroke-width:1.7;vector-effect:non-scaling-stroke}
+#explain{color:var(--dim);max-width:88ch}footer{padding-top:12px;border-top:1px solid var(--line);font-size:13px}.key{font-size:13px}
+@media(max-width:980px){main{grid-template-columns:1fr}}@media(max-width:570px){#pace{grid-template-columns:1fr 1fr}table{font-size:11px}th,td:last-child{font-size:10px}td:nth-child(2){width:22%;padding-inline:3px}section{padding:9px}td{padding-block:7px}h2{font-size:22px}small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#phase::before{animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1><span>///</span> Signal Rally &nbsp; / &nbsp; Training</h1><div id="phase" role="status">Connecting</div></header>
+<div id="pace"><div><b id="elapsed">—</b>Elapsed</div><div><b id="races">—</b>Training races</div><div><b id="rate">—</b>Races / second</div><div><b id="ticks">—</b>Control ticks / second</div></div>
+<progress aria-label="Search progress" id="progress" value="0" max="1"></progress>
+<div class="key"><span id="budget"></span><span id="fresh"></span></div>
+<main id="arms"></main>
+<p id="explain">Waiting for the first training update.</p>
+<footer><span>600 m stages · 20 Hz driver · 1 bit/s · 400 ms radio delay</span><span id="workers"></span></footer>
+<script type="module">
+const el=id=>document.getElementById(id), num=n=>Math.round(n).toLocaleString('en-US');
+const duration=s=>`${Math.floor(s/60)}m ${String(Math.floor(s%60)).padStart(2,'0')}s`;
+const status=(text,state)=>{el('phase').textContent=text;el('phase').dataset.state=state};
+function table(data,arm,title,desc){
+  const rows=data.rows.filter(r=>r.arm===arm);
+  const scored=['evaluation','complete'].includes(data.phase);
+  const body=rows.map(r=>{
+    const h=r.history, last=h.at(-1), m=r.metric;
+    const trace=h.map(([miss],i)=>`${i?'L':'M'}${i},${miss}`).join('');
+    const n=r.count??data.stages, misses=m?.misses??last?.[0], seconds=m?m.seconds:last?.[1];
+    const step=r.phase==='training'?`${h.length}/${data.generations}`:r.phase;
+    return `<tr><td>${r.seed}</td><td><svg role="img" aria-label="Training finishes per generation" viewBox="0 -3 ${data.generations} ${data.stages+6}" preserveAspectRatio="none"><path d="${trace}"/></svg></td>
+      <td>${misses==null?'—':`${num(n-misses)}/${num(n)}`}</td><td>${seconds==null?'—':seconds.toFixed(2)}</td>
+      <td>${m?m.score.toFixed(2):'—'}</td><td>${r.peak==null?step:`${r.peak.toFixed(1)} mph`}</td></tr>`;
+  }).join('');
+  return `<section><div class="head"><h2>${title}</h2><small>${desc}</small></div><table><thead><tr><th>Seed</th><th>Training finishes ↑</th><th>Finished</th><th>Time (s)</th><th>Score ↓</th><th>${scored?'Peak / state':'Gen / state'}</th></tr></thead><tbody>${body}</tbody></table></section>`;
+}
+let previous;
+function draw(data){
+  const age=Math.max(0,Date.now()/1000-data.updated),done=['complete','interrupted'].includes(data.phase);
+  const stale=!done&&age>30;
+  status(stale?'No recent update':data.phase,stale||data.phase==='interrupted'?'idle':done?'done':'live');
+  el('fresh').textContent=done?'Last snapshot · '+new Date(data.updated*1000).toLocaleTimeString():`Updated ${Math.floor(age)}s ago`;
+  if(previous===data.updated)return;
+  previous=data.updated;
+  const gens=data.rows.reduce((s,r)=>s+r.history.length,0), total=data.rows.length*data.generations;
+  const races=gens*data.population*data.stages, ticks=data.rows.reduce((s,r)=>s+(r.ticks||0),0);
+  el('races').textContent=num(races);el('elapsed').textContent=duration(data.elapsed);
+  el('rate').textContent=data.elapsed?num(data.timing?.racesPerSecond??races/data.elapsed):'—';
+  el('ticks').textContent=data.elapsed?num(data.timing?.ticksPerSecond??ticks/data.elapsed):'—';
+  el('progress').value=gens/total;el('budget').textContent=`${num(gens)} / ${num(total)} generations · ${(100*gens/total).toFixed(1)}% trained`;
+  el('workers').textContent=`${data.workers} workers · CMA-ES · fresh starts`;
+  el('arms').innerHTML=table(data,'solo','Solo / 8','Local sensors only')+table(data,'joint','Joint / 10','Local sensors + map bit');
+  el('explain').textContent=`Traces: each generation’s best candidate on ${data.stages} changing roads, including ${data.stress} hard approaches. Higher means more finishes. `+(data.phase==='training'?'These are training batches, not validation results.':`Rows switch to validation, then fresh development results as they arrive. Score charges ${num(data.dnf)} s per failure. Peak speed is measured on a straight.`)+' Time excludes failures. Rates include training overhead.';
+}
+async function poll(){
+  try{
+    const response=await fetch('training.json',{cache:'no-store'});
+    if(!response.ok){status(response.status===404?'Waiting for training':'Snapshot unavailable','idle');return}
+    draw(await response.json());
+  }catch(error){status('Connection interrupted','idle')}
+  finally{setTimeout(poll,document.hidden?6000:1500)}
+}
+poll();
+</script>
+</body>
+</html>

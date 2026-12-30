@@ -136,8 +136,7 @@ static inline void rally_capture(Rally *r) {
     n->symbol = (r->cfg.mode == PACE || r->cfg.mode == BRAKE) ? rally_hint(n->map, &r->cfg) : -1;
 }
 
-static inline void rally_reset(Rally *r, RallyConfig cfg, uint32_t seed, int mirror) {
-    road_generate(&r->road, seed, mirror, cfg.road_profile);
+static inline void rally_restart(Rally *r, RallyConfig cfg, uint32_t seed) {
     // Separate stream: replay a road's coin flips regardless of batching or policy.
     r->coin_rng = seed ^ 0xa511e9b3u;
     r->cfg = cfg;
@@ -147,6 +146,11 @@ static inline void rally_reset(Rally *r, RallyConfig cfg, uint32_t seed, int mir
     r->progress = r->best = 0;
     r->status = RUNNING;
     rally_capture(r);
+}
+
+static inline void rally_reset(Rally *r, RallyConfig cfg, uint32_t seed, int mirror) {
+    road_generate(&r->road, seed, mirror, cfg.road_profile);
+    rally_restart(r, cfg, seed);
 }
 
 // Call after the sender acts and before the driver acts, including for zero latency.

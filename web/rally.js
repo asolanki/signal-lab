@@ -24,7 +24,7 @@ function telemetry(layers) {
   const widths = [sensors.length, ...layers.map(l => l.b.length)];
   $('architecture').textContent = widths.join(' → ');
   const count = layers.reduce((n, l, i) => n + (widths[i] + 1) * l.b.length, 0);
-  $('parameters').textContent = `${count} parameters`;
+  $('parameters').textContent = model.cutoff !== undefined ? '11 learned numbers' : `${count} parameters`;
   $('source').textContent = direct ? 'Sensor' : 'Hidden';
 
   const bars = [...names, 'Bias'].map(name => {
@@ -74,6 +74,29 @@ function route(road) {
     ctx.clearRect(0,0,440,300);
     ctx.strokeStyle = '#ffffffdc';
     ctx.stroke(path);
+    if (model.cutoff !== undefined) {
+      // Show the packet as captured, not a moving prediction from the current pose.
+      const a = frames[s.mapTick];
+      const c = Math.cos(a.heading), d = Math.sin(a.heading);
+      const fx = a.x + a.forward*c, fy = a.y + a.forward*d;
+      const wx = fx - a.right*d, wy = fy + a.right*c;
+      ctx.save();
+      ctx.strokeStyle = ctx.fillStyle = '#93efd2';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x(a.x), y(a.y));
+      ctx.lineTo(x(fx), y(fy));
+      ctx.stroke();
+      ctx.setLineDash([5, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x(fx), y(fy));
+      ctx.lineTo(x(wx), y(wy));
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x(wx), y(wy), 10, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
     ctx.fillStyle = '#fff';
     ctx.fillRect(x(road[1200])-9,y(road[1201])-9,18,18);
     ctx.save();
@@ -91,6 +114,11 @@ function render() {
   const s = frames[Math.floor(position)];
   scene.draw(frames, position, view, playing);
   drawMap(s);
+  if (model.cutoff !== undefined) {
+    $('projection').textContent = `Y ${s.forward.toFixed(2)} m ${s.sent ? '≥' : '<'} ${(140*model.cutoff).toFixed(2)} m`;
+    $('sent').textContent = s.sent;
+    $('received').textContent = s.symbol < 0 ? '—' : s.symbol;
+  }
   timeline.value = position;
   timeline.style.setProperty('--pct', `${position / timeline.max * 100}%`);
   timeline.setAttribute('aria-valuetext', seconds(position));
@@ -104,9 +132,10 @@ function render() {
 }
 function animate(now) {
   if (playing) {
-    const dt = now - lastTime;
-    lastTime = now;
-    position = Math.min(frames.length - 1, position + Math.min(250,dt) * speed / 50);
+    // The first frame timestamp can precede the play click in the same refresh.
+    const dt = clamp(now - lastTime, 0, 250);
+    lastTime = Math.max(now, lastTime);
+    position = Math.min(frames.length - 1, position + dt * speed / 50);
     if (position === frames.length - 1) play(false);
     dirty = true;
   }
@@ -256,12 +285,18 @@ function bind() {
 
 async function boot() {
   const { createStage } = await import('./stage.js');
+  const params = new URL(location.href).searchParams;
+  const asset = params.get('driver') === 'y' ? 'forward' : 'driver';
   [scene, sim, model] = await Promise.all([
-    createStage(canvas, () => { dirty = true; }), createSim(), fetch('./alpine/driver.json').then(r => r.json()),
+    createStage(canvas, () => { dirty = true; }), createSim(), fetch(`./alpine/${asset}.json`).then(r => r.json()),
   ]);
+  if (model.cutoff !== undefined) {
+    sensors.push('Radio 0', 'Radio 1');
+    $('navigator').hidden = false;
+    $('badge').textContent = '1 bit/s';
+  } else $('badge').textContent = `PPO ${model.update}`;
   showControls = telemetry(model.layers);
-  $('badge').textContent = `PPO ${model.update}`;
-  const initial = Number(new URL(location.href).searchParams.get('stage')) - 1;
+  const initial = Number(params.get('stage')) - 1;
   loadStage(model.stages[initial] ? initial : 0);
   bind();
   render();
