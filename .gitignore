@@ -8,6 +8,8 @@ __pycache__/
 /web/vendor/
 # Early project briefs, unrelated to the rally study.
 /handoff/
+# Personal study notes.
+/learning.md
 /checkpoints/*
 *.pt
 !/checkpoints/driver.pt

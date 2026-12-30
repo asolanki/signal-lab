@@ -41,7 +41,6 @@ This trains eight solo drivers and eight driver/co-driver pairs. It took about t
 | `scratch.py`, `ten_numbers.py` | The main CMA-ES experiments in the article |
 | `runs/` | Saved results |
 | `log.md` | Research log, including what failed |
-| `learning.md` | Study keywords |
 
 ## How it was made
 
